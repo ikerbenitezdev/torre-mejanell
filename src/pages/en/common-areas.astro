@@ -3,7 +3,7 @@ export const lang = 'en';
 export const slug = 'common-areas';
 import Layout from '../../layouts/Layout.astro';
 import Hero from '../../components/home/Hero.astro';
-import { Image } from 'astro:assets';
+import ZonesGrid from '../../components/home/ZonesGrid.astro';
 
 import imgHero from '../../assets/pages/la-casa/zona-comu1.webp';
 import cuina from '../../assets/pages/la-casa/cuina-torre-mejanell.webp';
@@ -14,8 +14,8 @@ import patiExterior from '../../assets/pages/la-casa/pati-exterior.webp';
 import patiInterior2 from '../../assets/pages/la-casa/pati-interior2.webp';
 import taulaExteiror from '../../assets/pages/la-casa/taula-exteiror.webp';
 import zonaComu2 from '../../assets/pages/la-casa/zona-comu2.webp';
-import barbacoa from '../../assets/pages/la-casa/barbacoa.webp';
-import piscina from '../../assets/pages/la-casa/piscina-torre-mejanell.webp';
+import barbacoa from '../../assets/pages/instalacions/barbacoa.webp';
+import piscina from '../../assets/pages/instalacions/piscina-torre-mejanell.webp';
 
 const spaces = [
   { title: 'Kitchen', image: cuina },
@@ -36,16 +36,7 @@ const spaces = [
     <Hero tag="The House" title="Common areas" subtitle="Discover the shared spaces of Torre de Mejanell" image={imgHero} />
 
     <section class="max-w-7xl mx-auto py-24 px-6">
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {spaces.map((space) => (
-          <article class="rounded-[2rem] border border-[#e5dcd0] bg-white p-4 shadow-sm overflow-hidden">
-            <div class="aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[#e8e4de]">
-              <Image src={space.image} alt={space.title} class="h-full w-full object-cover" />
-            </div>
-            <h2 class="mt-5 text-xl font-serif text-[#1f1a17]">{space.title}</h2>
-          </article>
-        ))}
-      </div>
+      <ZonesGrid zones={spaces} />
     </section>
   </main>
 </Layout>

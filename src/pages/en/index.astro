@@ -5,6 +5,7 @@ import Layout from '../../layouts/Layout.astro';
 import HeroSection from '../../components/home/HeroSection.astro';
 import StaysGrid from '../../components/home/StaysGrid.astro';
 import KidsFunSpaces from '../../components/home/KidsFunSpaces.astro';
+import HouseShowcase from '../../components/home/HouseShowcase.astro';
 import ExperiencesSection from '../../components/home/ExperiencesSection.astro';
 import ServicesGrid from '../../components/home/ServicesGrid.astro';
 import SurroundingsBeta from '../../components/home/SurroundingsBeta.astro';
@@ -22,6 +23,12 @@ import Reviews from '../../components/home/Reviews.astro';
 			secondaryLabel="Prices and occupancy"
 			secondaryHref="/en/prices-and-occupancy"
 		/>
+		<HouseShowcase lang="en" title="Discover the house" />
+		<div class="mx-auto flex items-center gap-4 py-2 text-[#c9743e] md:py-4" style="width: min(100% - 2rem, 1080px);" aria-hidden="true">
+			<span class="h-px flex-1 bg-current opacity-30"></span>
+			<svg class="h-3 w-3 rotate-45" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="2" width="8" height="8" /></svg>
+			<span class="h-px flex-1 bg-current opacity-30"></span>
+		</div>
 		<ExperiencesSection title="An old restored farmhouse turned into a rural tourism accommodation" />
 		<StaysGrid
 			title="Our Rooms"

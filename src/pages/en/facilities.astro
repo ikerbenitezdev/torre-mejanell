@@ -1,0 +1,32 @@
+---
+export const lang = 'en';
+export const slug = 'facilities';
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/home/Hero.astro';
+import ZonesGrid from '../../components/home/ZonesGrid.astro';
+
+import imgHero from '../../assets/pages/instalacions/casa-arbre-mejanell.webp';
+import casaArbre from '../../assets/pages/instalacions/casa-arbre-mejanell.webp';
+import llitElastic from '../../assets/pages/instalacions/llit-elastic-torre-mejanell.webp';
+import pingPong from '../../assets/pages/instalacions/ping-pong-mejanell.webp';
+import barbacoa from '../../assets/pages/instalacions/barbacoa.webp';
+import piscina from '../../assets/pages/instalacions/piscina-torre-mejanell.webp';
+
+const facilities = [
+  { title: 'Treehouse', image: casaArbre },
+  { title: 'Trampoline', image: llitElastic },
+  { title: 'Table tennis', image: pingPong },
+  { title: 'Barbecue', image: barbacoa },
+  { title: 'Pool', image: piscina },
+];
+---
+
+<Layout lang={lang} slug={slug} title="Facilities | Torre de Mejanell">
+  <main class="bg-[#fcfbf9]">
+    <Hero tag="The House" title="Facilities" subtitle="Discover the spaces and services at Torre de Mejanell" image={imgHero} />
+
+    <section class="max-w-7xl mx-auto py-24 px-6">
+      <ZonesGrid zones={facilities} />
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,157 @@
+---
+/**
+ * OrganicWaves — fondo animado con olas orgánicas en capas (SVG puro, sin librerías).
+ *
+ * - 3 capas SVG superpuestas, cada una con un path de curvas Bézier cúbicas
+ *   irregulares y asimétricas (8 puntos de control por copia, amplitud variable).
+ * - El path duplica su forma horizontalmente (0→2000 y 2000→4000) y la capa
+ *   mide width: 200%, así animar translateX(-50%) loopea sin salto visible.
+ * - Parallax: cada capa a una velocidad distinta (40s / 30s / 22s) y la del
+ *   medio en dirección opuesta.
+ * - Respeta prefers-reduced-motion y soporta modo oscuro vía variables CSS.
+ *
+ * Ajustable por props: height, wave1/2/3 (colores), opacity1/2/3, duration1/2/3.
+ * Para cambiar la forma/altura interna de cada ola, edita los paths de abajo.
+ */
+interface Props {
+  /** Altura de la franja de olas (cualquier unidad CSS) */
+  height?: string;
+  /** Color de cada capa: trasera, media y frontal */
+  wave1?: string;
+  wave2?: string;
+  wave3?: string;
+  /** Opacidad por capa (0–1) para dar profundidad */
+  opacity1?: number;
+  opacity2?: number;
+  opacity3?: number;
+  /** Duración del loop por capa (ej. '40s') */
+  duration1?: string;
+  duration2?: string;
+  duration3?: string;
+}
+
+const {
+  height = '250px',
+  wave1,
+  wave2,
+  wave3,
+  opacity1,
+  opacity2,
+  opacity3,
+  duration1,
+  duration2,
+  duration3,
+} = Astro.props as Props;
+
+const cssVars = [
+  `--waves-height: ${height}`,
+  wave1 && `--wave1: ${wave1}`,
+  wave2 && `--wave2: ${wave2}`,
+  wave3 && `--wave3: ${wave3}`,
+  opacity1 != null && `--wave-opacity1: ${opacity1}`,
+  opacity2 != null && `--wave-opacity2: ${opacity2}`,
+  opacity3 != null && `--wave-opacity3: ${opacity3}`,
+  duration1 && `--wave-duration1: ${duration1}`,
+  duration2 && `--wave-duration2: ${duration2}`,
+  duration3 && `--wave-duration3: ${duration3}`,
+]
+  .filter(Boolean)
+  .join(';');
+---
+
+<div class="organic-waves" style={cssVars} aria-hidden="true">
+  <!-- Capa trasera: la más lenta y más alta -->
+  <div class="wave wave--back">
+    <svg viewBox="0 0 4000 260" preserveAspectRatio="none">
+      <path d="M0 150 C200 95 400 95 600 150 C716 182 934 182 1050 150 C1286 85 1514 85 1750 150 C1830 172 1920 172 2000 150 c200 -55 400 -55 600 0 c116 32 334 32 450 0 c236 -65 464 -65 700 0 c80 22 170 22 250 0 L4000 260 L0 260 Z"></path>
+    </svg>
+  </div>
+  <!-- Capa media: dirección opuesta -->
+  <div class="wave wave--mid">
+    <svg viewBox="0 0 4000 260" preserveAspectRatio="none">
+      <path d="M0 190 C183 148 367 148 550 190 C672 218 928 218 950 190 C1168 140 1382 140 1600 190 C1731 220 1869 220 2000 190 c183 -42 367 -42 550 0 c122 28 278 28 400 0 c218 -50 432 -50 650 0 c131 30 269 30 400 0 L4000 260 L0 260 Z"></path>
+    </svg>
+  </div>
+  <!-- Capa frontal: la más rápida y más baja (rellena hasta el fondo) -->
+  <div class="wave wave--front">
+    <svg viewBox="0 0 4000 260" preserveAspectRatio="none">
+      <path d="M0 220 C175 185 325 185 500 220 C620 244 730 244 850 220 C1050 180 1250 180 1450 220 C1590 248 1860 248 2000 220 c175 -35 325 -35 500 0 c120 24 230 24 350 0 c200 -40 400 -40 600 0 c140 28 410 28 550 0 L4000 260 L0 260 Z"></path>
+    </svg>
+  </div>
+</div>
+
+<style>
+  .organic-waves {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: var(--waves-height, 250px);
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--bg, transparent);
+  }
+
+  .wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    animation: organic-wave-drift linear infinite;
+  }
+
+  .wave svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .wave--back {
+    animation-duration: var(--wave-duration1, 40s);
+    opacity: var(--wave-opacity1, 0.85);
+  }
+
+  .wave--mid {
+    animation-duration: var(--wave-duration2, 30s);
+    animation-direction: reverse;
+    opacity: var(--wave-opacity2, 0.92);
+  }
+
+  .wave--front {
+    animation-duration: var(--wave-duration3, 22s);
+    opacity: var(--wave-opacity3, 1);
+  }
+
+  .wave--back path {
+    fill: var(--wave1, #d9c7a8);
+  }
+
+  .wave--mid path {
+    fill: var(--wave2, #c9b28c);
+  }
+
+  .wave--front path {
+    fill: var(--wave3, #e3d2b3);
+  }
+
+  @keyframes organic-wave-drift {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wave {
+      animation: none;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .organic-waves {
+      --wave1: #8a7458;
+      --wave2: #6b5844;
+      --wave3: #9c8468;
+      --bg: #efe3d2;
+    }
+  }
+</style>

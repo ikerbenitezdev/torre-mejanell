@@ -1,0 +1,185 @@
+---
+import { Image } from 'astro:assets';
+
+import cuina from '../../assets/pages/la-casa/cuina-torre-mejanell.webp';
+import zonaComu from '../../assets/pages/la-casa/zona-comu1.webp';
+import piscina from '../../assets/pages/instalacions/piscina-torre-mejanell.webp';
+import campVinya from '../../assets/pages/historia/vinya/camp-vinya.webp';
+import patiInterior from '../../assets/pages/la-casa/pati-interior2.webp';
+import ducha from '../../assets/pages/la-casa/minusvalids2.webp';
+import piscina2 from '../../assets/pages/home/piscina-torre-mejanel.webp';
+import menjador from '../../assets/pages/la-casa/menjador.webp';
+interface Props {
+    lang?: 'ca' | 'es' | 'en';
+    title?: string;
+}
+
+const { lang = 'ca', title } = Astro.props as Props;
+
+const altByLang = {
+    ca: 'Espais de Torre de Mejanell',
+    es: 'Espacios de Torre de Mejanell',
+    en: 'Spaces at Torre de Mejanell',
+} as const;
+
+const gallery = [cuina, zonaComu, patiInterior, piscina, menjador, piscina2, campVinya, ducha];
+// Solo 3 cartas a la vista; el resto queda oculto y el JS las va rotando
+const track = gallery;
+---
+
+<section id="house-gallery" class="relative w-full overflow-hidden  pb-10 pt-10 md:pb-14 md:pt-14">
+    {title && (
+        <h2 class="relative z-10 mx-auto mb-8 max-w-5xl px-4 text-center text-4xl leading-[1.1] tracking-[-0.04em] text-[#1f1a17] sm:text-5xl md:mb-10 lg:text-[4.4rem]">
+            {title}
+        </h2>
+    )}
+    <div class="house-viewport relative z-10 mx-auto overflow-hidden">
+        <div class="house-track flex items-center" role="list">
+            {track.map((img, i) => (
+                <div class:list={['house-card shrink-0 shadow-[0_14px_34px_rgba(31,26,23,0.12)]', { 'is-center': i === 1 }]} role="listitem">
+                    <Image
+                        src={img}
+                        alt={altByLang[lang]}
+                        class="h-[210px] w-full object-cover sm:h-[260px] md:h-[300px]"
+                        loading={i < 3 ? 'eager' : 'lazy'}
+                    />
+                </div>
+            ))}
+        </div>
+    </div>
+
+    <div class="mx-auto mt-8 h-[3px] w-24 rounded-full bg-[#c9743e] md:mt-10"></div>
+
+</section>
+
+<style>
+    .house-viewport {
+        width: min(100% - 2rem, 1080px);
+    }
+
+    .house-track {
+        display: flex;
+        align-items: center;
+    }
+
+    .house-card {
+        /* Móvil: una sola carta visible a ancho completo */
+        flex: 0 0 calc(100% - 1rem);
+        margin-right: 1rem;
+        transform: scale(1);
+        opacity: 1;
+        /* la animación de reordenado la hace el script (FLIP) */
+        transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+    }
+
+    /* Compensamos el margen derecho de las cartas para que la fila quede centrada,
+       y damos aire vertical para que la carta central ampliada no se recorte */
+    .house-viewport {
+        padding-left: 1rem;
+        padding-block: 1.5rem;
+    }
+
+    /* Las cartas a partir de la 2ª quedan fuera del viewport en móvil */
+    .house-card:nth-child(n + 2) {
+        opacity: 0;
+    }
+
+    .house-card.is-center {
+        transform: scale(1);
+        opacity: 1;
+        z-index: 1;
+    }
+
+    .house-track.is-animating .house-card {
+        transition:
+            translate 0.9s cubic-bezier(0.25, 1, 0.5, 1),
+            transform 0.6s ease-out,
+            opacity 0.6s ease-out;
+    }
+
+    @media (min-width: 640px) {
+        .house-viewport {
+            padding-left: 1.25rem;
+            padding-block: 2rem;
+        }
+
+        .house-card {
+            /* Desktop: 3 cartas exactas, un tercio del viewport menos los huecos */
+            flex-basis: calc((min(100% - 2rem, 1080px) - 3.75rem) / 3);
+            margin-right: 1.25rem;
+            transform: scale(0.97);
+            opacity: 0.85;
+        }
+
+        .house-card:nth-child(n + 2) {
+            opacity: 0.85;
+        }
+
+        .house-card:nth-child(n + 4) {
+            opacity: 0;
+        }
+
+        .house-card.is-center {
+            /* la del centro destaca un poco más que las laterales */
+            transform: scale(1.09);
+            opacity: 1;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .house-card {
+            transition: none;
+        }
+    }
+</style>
+
+<script>
+    const root = document.getElementById('house-gallery');
+    if (root && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const trackEl = root.querySelector('.house-track') as HTMLElement;
+
+        function markCenter() {
+            // En móvil se destaca la carta visible (la 1ª); en desktop, la del centro (2ª)
+            const centerPos = window.matchMedia('(min-width: 640px)').matches ? 1 : 0;
+            Array.from(trackEl.children).forEach((c, i) =>
+                c.classList.toggle('is-center', i === centerPos)
+            );
+        }
+
+        function rotate() {
+            const cards = Array.from(trackEl.children) as HTMLElement[];
+            if (cards.length < 2) return;
+
+            // 1) Medimos posiciones actuales (First)
+            const first = new Map(cards.map((c) => [c, c.getBoundingClientRect().left]));
+
+            // 2) Movemos la primera carta al final (Last)
+            trackEl.appendChild(cards[0]);
+            markCenter();
+
+            // 3) Invertimos: cada carta retrocede a su posición anterior vía translate
+            const moved = Array.from(trackEl.children) as HTMLElement[];
+            moved.forEach((c) => {
+                const delta = (first.get(c) ?? 0) - c.getBoundingClientRect().left;
+                if (delta !== 0) {
+                    c.style.translate = `${delta}px 0`;
+                }
+            });
+
+            // 4) Play: forzamos reflow y soltamos los translate para que animen a 0
+            void trackEl.offsetWidth;
+            trackEl.classList.add('is-animating');
+            moved.forEach((c) => {
+                c.style.translate = '0px 0';
+            });
+
+            window.setTimeout(() => {
+                trackEl.classList.remove('is-animating');
+                moved.forEach((c) => (c.style.translate = ''));
+            }, 950);
+        }
+
+        markCenter();
+        setInterval(rotate, 2500);
+        window.matchMedia('(min-width: 640px)').addEventListener('change', markCenter);
+    }
+</script>

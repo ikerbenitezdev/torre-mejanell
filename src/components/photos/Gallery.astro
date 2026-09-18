@@ -9,23 +9,23 @@ const { lang = 'ca' } = Astro.props;
 
 const content = {
 	ca: {
-		heading: 'Galeria de la casa i la seva història',
-		description: "Una selecció d'imatges de la casa, els espais comuns i la història de Torre de Mejanell.",
+		heading: 'Galeria de la casa i les seves zones comuns',
+		description: "Una selecció d'imatges de la casa, els espais comuns i les zones exteriors.",
 		tag: 'Fotos',
 	},
 	es: {
-		heading: 'Galería de la casa y su historia',
-		description: 'Una selección de imágenes de la casa, los espacios comunes y la historia de Torre de Mejanell.',
+		heading: 'Galería de la casa y sus zonas comunes',
+		description: 'Una selección de imágenes de la casa, los espacios comunes y las zonas exteriores.',
 		tag: 'Fotos',
 	},
 	en: {
-		heading: 'Gallery of the house and its story',
-		description: 'A selection of images of the house, the shared spaces and the history of Torre de Mejanell.',
+		heading: 'Gallery of the house and its common areas',
+		description: 'A selection of images of the house, the shared spaces and the outdoor areas.',
 		tag: 'Photos',
 	},
 } as const;
 
-import barbacoaImg from '../../assets/pages/la-casa/barbacoa.webp';
+import barbacoaImg from '../../assets/pages/instalacions/barbacoa.webp';
 import cuinaImg from '../../assets/pages/la-casa/cuina-torre-mejanell.webp';
 import dutxaImg from '../../assets/pages/la-casa/dutxa-minusvalids.webp';
 import lavaboImg from '../../assets/pages/la-casa/lavabo-pica.webp';
@@ -36,20 +36,20 @@ import patiInterior2Img from '../../assets/pages/la-casa/pati-interior2.webp';
 import taulaExteriorImg from '../../assets/pages/la-casa/taula-exteiror.webp';
 import zonaComu1Img from '../../assets/pages/la-casa/zona-comu1.webp';
 import zonaComu2Img from '../../assets/pages/la-casa/zona-comu2.webp';
-import historiaTorreImg from '../../assets/pages/historia/historia-torre.webp';
 import torreAntigaImg from '../../assets/pages/historia/torre-mejanell-antiga.webp';
-import vinyaElaboracioImg from '../../assets/pages/historia/vinya/vinya-mejanell-elaboracio.webp';
-import vinyaRecollidaImg from '../../assets/pages/historia/vinya/vinya-mejanell-recollida.webp';
-import vinyaViImg from '../../assets/pages/historia/vinya/vinya-mejanell-vi.webp';
 import room1 from '../../assets/pages/rooms/torre-mejanell-3-persones.webp';
 import room2 from '../../assets/pages/rooms/torre-mejanell-doble2.webp';
 import room3 from '../../assets/pages/rooms/torre-mejanell-2-persones3.webp';
 import room4 from '../../assets/pages/rooms/torre-mejanell-2-persones.webp';
 import room5 from '../../assets/pages/rooms/torre-mejanell-2-persones4.webp';
 import room6 from '../../assets/pages/rooms/torre-mejanell-doble1.webp';
-
-
-
+import exteriorCasaImg from '../../assets/pages/la-casa/exterior-casa.webp';
+import torreDaltImg from '../../assets/pages/la-casa/torre-dalt.webp';
+import torreBaixImg from '../../assets/pages/la-casa/torre-baix.webp';
+import piscinaNitImg from '../../assets/pages/la-casa/piscina-nit.webp';
+import piscinaDiaImg from '../../assets/pages/instalacions/piscina-torre-mejanell.webp';
+import casaArbre from '../../assets/pages/instalacions/casa-arbre-mejanell.webp';
+import bicisMejanell from '../../assets/pages/la-casa/bicis-torre-mejanell.webp';
 
 const housePhotos = [
 	{ src: patiExteriorImg, alt: 'Pati exterior de la casa', span: 'md:col-span-5 md:row-span-2' },
@@ -63,15 +63,17 @@ const housePhotos = [
 	{ src: barbacoaImg, alt: 'Zona de barbacoa', span: 'md:col-span-7 md:row-span-2' },
 	{ src: dutxaImg, alt: 'Dutxa adaptada', span: 'md:col-span-4' },
 	{ src: lavaboImg, alt: 'Lavabo i pica', span: 'md:col-span-4' },
+	{ src: exteriorCasaImg, alt: 'Exterior de la casa', span: 'md:col-span-6' },
+	{ src: torreDaltImg, alt: 'Torre dalt', span: 'md:col-span-6' },
+	{ src: torreBaixImg, alt: 'Torre baix', span: 'md:col-span-6' },
+	{ src: piscinaNitImg, alt: 'Piscina de nit', span: 'md:col-span-6' },
+	{ src: piscinaDiaImg, alt: 'Piscina de dia', span: 'md:col-span-6' },
+	{ src: casaArbre, alt: 'Casa de l\'arbre', span: 'md:col-span-6' },
+	{ src: bicisMejanell, alt: 'Bicicletes de Torre de Mejanell', span: 'md:col-span-6' },
+
 ];
 
-const historyPhotos = [
-	{ src: historiaTorreImg, alt: 'Història de la torre', span: 'md:col-span-7 md:row-span-2' },
-	{ src: torreAntigaImg, alt: 'Imatge antiga de la torre', span: 'md:col-span-5' },
-	{ src: vinyaViImg, alt: 'Vinyes i vi de Mejanell', span: 'md:col-span-4' },
-	{ src: vinyaRecollidaImg, alt: 'Collita de la vinya', span: 'md:col-span-6' },
-	{ src: vinyaElaboracioImg, alt: 'Elaboració del vi', span: 'md:col-span-6' },
-];
+
 
 const roomPhotos = [
     { src: room1, alt: 'Habitació 3 persones', span: 'md:col-span-6' },
@@ -82,7 +84,7 @@ const roomPhotos = [
     { src: room6, alt: 'Habitació doble', span: 'md:col-span-12' },
 ];
 
-const galleryPhotos = [...housePhotos, ...historyPhotos, ...roomPhotos];
+const galleryPhotos = [...housePhotos, ...roomPhotos];
 ---
 
 <section class="bg-[#fcfbfa] px-6 py-16 md:py-24">

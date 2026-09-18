@@ -1,32 +1,109 @@
 ---
 export const lang = 'en';
-export const slug = 'the-origins';
+export const slug = 'origins';
 import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import BuildingAnimation from '../../../src/components/home/BuildTower.astro';
+
+import castellAntic from '../../../src/assets/pages/historia/torre-mejanell-antiga.webp'; 
+import historiaTorre from '../../../src/assets/pages/historia/historia-torre.webp';
+import antigaTorre from '../../../src/assets/pages/historia/historica-torre.webp';
+import contacteTorre from '../../../src/assets/pages/contacte/contacte-torre-mejanell.webp';
+
 ---
 
-<Layout lang={lang} slug={slug} title="The origins | Torre de Mejanell">
+<Layout lang={lang} slug={slug} title="Our history and wine | Torre de Mejanell">
   <main class="bg-[#fcfbf9] text-[#1f1a17] overflow-x-hidden">
-    <section class="max-w-7xl mx-auto px-6 py-20 lg:py-28 space-y-10">
-      <div class="space-y-4 max-w-3xl">
-        <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-[#7a5a3d]">The origins</p>
-        <h1 class="text-4xl md:text-5xl font-serif text-[#1f1a17]">The origins of Torre de Mejanell</h1>
-        <p class="text-lg text-[#6b5f56] leading-relaxed">
-          The place preserves the memory of a medieval fortress that, over time, became a lively and welcoming country house full of history.
-        </p>
-      </div>
+    
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex flex-col lg:flex-row items-center justify-center bg-[#1a1715] px-10 py-20 md:py-0 md:px-20 gap-12 overflow-hidden border-b border-[#2d2a28]">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#26211e] via-[#1a1715] to-[#12100f] pointer-events-none"></div>
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');"></div>
 
-      <div class="grid lg:grid-cols-2 gap-10">
-        <article class="rounded-[2rem] border border-[#e5dcd0] bg-white p-8 shadow-sm space-y-4">
-          <h2 class="text-2xl font-serif text-[#1f1a17]">A medieval legacy</h2>
-          <p class="text-sm leading-relaxed text-[#6b5f56]">The defensive tower, the walls and the heritage complex speak of a history tied to the land and the defence of the territory.</p>
-          <p class="text-sm leading-relaxed text-[#6b5f56]">The old watchtower from the 11th century still stands as a witness to the strategic importance of the site.</p>
-        </article>
-        <article class="rounded-[2rem] border border-[#e5dcd0] bg-[#f6efe4] p-8 shadow-sm space-y-4">
-          <h2 class="text-2xl font-serif text-[#1f1a17]">A living house</h2>
-          <p class="text-sm leading-relaxed text-[#6b5f56]">The farmhouse built in the 14th century was integrated with the tower and now offers a high-quality rural environment, respecting the original forms.</p>
-          <p class="text-sm leading-relaxed text-[#6b5f56]">The restoration has managed to preserve the character of the place while offering comfort and serenity to its guests.</p>
-        </article>
-      </div>
+        <div class="w-full lg:w-1/2 max-w-xl relative z-10 space-y-8 text-left lg:pr-12">
+            <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">Heritage, stone, and transformation</span>
+            <h1 id="hero-title" class="text-5xl md:text-7xl font-serif text-[#f4efe9] tracking-tight leading-[0.95]">
+                How <br><span class="italic text-[#c5a073]">our history</span> was built
+            </h1>
+            <p id="hero-desc" class="text-base text-[#d1ccc6] font-light leading-relaxed max-w-md border-l border-[#c5a073]/30 pl-6">
+                From 11th-century watchtower foundations to its evolution as a grand manor house. An architectural journey sculpted by hand, stone by stone.
+            </p>
+        </div>
+
+        <div id="hero-animation" class="w-full lg:w-1/2 flex justify-center items-center relative z-10">
+            <BuildingAnimation class="w-full h-auto max-w-[550px] lg:max-w-[650px] brightness-[1.1] contrast-[1.2]" />
+        </div>
     </section>
+
+    <!-- Medieval History: text blocks interleaved with photos -->
+    <section class="py-24 px-6 max-w-6xl mx-auto space-y-24">
+
+        <!-- Block 1: The Spanish March -->
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6">
+                <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">8th–11th Centuries</span>
+                <h2 class="text-4xl font-serif text-[#1f1a17]">The Spanish March</h2>
+                <div class="space-y-4 text-base text-[#6b5f56] leading-relaxed">
+                    <p>In the early medieval era, what is now the Segarra region was part of an uneven and unorganized strip of territory that acted as a border between Christians and Muslims. In 711, Arab forces invaded the Iberian Peninsula and continued their expansion into the rest of Europe through the eastern Pyrenees; finally, in 732, they were defeated by the Franks in the famous Battle of Poitiers.</p>
+                    <p>From then on, the Franks gained ground against the Arabs and created a free territory around the Pyrenees, which during the time of Charlemagne came to be called the Spanish March, as it served as a border between Arab-dominated Hispania and the Carolingian Empire. This territory expanded, and various counties emerged, ruled by nobles originating from different parts of the Empire.</p>
+                    <p>As Christian troops advanced across the territory, the various counts granted lands to nobles or the Church so they could repopulate and cultivate them. To achieve this, however, the territory was first filled with defense towers (or watchtowers), some of which evolved into castles.</p>
+                </div>
+            </div>
+            <div class="aspect-[4/3] bg-[#e8e4de] rounded-2xl overflow-hidden">
+                <Image src={antigaTorre} alt="Old Torre de Mejanell, witness to the Spanish March" class="w-full h-full object-cover" />
+            </div>
+        </div>
+
+        <!-- Block 2: The defense towers -->
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="aspect-[4/3] bg-[#e8e4de] rounded-2xl overflow-hidden lg:order-first">
+                <Image src={historiaTorre} alt="Medieval defense tower of the Segarra" class="w-full h-full object-cover" />
+            </div>
+            <div class="space-y-6">
+                <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">10th–12th Centuries</span>
+                <h2 class="text-4xl font-serif text-[#1f1a17]">The Defense Towers</h2>
+                <div class="space-y-4 text-base text-[#6b5f56] leading-relaxed">
+                    <p>In the late 10th and early 11th centuries, defense towers were built around which the various villages that still make up this part of the Segarra region emerged. These were towers of a military character, from which the wall enclosing the small rural settlements originated; their function was to monitor the movement of enemy troops and warn the population in case of an attack so they could take refuge inside the walled core. The towers also communicated with each other.</p>
+                    <p>By the 12th century, as the Christian frontier pushed down toward New Catalonia, these towers lost their original purpose and remained as symbols of feudal power. The castles, in turn, were converted into palace-houses.</p>
+                    <p>These towers were usually cylindrical in shape, with very thick walls (about 1.5 meters wide), and the access door was located some 6 or 7 meters high to make it more impregnable. The tower was accessed via a wooden ladder that could be raised and lowered with ropes. The lower floor is thought to have served as a storehouse, while the remaining floors accommodated soldiers. The upper part ended in battlements, and exterior openings consisted of arrowslits through which soldiers fired their arrows.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Block 3: Torre de Mejanell -->
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6">
+                <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">From the 11th Century to Today</span>
+                <h2 class="text-4xl font-serif text-[#1f1a17]">Torre de Mejanell</h2>
+                <div class="space-y-4 text-base text-[#6b5f56] leading-relaxed">
+                    <p>The origin of the medieval complex of Mejanell, located in the district of Malacara within the municipality of Estaràs, dates back to the 11th century, when the tower was built alongside a church and other dependencies. The first recorded document that refers with absolute certainty to Mejanell dates from 1098.</p>
+                    <p>In the 14th century, the farmhouse was built around the tower, integrating into its curved walls. The house still preserves some original structures, such as the archways, the stable, the wine cellar, the grape press, etc.</p>
+                    <p>In 1638, Ramon de Sabater, lord of Malacara and also of Mejanell, ceded this settlement in emphyteusis (property cession in exchange for an annual payment or census) to Cebrià Domingo. When seigniories were abolished in the 19th century, the property remained in the hands of the Domingo family, who still own it and, after a few years of rehabilitation, have turned it into an independent rural accommodation.</p>
+                </div>
+            </div>
+            <div class="aspect-[4/3] bg-[#e8e4de] rounded-2xl overflow-hidden">
+                <Image src={contacteTorre} alt="Torre de Mejanell today" class="w-full h-full object-cover" />
+            </div>
+        </div>
+    </section>
+
+    <div class="flex justify-center pb-24 pt-4">
+        <a href="/en/prices-and-occupancy" class="inline-flex items-center justify-center relative z-30 rounded-full text-xs px-8 py-4 font-bold bg-[#1f1a17] hover:bg-[#7a5a3d] transition-all duration-300 shadow-md hover:-translate-y-0.5 uppercase tracking-wider" style="color: #f4efe9; isolation: isolate;">
+            Book your stay
+        </a>
+    </div>
   </main>
 </Layout>
+
+<script type="module">
+    import { animate, inView, cubicBezier } from "motion";
+    const premiumEase = cubicBezier(0.16, 1, 0.3, 1);
+
+    if (typeof window !== "undefined") {
+        animate("#hero-title, #hero-desc", { opacity: [0, 1], x: [-20, 0] }, { duration: 1.4, delay: 0.3, easing: premiumEase });
+        animate("#hero-animation", { opacity: [0, 1], scale: [0.95, 1] }, { duration: 1.8, easing: premiumEase });
+        inView(".wine-step", (info) => {
+            animate(info.target, { opacity: [0, 1], y: [40, 0] }, { duration: 1, easing: premiumEase });
+        }, { margin: "-20% 0px -20% 0px" });
+    }
+</script>

@@ -14,15 +14,15 @@ interface Props {
     }>;
 }
 
-const laCasaImages = import.meta.glob<{ default: ImageMetadata }>(
-    '../../assets/pages/la-casa/*.{jpeg,jpg,png,gif,webp}'
+const installationsImages = import.meta.glob<{ default: ImageMetadata }>(
+    '../../assets/pages/{instalacions,la-casa}/*.{jpeg,jpg,png,gif,webp}'
 );
 
 const defaultImagePaths = [
     '../../assets/pages/la-casa/bicis-torre-mejanell.webp',
-    '../../assets/pages/la-casa/casa-arbre-mejanell.webp',
-    '../../assets/pages/la-casa/llit-elastic-torre-mejanell.webp',
-    '../../assets/pages/la-casa/ping-pong-mejanell.webp',
+    '../../assets/pages/instalacions/casa-arbre-mejanell.webp',
+    '../../assets/pages/instalacions/llit-elastic-torre-mejanell.webp',
+    '../../assets/pages/instalacions/ping-pong-mejanell.webp',
 ];
 
 const {
@@ -164,7 +164,7 @@ const safeCards = cards.length >= 4 ? cards.slice(0, 4) : [...cards, ...copy.car
                 <article class="kids-panel" aria-label={card.title}>
                     {
                         (() => {
-                            const assetLoader = card.image ? laCasaImages[card.image] : undefined;
+                            const assetLoader = card.image ? installationsImages[card.image] : undefined;
                             if (assetLoader) {
                                 return (
                                     <Image
@@ -202,7 +202,7 @@ const safeCards = cards.length >= 4 ? cards.slice(0, 4) : [...cards, ...copy.car
                 <article class="kids-panel" aria-label={card.title}>
                     {
                         (() => {
-                            const assetLoader = card.image ? laCasaImages[card.image] : undefined;
+                            const assetLoader = card.image ? installationsImages[card.image] : undefined;
                             if (assetLoader) {
                                 return (
                                     <Image

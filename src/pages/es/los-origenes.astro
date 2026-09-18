@@ -2,31 +2,108 @@
 export const lang = 'es';
 export const slug = 'los-origenes';
 import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import BuildingAnimation from '../../../src/components/home/BuildTower.astro';
+
+import castellAntic from '../../../src/assets/pages/historia/torre-mejanell-antiga.webp'; 
+import historiaTorre from '../../../src/assets/pages/historia/historia-torre.webp';
+import antigaTorre from '../../../src/assets/pages/historia/historica-torre.webp';
+import contacteTorre from '../../../src/assets/pages/contacte/contacte-torre-mejanell.webp';
+
 ---
 
-<Layout lang={lang} slug={slug} title="Los orígenes | Torre de Mejanell">
+<Layout lang={lang} slug={slug} title="Nuestra historia y el vino | Torre de Mejanell">
   <main class="bg-[#fcfbf9] text-[#1f1a17] overflow-x-hidden">
-    <section class="max-w-7xl mx-auto px-6 py-20 lg:py-28 space-y-10">
-      <div class="space-y-4 max-w-3xl">
-        <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-[#7a5a3d]">Los orígenes</p>
-        <h1 class="text-4xl md:text-5xl font-serif text-[#1f1a17]">Los orígenes de Torre de Mejanell</h1>
-        <p class="text-lg text-[#6b5f56] leading-relaxed">
-          El lugar conserva la huella de una fortaleza medieval que, con el paso del tiempo, se transformó en una casa de campo viva, acogedora y llena de historia.
-        </p>
-      </div>
+    
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex flex-col lg:flex-row items-center justify-center bg-[#1a1715] px-10 py-20 md:py-0 md:px-20 gap-12 overflow-hidden border-b border-[#2d2a28]">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#26211e] via-[#1a1715] to-[#12100f] pointer-events-none"></div>
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');"></div>
 
-      <div class="grid lg:grid-cols-2 gap-10">
-        <article class="rounded-[2rem] border border-[#e5dcd0] bg-white p-8 shadow-sm space-y-4">
-          <h2 class="text-2xl font-serif text-[#1f1a17]">Un legado medieval</h2>
-          <p class="text-sm leading-relaxed text-[#6b5f56]">La torre defensiva, los muros y el conjunto patrimonial hablan de una historia ligada a la tierra y a la defensa del territorio.</p>
-          <p class="text-sm leading-relaxed text-[#6b5f56]">La antigua torre de vigilancia del siglo XI se conserva todavía como un testigo de la importancia estratégica del lugar.</p>
-        </article>
-        <article class="rounded-[2rem] border border-[#e5dcd0] bg-[#f6efe4] p-8 shadow-sm space-y-4">
-          <h2 class="text-2xl font-serif text-[#1f1a17]">Una casa viva</h2>
-          <p class="text-sm leading-relaxed text-[#6b5f56]">La masía construida en el siglo XIV se integró con la torre y hoy ofrece un entorno rural de calidad, respetando las formas originales.</p>
-          <p class="text-sm leading-relaxed text-[#6b5f56]">La restauración ha sabido conservar el carácter del lugar sin renunciar a la comodidad y la serenidad que ofrece a los huéspedes.</p>
-        </article>
-      </div>
+        <div class="w-full lg:w-1/2 max-w-xl relative z-10 space-y-8 text-left lg:pr-12">
+            <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">Legado, piedra y transformación</span>
+            <h1 id="hero-title" class="text-5xl md:text-7xl font-serif text-[#f4efe9] tracking-tight leading-[0.95]">
+                Cómo se alzó <br><span class="italic text-[#c5a073]">nuestra historia</span>
+            </h1>
+            <p id="hero-desc" class="text-base text-[#d1ccc6] font-light leading-relaxed max-w-md border-l border-[#c5a073]/30 pl-6">
+                Desde los cimientos de vigilancia del siglo XI hasta su evolución como gran casa solariega. Un viaje arquitectónico esculpido a mano, piedra a piedra.
+            </p>
+        </div>
+
+        <div id="hero-animation" class="w-full lg:w-1/2 flex justify-center items-center relative z-10">
+            <BuildingAnimation class="w-full h-auto max-w-[550px] lg:max-w-[650px] brightness-[1.1] contrast-[1.2]" />
+        </div>
     </section>
+
+    <!-- Historia Medieval: bloques de texto intercalados con fotos -->
+    <section class="py-24 px-6 max-w-6xl mx-auto space-y-24">
+
+        <!-- Bloque 1: La Marca Hispánica -->
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6">
+                <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">Siglos VIII–XI</span>
+                <h2 class="text-4xl font-serif text-[#1f1a17]">La Marca Hispánica</h2>
+                <div class="space-y-4 text-base text-[#6b5f56] leading-relaxed">
+                    <p>En época altomedieval, lo que ahora es la Segarra formaba parte de una franja de territorio desigual y desorganizado que hacía de frontera entre cristianos y musulmanes. En el año 711 los árabes invadieron la Península Ibérica y continuaron su expansión hacia el resto de Europa a través de los Pirineos orientales; finalmente, en el año 732, fueron derrotados por los francos en la famosa batalla de Poitiers.</p>
+                    <p>Desde entonces, los francos fueron ganando terreno a los árabes y crearon un territorio libre alrededor del Pirineo, que en época de Carlomagno pasó a denominarse Marca Hispánica, ya que hacía de frontera entre la Hispania dominada por los árabes y el Imperio carolingio. Este territorio se fue ampliando y surgieron diferentes condados gobernados por nobles originarios de distintas partes del Imperio.</p>
+                    <p>A medida que las tropas cristianas avanzaban sobre el territorio, los diferentes condes entregaban las tierras a nobles o a la iglesia para que las repoblasen y las trabajasen. Para poder hacer esto, sin embargo, el territorio primero se llenó de torres de defensa (o atalaya), algunas de las cuales evolucionaron a castillos.</p>
+                </div>
+            </div>
+            <div class="aspect-[4/3] bg-[#e8e4de] rounded-2xl overflow-hidden">
+                <Image src={antigaTorre} alt="Torre de Mejanell antigua, testimonio de la Marca Hispánica" class="w-full h-full object-cover" />
+            </div>
+        </div>
+
+        <!-- Bloque 2: Les torres de defensa -->
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="aspect-[4/3] bg-[#e8e4de] rounded-2xl overflow-hidden lg:order-first">
+                <Image src={historiaTorre} alt="Torre de defensa medieval de la Segarra" class="w-full h-full object-cover" />
+            </div>
+            <div class="space-y-6">
+                <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">Siglos X–XII</span>
+                <h2 class="text-4xl font-serif text-[#1f1a17]">Las torres de defensa</h2>
+                <div class="space-y-4 text-base text-[#6b5f56] leading-relaxed">
+                    <p>A finales del siglo X —principios del siglo XI— se construyeron torres de defensa a cuyo rededor fueron surgiendo los diferentes pueblos que todavía hoy constituyen esta parte de la Segarra. Eran torres de carácter militar, a partir de las cuales surgía la muralla que cerraba los pequeños núcleos rurales; su función era vigilar el movimiento de tropas enemigas y avisar a la población en caso de ataque para que se refugiara dentro del núcleo amurallado. Las torres también se comunicaban entre ellas.</p>
+                    <p>Ya en el siglo XII, cuando la frontera cristiana fue bajando hacia la Cataluña Nueva, estas torres perdieron su función y quedaron como símbolo de poder del señor feudal. Los castillos, a su vez, se reconvirtieron en casas-palacio.</p>
+                    <p>Estas torres solían ser de forma cilíndrica, con paredes muy gruesas (de unos 1,5 metros de anchura), situándose la puerta de acceso a unos 6 o 7 metros de altura para hacerla más inexpugnable, de modo que a la torre se accedía por una escalera de madera que se bajaba y subía con cuerdas. La planta inferior se supone que servía de almacén y en las restantes se acomodaban los soldados. La parte superior terminaba en almenas y las aberturas al exterior eran saeteras por donde los soldados disparaban sus flechas.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bloque 3: La Torre de Mejanell -->
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6">
+                <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">Del siglo XI al presente</span>
+                <h2 class="text-4xl font-serif text-[#1f1a17]">La Torre de Mejanell</h2>
+                <div class="space-y-4 text-base text-[#6b5f56] leading-relaxed">
+                    <p>El origen del conjunto medieval de Mejanell, situado en el término de Malacara dentro del municipio de Esteras (Estaràs), data del siglo XI, cuando se construyó la torre y a su alrededor una iglesia y otras dependencias. El primer documento del que tenemos constancia que se refiere con total seguridad a Mejanell es de 1098.</p>
+                    <p>En el siglo XIV se construyó la masía alrededor de la torre, integrándose en sus paredes curvadas; la casa todavía conserva algunas estructuras originales, tales como las arcadas, el establo, la bodega, el trujal, etc.</p>
+                    <p>En 1638, Ramon de Sabater, señor de Malacara y también de Mejanell, cede este núcleo en enfiteusis (cesión de una propiedad a cambio de un pago anual o censo) a Cebrià Domingo. Cuando en el siglo XIX se abolieron los señoríos, la propiedad quedó en manos de la familia Domingo, la cual todavía es la propietaria y que, tras unos años de rehabilitación, lo ha convertido en un alojamiento rural independiente.</p>
+                </div>
+            </div>
+            <div class="aspect-[4/3] bg-[#e8e4de] rounded-2xl overflow-hidden">
+                <Image src={contacteTorre} alt="La Torre de Mejanell en la actualidad" class="w-full h-full object-cover" />
+            </div>
+        </div>
+    </section>
+
+    <div class="flex justify-center pb-24 pt-4">
+        <a href="/es/precios-y-ocupacion" class="inline-flex items-center justify-center relative z-30 rounded-full text-xs px-8 py-4 font-bold bg-[#1f1a17] hover:bg-[#7a5a3d] transition-all duration-300 shadow-md hover:-translate-y-0.5 uppercase tracking-wider" style="color: #f4efe9; isolation: isolate;">
+            Reserva tu estancia
+        </a>
+    </div>
   </main>
 </Layout>
+
+<script type="module">
+    import { animate, inView, cubicBezier } from "motion";
+    const premiumEase = cubicBezier(0.16, 1, 0.3, 1);
+
+    if (typeof window !== "undefined") {
+        animate("#hero-title, #hero-desc", { opacity: [0, 1], x: [-20, 0] }, { duration: 1.4, delay: 0.3, easing: premiumEase });
+        animate("#hero-animation", { opacity: [0, 1], scale: [0.95, 1] }, { duration: 1.8, easing: premiumEase });
+        inView(".wine-step", (info) => {
+            animate(info.target, { opacity: [0, 1], y: [40, 0] }, { duration: 1, easing: premiumEase });
+        }, { margin: "-20% 0px -20% 0px" });
+    }
+</script>
