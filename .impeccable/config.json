@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/pages/habitacions.astro"
+        ],
+        "createdAt": "2026-12-06T00:16:01.645Z",
+        "reason": "Claude: #modal-img in the gallery modal gets its src set at runtime by the page script; pre-existing, not a broken image"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/home/ZoneSections.astro"
+        ],
+        "createdAt": "2026-12-06T18:18:24.852Z",
+        "reason": "Claude: #zone-modal-img is the lightbox image; its src is set at runtime by the component script"
+      }
+    ]
+  }
+}

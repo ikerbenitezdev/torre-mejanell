@@ -1,54 +1,107 @@
 ---
 import { Image } from 'astro:assets';
-import casaRural from '../../assets/pages/home/castell-mejanell-aerea.webp';
+// Fotos provisionales del mosaico: cámbialas aquí
+import fotoPrincipal from '../../assets/pages/carrousel/Torre-de-Mejanell-Exterior-06CARR.webp';
+import fotoSuperior from '../../assets/pages/carrousel/Torre-de-Mejanell-interior-04CARR.webp';
+import fotoInferior from '../../assets/pages/carrousel/Torre-de-Mejanell-piscina-01CARR.webp';
 
 interface Props {
   title?: string;
+  description?: string;
   imageAlt?: string;
 }
 
 const {
   title = 'Una antiga masia restaurada i convertida en un allotjament de turisme rural',
-  imageAlt = 'Casa Rural',
+  description,
+  imageAlt = 'Torre de Mejanell',
 } = Astro.props as Props;
+
+const mosaic = [
+  { src: fotoPrincipal, class: 'mosaic-main' },
+  { src: fotoSuperior, class: 'mosaic-top' },
+  { src: fotoInferior, class: 'mosaic-bottom' },
+];
 ---
 
 <section id="evolucion" class="relative z-10 w-full overflow-hidden bg-[#f6efe4]">
-  <!-- <div
-    class="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[38%] bg-[rgba(122,90,61,0.95)] md:h-[44%]"
-    style="clip-path: polygon(0 18%, 18% 8%, 38% 14%, 58% 3%, 78% 8%, 100% 0, 100% 100%, 0 100%);"
-    aria-hidden="true"
-  ></div> -->
-
-  <div class="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-10 lg:px-6 lg:pb-24 lg:pt-20">
-    <div class="max-w-4xl mx-auto text-center mb-16">
-       <h2 id="experiences-title" class="mx-auto max-w-5xl text-center text-4xl leading-[1.1] tracking-[-0.04em] text-[#1f1a17] sm:text-5xl lg:text-[4.4rem] opacity-0">
-         {title}
-       </h2>
+  <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:px-6 lg:pb-24 lg:pt-20">
+    <div id="experiences-text" class="opacity-0">
+      <div class="mb-6 h-[3px] w-16 rounded-full bg-[#c9743e]"></div>
+      <h2 id="experiences-title" class="text-4xl leading-[1.1] tracking-[-0.04em] text-[#1f1a17] sm:text-5xl lg:text-[3.6rem]">
+        {title}
+      </h2>
+      {description && (
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-[#1f1a17]/75">
+          {description}
+        </p>
+      )}
     </div>
 
-    <div class="max-w-5xl mx-auto">
-      <div id="contenedor-presente" class="flex flex-col items-center text-center opacity-0">
-        <div class="w-full shadow-2xl rounded-2xl overflow-hidden border border-white/60">
-          <Image 
-            src={casaRural} 
-            alt={imageAlt} 
-            class="w-full h-auto object-cover" 
+    <div id="experiences-mosaic" class="mosaic">
+      {mosaic.map((item, i) => (
+        <figure class:list={['mosaic-item overflow-hidden shadow-[0_14px_34px_rgba(31,26,23,0.14)] opacity-0', item.class]}>
+          <Image
+            src={item.src}
+            alt={imageAlt}
+            class="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.04]"
+            loading={i === 0 ? 'eager' : 'lazy'}
           />
-        </div>
-      </div>
+        </figure>
+      ))}
     </div>
   </div>
 </section>
 
+<style>
+  /* Tripleta: una foto alta a la izquierda y dos apiladas a la derecha */
+  .mosaic {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    height: 420px;
+  }
+
+  .mosaic-main {
+    grid-row: 1 / span 2;
+  }
+
+  @media (min-width: 640px) {
+    .mosaic {
+      gap: 1rem;
+      height: 520px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .mosaic {
+      height: 580px;
+    }
+
+    /* Desfase vertical para que no quede como una cuadrícula rígida */
+    .mosaic-top {
+      margin-top: 2.5rem;
+    }
+
+    .mosaic-bottom {
+      margin-bottom: 2.5rem;
+    }
+  }
+</style>
+
 <script>
   if (typeof window !== 'undefined') {
     const motion = await import('motion') as any;
-    const { animate, inView } = motion;
+    const { animate, inView, stagger } = motion;
 
     inView('#evolucion', () => {
-      animate('#experiences-title', { opacity: [0, 1], y: [30, 0] }, { duration: 0.8, easing: 'ease-out' });
-      animate('#contenedor-presente', { opacity: [0, 1], y: [50, 0] }, { duration: 0.9, delay: 0.2, easing: [0.25, 1, 0.5, 1] });
+      animate('#experiences-text', { opacity: [0, 1], y: [30, 0] }, { duration: 0.8, ease: 'easeOut' });
+      animate(
+        '#experiences-mosaic .mosaic-item',
+        { opacity: [0, 1], y: [40, 0] },
+        { duration: 0.9, delay: stagger(0.12, { startDelay: 0.2 }), ease: [0.25, 1, 0.5, 1] }
+      );
     }, { margin: '-10%' });
   }
 </script>

@@ -3,15 +3,19 @@ import { Image } from 'astro:assets';
 
 interface Props {
     title: string;
-    subtitle: string;
-    tag: string;
+    subtitle?: string;
+    tag?: string;
     image: ImageMetadata;
+    /** Overlay más suave para fotos que ya son oscuras */
+    lightOverlay?: boolean;
+    /** Hero más alto (85vh en vez de 70vh) */
+    tall?: boolean;
 }
 
-const { title, subtitle, tag, image } = Astro.props;
+const { title, subtitle, tag, image, lightOverlay = false, tall = false } = Astro.props;
 ---
 
-<section class="relative min-h-[70vh] flex flex-col items-center justify-center overflow-hidden border-b border-[#2d2a28]">
+<section class:list={["relative flex", tall ? "min-h-[85vh]" : "min-h-[70vh]", "flex-col items-center justify-center overflow-hidden border-b border-[#2d2a28]"]}>
     <div class="absolute inset-0">
         <Image 
             src={image} 
@@ -21,12 +25,17 @@ const { title, subtitle, tag, image } = Astro.props;
             format="webp"
             loading="eager"
         />
-        <div class="absolute inset-0 bg-gradient-to-b from-[#1a1715]/60 via-[#1a1715]/40 to-[#1a1715]/70"></div>
+        <div class:list={[
+            "absolute inset-0 bg-gradient-to-b",
+            lightOverlay
+                ? "from-[#1a1715]/35 via-[#1a1715]/15 to-[#1a1715]/40"
+                : "from-[#1a1715]/60 via-[#1a1715]/40 to-[#1a1715]/70",
+        ]}></div>
     </div>
 
     <div class="relative z-10 text-center max-w-2xl px-6 space-y-6">
-        <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">{tag}</span>
-        <h1 class="text-5xl md:text-7xl font-serif text-[#f4efe9] tracking-tight">{title}</h1>
-        <p class="text-[#d1ccc6] font-light text-lg">{subtitle}</p>
+        {tag && <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">{tag}</span>}
+        <h1 class:list={["text-5xl md:text-7xl font-serif text-[#f4efe9] tracking-tight", lightOverlay && "[text-shadow:0_2px_24px_rgba(0,0,0,0.45)]"]}>{title}</h1>
+        {subtitle && <p class="text-[#d1ccc6] font-light text-lg">{subtitle}</p>}
     </div>
 </section>

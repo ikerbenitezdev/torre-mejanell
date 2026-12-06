@@ -15,14 +15,14 @@ interface Props {
 }
 
 const installationsImages = import.meta.glob<{ default: ImageMetadata }>(
-    '../../assets/pages/{instalacions,la-casa}/*.{jpeg,jpg,png,gif,webp}'
+    '../../assets/pages/{instalacions,la-casa,home}/*.{jpeg,jpg,png,gif,webp}'
 );
 
 const defaultImagePaths = [
     '../../assets/pages/la-casa/bicis-torre-mejanell.webp',
     '../../assets/pages/instalacions/casa-arbre-mejanell.webp',
     '../../assets/pages/instalacions/llit-elastic-torre-mejanell.webp',
-    '../../assets/pages/instalacions/ping-pong-mejanell.webp',
+    '../../assets/pages/home/Torre-de-Mejanell-interior-42.webp'
 ];
 
 const {

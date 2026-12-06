@@ -1,28 +1,45 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/home/Hero.astro';
-import StaysSelector from '../components/home/StaysSelector.astro';
-import { BedDouble, Trees, ChefHat, Citrus, Coffee } from 'lucide-astro';
-import habitacionsHero from '../assets/pages/rooms/torre-mejanell-3-persones.webp'; 
-import { Image } from 'astro:assets';
-import roomTriple from '../assets/pages/rooms/torre-mejanell-3-persones.webp';
-import roomDoubleGround from '../assets/pages/rooms/torre-mejanell-doble2.webp';
-import roomTwoGroundA from '../assets/pages/rooms/torre-mejanell-2-persones3.webp';
-import roomTwoFirst from '../assets/pages/rooms/torre-mejanell-2-persones.webp';
-import roomTwoGroundB from '../assets/pages/rooms/torre-mejanell-2-persones4.webp';
-import roomDoubleFirst from '../assets/pages/rooms/torre-mejanell-doble1.webp';
-import roomIndividual from '../assets/pages/rooms/habitacio-individual1.webp';
-import roomGroundFloor from '../assets/pages/rooms/habitació planta baixa.webp';
+import { BedDouble, Trees, Citrus, Coffee } from 'lucide-astro';
+import habitacionsHero from '../assets/pages/rooms/Torre-de-Mejanell-interior-30.webp';
+import { Image, getImage } from 'astro:assets';
+import individual40 from '../assets/pages/rooms/Torre-de-Mejanell-interior-40.webp';
+import triple30 from '../assets/pages/rooms/Torre-de-Mejanell-interior-30.webp';
+import triple32 from '../assets/pages/rooms/Torre-de-Mejanell-interior-32.webp';
+import triple33 from '../assets/pages/rooms/Torre-de-Mejanell-interior-33.webp';
+import baixa1a from '../assets/pages/rooms/Torre-de-Mejanell-interior-09.webp';
+import baixa1b from '../assets/pages/rooms/Torre-de-Mejanell-interior-10.webp';
+import baixa2a from '../assets/pages/rooms/Torre-de-Mejanell-interior-11CARR.webp';
+import baixa2b from '../assets/pages/rooms/Torre-de-Mejanell-interior-12.webp';
+import capicuada25 from '../assets/pages/rooms/Torre-de-Mejanell-interior-25.webp';
+import doblePrimera28 from '../assets/pages/rooms/Torre-de-Mejanell-interior-28.webp';
+import dobleSegona35 from '../assets/pages/rooms/Torre-de-Mejanell-interior-35.webp';
+import dobleSegona36 from '../assets/pages/rooms/Torre-de-Mejanell-interior-36.webp';
+import dobleSegona38 from '../assets/pages/rooms/Torre-de-Mejanell-interior-38CARR.webp';
+import distribucioImg from '../assets/pages/home/Torre-de-Mejanell-interior-23.webp';
 
-const rooms = [
-  { title: 'Habitació triple + bressol (Primera Planta)', text: 'Habitació de tres llits individuals amb bressol i bany dins l’habitació.', image: roomTriple },
-  { title: 'Habitació doble (Planta baixa)', text: 'Habitació a la planta baixa per a dues persones amb bany compartit. ', image: roomDoubleFirst },
-  { title: 'Habitació doble (Planta baixa)', text: 'Habitació a la planta baixa amb dos llits amb bany compartit.', image: roomDoubleGround },
-  { title: 'Habitació doble capicuada (Primera Planta)', text: 'Dos llits individuals amb bany compartit.', image: roomTwoFirst },
-  { title: 'Habitació doble (Primera Planta)', text: 'Llit de matrimoni amb bany compartit.', image: roomTwoGroundA },
-  { title: 'Habitació doble (Segona Planta)', text: 'Dos llits individuals amb bany dins l’habitació.', image: roomTwoGroundB },
-  { title: 'Habitació individual (Segona planta)', text: 'Habitació amb 1 llit estàndar amb opció d’afegir un llit supletori.', image: roomIndividual },
+// Ordenadas de planta baixa a segona planta.
+// Las habitaciones con `gallery` muestran un carrusel automático que se amplía con flechas al hacer clic.
+const roomsData: { title: string; text: string; image?: ImageMetadata; gallery?: ImageMetadata[] }[] = [
+  { title: 'Habitació doble (Planta baixa)', text: 'Habitació a la planta baixa per a dues persones amb bany compartit. ', gallery: [baixa1a, baixa1b] },
+  { title: 'Habitació doble (Planta baixa)', text: 'Habitació a la planta baixa amb dos llits amb bany compartit.', gallery: [baixa2a, baixa2b] },
+  { title: 'Habitació triple + bressol (Primera Planta)', text: 'Habitació de tres llits individuals amb bressol i bany dins l’habitació.', gallery: [triple30, triple32, triple33] },
+  { title: 'Habitació doble capicuada (Primera Planta)', text: 'Dos llits individuals amb bany compartit.', gallery: [capicuada25] },
+  { title: 'Habitació doble (Primera Planta)', text: 'Llit de matrimoni amb bany compartit.', gallery: [doblePrimera28] },
+  { title: 'Habitació doble (Segona Planta)', text: 'Dos llits individuals amb bany dins l’habitació.', gallery: [dobleSegona35, dobleSegona36, dobleSegona38] },
+  { title: 'Habitació individual (Segona planta)', text: 'Habitació amb 1 llit estàndar amb opció d’afegir un llit supletori.', gallery: [individual40] },
 ];
+
+// Versiones grandes para el visor ampliado
+const rooms = await Promise.all(
+  roomsData.map(async (room) => ({
+    ...room,
+    galleryLarge: room.gallery
+      ? await Promise.all(room.gallery.map(async (img) => (await getImage({ src: img, width: 1800, format: 'webp' })).src))
+      : undefined,
+  }))
+);
 
 
 export const lang = 'ca';
@@ -32,13 +49,12 @@ export const slug = 'habitacions';
 <Layout lang={lang} slug={slug} title="Habitacions | Castell de Mejanell">
   <main class="text-[#1f1a17] overflow-x-hidden relative">
     
-    <!-- <Hero 
-        tag="La Casa"
+    <Hero
         title="Habitacions"
-        subtitle="Espais dissenyats per descansar i gaudir en família "
         image={habitacionsHero}
-    /> -->
-    <StaysSelector lang={lang}/>
+        lightOverlay
+        tall
+    />
     <section class="py-20 bg-[#fcfbf9]">
     <div class="max-w-6xl mx-auto px-6">
         <div class="mb-16 text-center">
@@ -46,7 +62,7 @@ export const slug = 'habitacions';
             <div class="w-12 h-[1px] bg-[#7a5a3d]/40 mx-auto mt-6"></div>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-12">
+        <div class="grid md:grid-cols-2 gap-12 max-w-3xl mx-auto">
             <!-- Confort -->
             <div class="flex flex-col items-center text-center group">
                 <div class="p-4 rounded-full bg-[#f6efe4] text-[#7a5a3d] mb-6 group-hover:scale-110 transition-transform">
@@ -65,13 +81,6 @@ export const slug = 'habitacions';
                 <p class="text-sm text-[#6b5f56] leading-relaxed">Desperta envoltat de natura, vinyes i camps amb vistes úniques, ideal per desconnectar del ritme de la ciutat.</p>
             </div>
 
-            <!-- Experiencia Gastronómica -->
-            <div class="flex flex-col items-center text-center group">
-                <div class="p-4 rounded-full bg-[#f6efe4] text-[#7a5a3d] mb-6 group-hover:scale-110 transition-transform">
-                    <ChefHat size={32} />
-                </div>
-                <h3 class="font-serif text-xl mb-3">Gastronomia local</h3>
-                <p class="text-sm text-[#6b5f56] leading-relaxed">Tasta els productes de la finca i els esmorzars artesans amb sabors autèntics de proximitat.</p>
             </div>
             </div>
         </div>
@@ -81,30 +90,81 @@ export const slug = 'habitacions';
             <div class="mb-14 rounded-[2rem] border border-[#e5dcd0] bg-white p-6 shadow-sm lg:p-8">
                 <div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
                     <div class="space-y-4">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#7a5a3d]">Mapa de l’allotjament</p>
                         <h3 class="text-2xl font-serif text-[#1f1a17]">Distribució de les habitacions</h3>
-                        <p class="text-base text-[#6b5f56] leading-relaxed">Les estades de Torre de Mejanell s’organitzen entre planta baixa, primera i segona planta, amb espais pensats per a parelles, famílies i grups.</p>
-                        <ul class="space-y-2 text-sm text-[#6b5f56]">
-                            <li>• Planta baixa: habitacions més accessibles i de fàcil accés.</li>
-                            <li>• Primera planta: habitacions dobles i familiars amb bany compartit.</li>
-                            <li>• Segona planta: estades més tranquil·les amb bany interior en algunes unitats.</li>
-                        </ul>
+                        <div class="space-y-5 pt-2">
+                            <div>
+                                <h4 class="text-sm font-bold uppercase tracking-[0.18em] text-[#7a5a3d]">Planta baixa</h4>
+                                <ul class="mt-2 space-y-1.5 text-sm text-[#6b5f56] leading-relaxed">
+                                    <li>• Habitacions dobles de fàcil accés amb bany compartit.</li>
+                                    <li>• Bany accessible a l’entrada de la casa per a persones amb mobilitat reduïda.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold uppercase tracking-[0.18em] text-[#7a5a3d]">Primera planta</h4>
+                                <ul class="mt-2 space-y-1.5 text-sm text-[#6b5f56] leading-relaxed">
+                                    <li>• x2 Habitacions dobles amb bany compartit.</li>
+                                    <li>• Una habitació triple amb bany privat.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold uppercase tracking-[0.18em] text-[#7a5a3d]">Segona planta</h4>
+                                <ul class="mt-2 space-y-1.5 text-sm text-[#6b5f56] leading-relaxed">
+                                    <li>• Habitació doble amb bany privat.</li>
+                                    <li>• Habitació individual que es pot convertir en doble amb un llit supletori.</li>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                     <div class="overflow-hidden rounded-[1.5rem] bg-[#e8e4de] shadow-sm aspect-[4/3]">
-                        <Image src={roomGroundFloor} alt="Mapa de les habitacions de Torre de Mejanell" class="h-full w-full object-cover" loading="eager" />
+                        <Image src={distribucioImg} alt="Interior de la Torre de Mejanell" class="h-full w-full object-cover" loading="eager" />
                     </div>
                 </div>
             </div>
         {rooms.map((room, index) => (
-        <div class="room-card mb-12 grid md:grid-cols-[0.95fr_1.05fr] gap-8 items-center" style={`transition-delay: ${index * 140}ms`}>
+        <>
+        <div class:list={['room-card mb-12 grid gap-8 items-center', index % 2 === 0 ? 'md:grid-cols-[0.95fr_1.05fr]' : 'md:grid-cols-[1.05fr_0.95fr]']} style={`transition-delay: ${index * 140}ms`}>
+          {room.gallery ? (
+            <button
+              type="button"
+              class="room-carousel open-gallery-btn group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl shadow-lg bg-[#e8e4de] aspect-[16/9]"
+              data-gallery={JSON.stringify(room.galleryLarge)}
+              data-index="0"
+              aria-label={`Veure les fotos de ${room.title}`}
+            >
+              {room.gallery.map((img, i) => (
+                <Image
+                  src={img}
+                  alt={room.gallery!.length > 1 ? `${room.title} (${i + 1}/${room.gallery!.length})` : room.title}
+                  class:list={['carousel-slide absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out', i === 0 ? 'opacity-100' : 'opacity-0']}
+                />
+              ))}
+              {room.gallery.length > 1 && (
+                <span class="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+                  {room.gallery.map((_, i) => (
+                    <span class:list={['carousel-dot h-1.5 w-1.5 rounded-full transition-colors duration-500', i === 0 ? 'bg-white' : 'bg-white/45']}></span>
+                  ))}
+                </span>
+              )}
+              <span class="pointer-events-none absolute right-3 top-3 rounded-full bg-black/35 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">Ampliar</span>
+            </button>
+          ) : (
           <div class="overflow-hidden rounded-2xl shadow-lg bg-[#e8e4de] aspect-[16/9]">
-            <Image src={room.image} alt={room.title} class="w-full h-full object-cover object-bottom transition duration-700 ease-out hover:scale-105" />
+            <Image src={room.image!} alt={room.title} class="w-full h-full object-cover object-bottom transition duration-700 ease-out hover:scale-105" />
                 </div>
-          <div class="space-y-4">
+          )}
+          <div class:list={['space-y-4', index % 2 === 1 && 'md:order-first md:text-right']}>
                     <h3 class="text-2xl font-serif text-[#1f1a17]">{room.title}</h3>
             <p class="text-base text-[#6b5f56]">{room.text}</p>
                 </div>
             </div>
+          {index < rooms.length - 1 && (
+            <div class="mx-auto mb-12 flex max-w-3xl items-center gap-4 text-[#c9743e]" aria-hidden="true">
+              <span class="h-px flex-1 bg-current opacity-30"></span>
+              <svg class="h-3 w-3 rotate-45" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="2" width="8" height="8" /></svg>
+              <span class="h-px flex-1 bg-current opacity-30"></span>
+            </div>
+          )}
+        </>
           ))}
           <!-- <Image src={habitacionsHero} alt="Habitacions de la Torre de Mejanell" class="w-full h-auto rounded-2xl shadow-lg" />
           <div class="mt-6 text-center">
@@ -119,7 +179,7 @@ export const slug = 'habitacions';
         <div class="my-12 max-w-3xl mx-auto px-5">
             <p class="text-base text-[#6b5f56] flex items-start text-left gap-2">
                 <span class="h-1 w-1 rotate-45 transform shrink-0 bg-[#7a5a3d] mt-2.5"></span>
-                <span>Per a grups més nombrosos, oferim la possibilitat d'allotjar fins a 18 persones gràcies als sofàs llit disponibles en habitacions seleccionades.</span>
+                <span>Per a grups més nombrosos, oferim la possibilitat d'allotjar fins a 18 persones gràcies als llits supletoris disponibles en habitacions seleccionades.</span>
             </p>
         </div>
     </div>
@@ -182,10 +242,13 @@ export const slug = 'habitacions';
     }, 150);
   }
 
-  function openModal(galleryArray: string[]) {
+  function openModal(galleryArray: string[], startIndex = 0) {
     if (!galleryArray || !modal) return;
     currentGallery = galleryArray;
-    currentIndex = 0;
+    currentIndex = Math.min(Math.max(startIndex, 0), galleryArray.length - 1);
+    // Con una sola foto no hacen falta flechas ni contador
+    const single = galleryArray.length < 2;
+    [prevBtn, nextBtn, counter].forEach((el) => el?.classList.toggle('hidden', single));
 
     if (currentGallery.length > 0) {
       modal.classList.remove('hidden');
@@ -213,11 +276,35 @@ export const slug = 'habitacions';
         const rawData = galleryBtn.getAttribute('data-gallery');
         if (rawData) {
           const parsedGallery = JSON.parse(rawData);
-          if (Array.isArray(parsedGallery)) openModal(parsedGallery);
+          const startIndex = Number(galleryBtn.getAttribute('data-index') ?? 0);
+          if (Array.isArray(parsedGallery)) openModal(parsedGallery, startIndex);
         }
       } catch (err) {
         console.error("Error al abrir la galería:", err);
       }
+    }
+  });
+
+  // Carrusel automático de las habitaciones con varias fotos
+  document.querySelectorAll<HTMLElement>('.room-carousel').forEach((carousel) => {
+    const slides = carousel.querySelectorAll<HTMLElement>('.carousel-slide');
+    const dots = carousel.querySelectorAll<HTMLElement>('.carousel-dot');
+    if (slides.length < 2) return;
+    let index = 0;
+    const show = (next: number) => {
+      slides[index].classList.replace('opacity-100', 'opacity-0');
+      dots[index]?.classList.replace('bg-white', 'bg-white/45');
+      index = next;
+      slides[index].classList.replace('opacity-0', 'opacity-100');
+      dots[index]?.classList.replace('bg-white/45', 'bg-white');
+      carousel.dataset.index = String(index);
+    };
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        // no avanza mientras el visor ampliado está abierto
+        if (modal && !modal.classList.contains('hidden')) return;
+        show((index + 1) % slides.length);
+      }, 3500);
     }
   });
 

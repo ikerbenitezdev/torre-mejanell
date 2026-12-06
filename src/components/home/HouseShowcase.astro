@@ -1,14 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 
-import cuina from '../../assets/pages/la-casa/cuina-torre-mejanell.webp';
-import zonaComu from '../../assets/pages/la-casa/zona-comu1.webp';
-import piscina from '../../assets/pages/instalacions/piscina-torre-mejanell.webp';
-import campVinya from '../../assets/pages/historia/vinya/camp-vinya.webp';
 import patiInterior from '../../assets/pages/la-casa/pati-interior2.webp';
-import ducha from '../../assets/pages/la-casa/minusvalids2.webp';
-import piscina2 from '../../assets/pages/home/piscina-torre-mejanel.webp';
-import menjador from '../../assets/pages/la-casa/menjador.webp';
+import exterior06 from '../../assets/pages/carrousel/Torre-de-Mejanell-Exterior-06CARR.webp';
+import exterior08 from '../../assets/pages/carrousel/Torre-de-Mejanell-Exterior-08CARR.webp';
+import exterior10 from '../../assets/pages/carrousel/Torre-de-Mejanell-Exterior-10CARR.webp';
+import bodega06 from '../../assets/pages/carrousel/Torre-de-Mejanell-Bodega-06CARR.webp';
+import interior04 from '../../assets/pages/carrousel/Torre-de-Mejanell-interior-04CARR.webp';
+import interior11 from '../../assets/pages/carrousel/Torre-de-Mejanell-interior-11CARR.webp';
+import interior16 from '../../assets/pages/carrousel/Torre-de-Mejanell-interior-16CARR.webp';
+import interior38 from '../../assets/pages/carrousel/Torre-de-Mejanell-interior-38CARR.webp';
+import piscina01 from '../../assets/pages/carrousel/Torre-de-Mejanell-piscina-01CARR.webp';
+
 interface Props {
     lang?: 'ca' | 'es' | 'en';
     title?: string;
@@ -22,7 +25,18 @@ const altByLang = {
     en: 'Spaces at Torre de Mejanell',
 } as const;
 
-const gallery = [cuina, zonaComu, patiInterior, piscina, menjador, piscina2, campVinya, ducha];
+const gallery = [
+    exterior06,
+    interior04,
+    piscina01,
+    interior11,
+    patiInterior,
+    exterior08,
+    interior16,
+    bodega06,
+    interior38,
+    exterior10,
+];
 // Solo 3 cartas a la vista; el resto queda oculto y el JS las va rotando
 const track = gallery;
 ---
