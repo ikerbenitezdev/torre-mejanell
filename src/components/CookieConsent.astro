@@ -1,8 +1,11 @@
 ---
-// Simple cookie-consent component with client-side language detection
+// Aviso de galetes, traducido según el idioma de la página
+import { legalPath, type Lang } from '../data/legal';
+const { lang = 'ca' } = Astro.props as { lang?: Lang };
+const policyUrl = legalPath('cookies', lang);
 ---
 
-<div id="cookie-consent" role="dialog" aria-live="polite" class="fixed inset-x-6 md:inset-x-auto md:right-6 md:left-auto bottom-6 md:bottom-8 z-50 hidden">
+<div id="cookie-consent" data-lang={lang} data-policy={policyUrl} role="dialog" aria-live="polite" class="fixed inset-x-6 md:inset-x-auto md:right-6 md:left-auto bottom-6 md:bottom-8 z-50 hidden">
   <div class="max-w-3xl mx-auto md:mx-0 bg-[#7a5a3d] text-white rounded-xl shadow-xl p-5 md:p-6 flex flex-col md:flex-row items-start md:items-center gap-4 border border-black/5">
     <div class="flex-1">
       <p id="cc-title" class="font-semibold text-sm text-white"></p>
@@ -21,16 +24,37 @@
   const translations = {
     ca: {
       title: 'Som transparents amb les galetes',
-      text: "Ens agrada cuidar la teva experiència: fem servir algunes galetes per recordar preferències i millorar el web. Pots acceptar-les o rebutjar-les. Consulta la nostra ",
+      text: 'Guardem la teva decisió en aquest navegador. Alguns continguts de tercers, com el mapa o el calendari de disponibilitat, poden instal·lar les seves galetes. Consulta la nostra',
       policyLabel: 'Política de galetes',
       accept: 'Acceptar',
       reject: 'No, gràcies'
+    },
+    es: {
+      title: 'Somos transparentes con las cookies',
+      text: 'Guardamos tu decisión en este navegador. Algunos contenidos de terceros, como el mapa o el calendario de disponibilidad, pueden instalar sus cookies. Consulta nuestra',
+      policyLabel: 'Política de cookies',
+      accept: 'Aceptar',
+      reject: 'No, gracias'
+    },
+    en: {
+      title: 'We are transparent about cookies',
+      text: 'We store your choice in this browser. Some third-party content, such as the map or the availability calendar, may set its own cookies. See our',
+      policyLabel: 'Cookie policy',
+      accept: 'Accept',
+      reject: 'No, thanks'
+    },
+    fr: {
+      title: 'Nous sommes transparents sur les cookies',
+      text: 'Nous enregistrons votre choix dans ce navigateur. Certains contenus tiers, comme la carte ou le calendrier de disponibilités, peuvent déposer leurs propres cookies. Consultez notre',
+      policyLabel: 'Politique de cookies',
+      accept: 'Accepter',
+      reject: 'Non, merci'
     }
   };
 
-  // Force Catalan regardless of browser language
   function getLang() {
-    return 'ca';
+    const lang = document.getElementById('cookie-consent')?.dataset.lang;
+    return lang && lang in translations ? lang : 'ca';
   }
 
   function showConsent() {
@@ -51,7 +75,8 @@
       if (saved) return; // already decided
 
       const lang = getLang();
-      const t = translations[lang] || translations['en'];
+      const t = translations[lang];
+      const policyUrl = document.getElementById('cookie-consent')?.dataset.policy || '/politica-de-galetes/';
 
       const titleEl = document.getElementById('cc-title');
       const textEl = document.getElementById('cc-text');
@@ -60,8 +85,12 @@
 
       if (titleEl) titleEl.textContent = t.title;
       if (textEl) {
-        // insert human text + link to policy (assumes page exists at /politica-de-galetes)
-        textEl.innerHTML = `${t.text}<a href="/politica-de-galetes" class="underline font-medium text-[#1f1a17]"> ${t.policyLabel}</a>.`;
+        textEl.textContent = `${t.text} `;
+        const link = document.createElement('a');
+        link.href = policyUrl;
+        link.className = 'underline font-medium text-white';
+        link.textContent = t.policyLabel;
+        textEl.append(link, '.');
       }
       if (acceptBtn) acceptBtn.textContent = t.accept;
       if (rejectBtn) rejectBtn.textContent = t.reject;

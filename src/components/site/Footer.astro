@@ -1,16 +1,18 @@
 ---
-const { lang = 'ca' } = Astro.props as { lang?: 'ca' | 'es' | 'en' };
+const { lang = 'ca' } = Astro.props as { lang?: 'ca' | 'es' | 'en' | 'fr' };
 
 import logoNegre from '../../../public/logo-negre-torre-mejanell.svg';
+import { legalPath } from '../../data/legal';
 
 // Traducciones para los enlaces legales
 const legalLabels = {
-    ca: { privacy: 'Política de privacitat', notices: 'Avís legals', cookies: 'Política de cookies' },
+    ca: { privacy: 'Política de privacitat', notices: 'Avís legal', cookies: 'Política de galetes' },
     es: { privacy: 'Política de privacidad', notices: 'Aviso legal', cookies: 'Política de cookies' },
-    en: { privacy: 'Privacy policy', notices: 'Legal notice', cookies: 'Cookies policy' }
+    en: { privacy: 'Privacy policy', notices: 'Legal notice', cookies: 'Cookie policy' },
+    fr: { privacy: 'Politique de confidentialité', notices: 'Mentions légales', cookies: 'Politique de cookies' }
 };
 
-const basePaths = { ca: '/', es: '/es/', en: '/en/' } as const;
+const basePaths = { ca: '/', es: '/es/', en: '/en/', fr: '/fr/' } as const;
 const base = basePaths[lang];
 ---
 
@@ -45,13 +47,13 @@ const base = basePaths[lang];
 
             <!-- Columna 4 y 5: Enlaces Legales alineados a la derecha -->
             <div class="sm:col-span-2 md:col-span-1 lg:col-span-2 flex flex-col sm:flex-row md:flex-col lg:flex-row gap-4 sm:gap-8 md:gap-3 lg:gap-8 md:items-start lg:items-center lg:justify-end text-sm">
-                <a href={`${base}politica-privacitat/`} class="text-[#4a413a] font-medium hover:text-[#7a5a3d] transition-colors whitespace-nowrap">
+                <a href={legalPath('privacy', lang)} class="text-[#4a413a] font-medium hover:text-[#7a5a3d] transition-colors whitespace-nowrap">
                     {legalLabels[lang].privacy}
                 </a>
-                <a href={`${base}avis-legal/`} class="text-[#4a413a] font-medium hover:text-[#7a5a3d] transition-colors whitespace-nowrap">
+                <a href={legalPath('notice', lang)} class="text-[#4a413a] font-medium hover:text-[#7a5a3d] transition-colors whitespace-nowrap">
                     {legalLabels[lang].notices}
                 </a>
-                <a href={`${base}politica-cookies/`} class="text-[#4a413a] font-medium hover:text-[#7a5a3d] transition-colors whitespace-nowrap">
+                <a href={legalPath('cookies', lang)} class="text-[#4a413a] font-medium hover:text-[#7a5a3d] transition-colors whitespace-nowrap">
                     {legalLabels[lang].cookies}
                 </a>
             </div>

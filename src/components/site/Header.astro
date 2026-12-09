@@ -1,58 +1,60 @@
 ---
 const { lang = 'ca', slug = '' } = Astro.props as {
-    lang?: 'ca' | 'es' | 'en';
+    lang?: 'ca' | 'es' | 'en' | 'fr';
     slug?: string;
 };
 
 import logo from '../../../public/logo-blanc-torre-mejanell.svg';
 import logoNegre from '../../../public/logo-negre-torre-mejanell.svg';
 
-const basePaths = { ca: '/', es: '/es/', en: '/en/' } as const;
+const basePaths = { ca: '/', es: '/es/', en: '/en/', fr: '/fr/' } as const;
 
 const routeGroups = [
-    { ca: '', es: '', en: '' },
-    { ca: 'historia', es: 'historia', en: 'history' },
-    { ca: 'habitacions', es: 'habitaciones', en: 'rooms' },
-    { ca: 'la-casa', es: 'la-casa', en: 'the-house' },
-    { ca: 'entorn', es: 'entorno', en: 'surroundings' },
-    { ca: 'localitzacio', es: 'como-llegar', en: 'location' },
-    { ca: 'fotos', es: 'fotos', en: 'photos' },
-    { ca: 'preus-i-reserves', es: 'precios-y-reservas', en: 'prices-and-booking' },
-    { ca: 'turisme', es: 'turismo', en: 'tourism' },
-    { ca: 'opinions', es: 'opiniones', en: 'reviews' },
-    { ca: 'preus-i-ocupacio', es: 'precios-y-ocupacion', en: 'prices-and-occupancy' },
-    { ca: 'la-vinya', es: 'la-viña', en: 'the-vineyard' },
-    { ca: 'els-origens', es: 'los-origenes', en: 'the-origins' },
-    { ca: 'zones-comuns', es: 'zonas-comunes', en: 'common-areas' },
-    { ca: 'instalacions', es: 'instalaciones', en: 'facilities' },
-    { ca: 'contacte', es: 'contacto', en: 'contact' },
-    { ca: 'politica-de-galetes', es: 'politica-de-galetes', en: 'cookie-policy' },
+    { ca: '', es: '', en: '', fr: '' },
+    { ca: 'historia', es: 'historia', en: 'history', fr: 'histoire' },
+    { ca: 'habitacions', es: 'habitaciones', en: 'rooms', fr: 'chambres' },
+    { ca: 'la-casa', es: 'la-casa', en: 'the-house', fr: 'la-maison' },
+    { ca: 'entorn', es: 'entorno', en: 'surroundings', fr: 'environs' },
+    { ca: 'localitzacio', es: 'como-llegar', en: 'location', fr: 'acces' },
+    { ca: 'fotos', es: 'fotos', en: 'photos', fr: 'photos' },
+    { ca: 'preus-i-reserves', es: 'precios-y-reservas', en: 'prices-and-booking', fr: 'tarifs-et-reservations' },
+    { ca: 'turisme', es: 'turismo', en: 'tourism', fr: 'tourisme' },
+    { ca: 'opinions', es: 'opiniones', en: 'reviews', fr: 'avis' },
+    { ca: 'preus-i-ocupacio', es: 'precios-y-ocupacion', en: 'prices-and-occupancy', fr: 'tarifs-et-disponibilites' },
+    { ca: 'la-vinya', es: 'la-viña', en: 'the-vineyard', fr: 'le-vignoble' },
+    { ca: 'els-origens', es: 'los-origenes', en: 'the-origins', fr: 'les-origines' },
+    { ca: 'zones-comuns', es: 'zonas-comunes', en: 'common-areas', fr: 'espaces-communs' },
+    { ca: 'instalacions', es: 'instalaciones', en: 'facilities', fr: 'equipements' },
+    { ca: 'contacte', es: 'contacto', en: 'contact', fr: 'contact' },
+    { ca: 'avis-legal', es: 'aviso-legal', en: 'legal-notice', fr: 'mentions-legales' },
+    { ca: 'politica-de-privacitat', es: 'politica-de-privacidad', en: 'privacy-policy', fr: 'politique-de-confidentialite' },
+    { ca: 'politica-de-galetes', es: 'politica-de-cookies', en: 'cookie-policy', fr: 'politique-de-cookies' },
 ] as const;
 
-const pricingSlugs = { ca: 'preus-i-ocupacio', es: 'precios-y-ocupacion', en: 'prices-and-occupancy' } as const;
-const bookingLabels = { ca: 'Preus i ocupació', es: 'Precios y ocupación', en: 'Prices & Occupancy' } as const;
+const pricingSlugs = { ca: 'preus-i-ocupacio', es: 'precios-y-ocupacion', en: 'prices-and-occupancy', fr: 'tarifs-et-disponibilites' } as const;
+const bookingLabels = { ca: 'Preus i ocupació', es: 'Precios y ocupación', en: 'Prices & Occupancy', fr: 'Tarifs et disponibilités' } as const;
 
 // Estructura de páginas incluyendo los submenús de "La Casa"
 const pages = [
-    {   labels: { ca: 'Història', es: 'Historia', en: 'History' }, 
-        slugs: { ca: 'historia', es: 'historia', en: 'history' },
+    {   labels: { ca: 'Història', es: 'Historia', en: 'History', fr: 'Histoire' }, 
+        slugs: { ca: 'historia', es: 'historia', en: 'history', fr: 'histoire' },
         children: [
-            { labels: { ca: 'Els Orígens', es: 'Los Orígenes', en: 'The Origins' }, slugs: { ca: 'els-origens', es: 'los-origenes', en: 'the-origins' } },
-            { labels: { ca: 'La Vinya', es: 'La Viña', en: 'The Vineyard' }, slugs: { ca: 'la-vinya', es: 'la-viña', en: 'the-vineyard' } },
+            { labels: { ca: 'Els Orígens', es: 'Los Orígenes', en: 'The Origins', fr: 'Les Origines' }, slugs: { ca: 'els-origens', es: 'los-origenes', en: 'the-origins', fr: 'les-origines' } },
+            { labels: { ca: 'La Vinya', es: 'La Viña', en: 'The Vineyard', fr: 'Le Vignoble' }, slugs: { ca: 'la-vinya', es: 'la-viña', en: 'the-vineyard', fr: 'le-vignoble' } },
         ]
     },
     { 
-        labels: { ca: 'La Casa', es: 'La Casa', en: 'The House' }, 
-        slugs: { ca: 'la-casa', es: 'la-casa', en: 'the-house' },
+        labels: { ca: 'La Casa', es: 'La Casa', en: 'The House', fr: 'La Maison' }, 
+        slugs: { ca: 'la-casa', es: 'la-casa', en: 'the-house', fr: 'la-maison' },
         children: [
-            { labels: { ca: 'Habitacions', es: 'Habitaciones', en: 'Rooms' }, slugs: { ca: 'habitacions', es: 'habitaciones', en: 'rooms' } },
-            { labels: { ca: 'Zones Comuns', es: 'Zonas Comunes', en: 'Common Areas' }, slugs: { ca: 'zones-comuns', es: 'zonas-comunes', en: 'common-areas' } },
-            { labels: { ca: 'Instal·lacions', es: 'Instalaciones', en: 'Facilities' }, slugs: { ca: 'instalacions', es: 'instalaciones', en: 'facilities' } }
+            { labels: { ca: 'Habitacions', es: 'Habitaciones', en: 'Rooms', fr: 'Chambres' }, slugs: { ca: 'habitacions', es: 'habitaciones', en: 'rooms', fr: 'chambres' } },
+            { labels: { ca: 'Zones Comuns', es: 'Zonas Comunes', en: 'Common Areas', fr: 'Espaces communs' }, slugs: { ca: 'zones-comuns', es: 'zonas-comunes', en: 'common-areas', fr: 'espaces-communs' } },
+            { labels: { ca: 'Instal·lacions', es: 'Instalaciones', en: 'Facilities', fr: 'Équipements' }, slugs: { ca: 'instalacions', es: 'instalaciones', en: 'facilities', fr: 'equipements' } }
         ]
     },
-    { labels: { ca: 'Entorn', es: 'Entorno', en: 'Surroundings' }, slugs: { ca: 'entorn', es: 'entorno', en: 'surroundings' } },
-    { labels: { ca: 'Fotos', es: 'Fotos', en: 'Photos' }, slugs: { ca: 'fotos', es: 'fotos', en: 'photos' } },
-    { labels: { ca: 'Contacte', es: 'Contacto', en: 'Contact' }, slugs: { ca: 'contacte', es: 'contacto', en: 'contact' } }
+    { labels: { ca: 'Entorn', es: 'Entorno', en: 'Surroundings', fr: 'Environs' }, slugs: { ca: 'entorn', es: 'entorno', en: 'surroundings', fr: 'environs' } },
+    { labels: { ca: 'Fotos', es: 'Fotos', en: 'Photos', fr: 'Photos' }, slugs: { ca: 'fotos', es: 'fotos', en: 'photos', fr: 'photos' } },
+    { labels: { ca: 'Contacte', es: 'Contacto', en: 'Contact', fr: 'Contact' }, slugs: { ca: 'contacte', es: 'contacto', en: 'contact', fr: 'contact' } }
 
 ];
 
@@ -67,22 +69,31 @@ const localizedSlugs = currentItem
             ca: currentSlug,
             es: currentSlug,
             en: currentSlug,
+            fr: currentSlug,
         };
 
-const buildPath = (targetLang: 'ca' | 'es' | 'en', itemSlug: string) => {
+const buildPath = (targetLang: 'ca' | 'es' | 'en' | 'fr', itemSlug: string) => {
     const base = basePaths[targetLang];
     return itemSlug ? `${base}${itemSlug}/` : base;
 };
 
-const getLocalizedPath = (targetLang: 'ca' | 'es' | 'en') => {
+const getLocalizedPath = (targetLang: 'ca' | 'es' | 'en' | 'fr') => {
     const targetSlug = localizedSlugs[targetLang] ?? '';
     return buildPath(targetLang, targetSlug);
 };
+
+const navLabels = {
+    ca: { main: 'Navegació principal', open: 'Obrir el menú', close: 'Tancar el menú' },
+    es: { main: 'Navegación principal', open: 'Abrir el menú', close: 'Cerrar el menú' },
+    en: { main: 'Main navigation', open: 'Open menu', close: 'Close menu' },
+    fr: { main: 'Navigation principale', open: 'Ouvrir le menu', close: 'Fermer le menu' },
+}[lang];
 
 const languageLinks = [
     { code: 'ca', label: 'CA' },
     { code: 'es', label: 'ES' },
     { code: 'en', label: 'EN' },
+    { code: 'fr', label: 'FR' },
 ] as const;
 
 const currentPath = currentItem ? currentItem.slugs[lang] : slug;
@@ -98,7 +109,7 @@ const isHome = !slug;
             <img src={isHome ? logo.src : logoNegre.src} alt="Castell de Mejanell" class="h-14 md:h-16 w-auto" />
         </a>
 
-        <nav class="hidden flex-1 items-center justify-center gap-8 xl:flex" aria-label="Principal Escritorio">
+        <nav class="hidden flex-1 items-center justify-center gap-8 xl:flex" aria-label={navLabels.main}>
             {pages.map((item) => {
                 const href = buildPath(lang, item.slugs[lang]);
                 const isActive = currentPath === item.slugs[lang];
@@ -201,7 +212,7 @@ const isHome = !slug;
 
             <a id="desktop-booking-link" href={buildPath(lang, pricingSlugs[lang])} class:list={[
                 'booking-link items-center justify-center rounded-full text-xs px-3 py-2 sm:text-sm sm:px-5 sm:py-2.5 font-bold transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shadow-sm',
-                isHome ? 'border border-[#8A0E14] bg-[#8A0E14] text-white hover:bg-[#8A0E14]' : 'border border-[#1f1a17] bg-[#1f1a17] !text-[#f8f4ec] hover:bg-[#332c28]',
+                'border border-[#1f1a17]/15 bg-[#efe3d0] !text-[#1f1a17] hover:bg-[#e6d5ba]',
             ]}>
                 {bookingLabels[lang]}
             </a>
@@ -212,7 +223,7 @@ const isHome = !slug;
                     'inline-flex items-center justify-center rounded-full border px-3.5 py-3 transition-colors xl:hidden shadow-sm',
                     isHome ? 'border-white/25 bg-white/5 text-white hover:bg-white/10' : 'border-[#1f1a17]/10 bg-white/80 text-[#1f1a17] hover:bg-white',
                 ]} 
-                aria-label="Obrir Menú"
+                aria-label={navLabels.open}
                 aria-expanded="false"
             >
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -228,14 +239,14 @@ const isHome = !slug;
 <div id="mobile-menu-panel" class="fixed top-0 right-0 z-[70] h-screen w-full max-w-[320px] bg-[#f6efe4] text-[#1f1a17] p-6 shadow-2xl overflow-y-auto" style="transform: translateX(100%);">
     <div class="flex items-center justify-between mb-8 pb-4 border-b border-black/5">
         <span class="text-sm font-bold uppercase tracking-[0.2em] text-[#7a5a3d]">Menú</span>
-        <button type="button" id="mobile-menu-close" class="p-2 rounded-full hover:bg-black/5 text-[#1f1a17]" aria-label="Tancar Menú">
+        <button type="button" id="mobile-menu-close" class="p-2 rounded-full hover:bg-black/5 text-[#1f1a17]" aria-label={navLabels.close}>
             <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
         </button>
     </div>
 
-    <nav class="flex flex-col gap-1.5" aria-label="Principal Mòbil">
+    <nav class="flex flex-col gap-1.5" aria-label={navLabels.main}>
         {pages.map((item) => {
             const href = buildPath(lang, item.slugs[lang]);
             const isActive = currentPath === item.slugs[lang];

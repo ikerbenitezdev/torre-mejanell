@@ -1,0 +1,44 @@
+---
+export const lang = 'ca';
+export const slug = 'avis-legal';
+import LegalPage from '../components/legal/LegalPage.astro';
+import { legal, legalPath } from '../data/legal';
+---
+
+<LegalPage lang={lang} page="notice" title="Avís legal" description="Avís legal i condicions d'ús del web de Torre de Mejanell.">
+	<h2>1. Dades identificatives</h2>
+	<p>En compliment de l'article 10 de la Llei 34/2002, de serveis de la societat de la informació i de comerç electrònic (LSSI-CE), t'informem de les dades del titular d'aquest web:</p>
+	<dl>
+		<dt>Titular</dt><dd>{legal.owner}</dd>
+		<dt>NIF</dt><dd>{legal.taxId}</dd>
+		<dt>Nom comercial</dt><dd>{legal.tradeName}</dd>
+		<dt>Adreça</dt><dd>{legal.address}</dd>
+		<dt>Correu</dt><dd><a href={`mailto:${legal.email}`}>{legal.email}</a></dd>
+		<dt>Telèfon</dt><dd>{legal.phones.join(' · ')}</dd>
+		<dt>Registre de Turisme</dt><dd>{legal.tourismRegistry}</dd>
+		{legal.mercantileRegistry && (<><dt>Registre Mercantil</dt><dd>{legal.mercantileRegistry}</dd></>)}
+	</dl>
+
+	<h2>2. Objecte</h2>
+	<p>Aquest web ({legal.domain}) té com a finalitat donar a conèixer l'allotjament rural Torre de Mejanell, les seves instal·lacions i el seu entorn, i facilitar el contacte i la reserva amb les persones interessades.</p>
+	<p>L'accés i l'ús del web atribueixen la condició d'usuari i impliquen l'acceptació d'aquest avís legal. Si no hi estàs d'acord, et demanem que no facis servir el web.</p>
+
+	<h2>3. Condicions d'ús</h2>
+	<p>L'usuari es compromet a fer un ús adequat del web i dels seus continguts, d'acord amb la llei, la bona fe i aquest avís legal. En concret, no farà servir el web per a activitats il·lícites ni per introduir virus o qualsevol altre sistema que pugui danyar-lo.</p>
+
+	<h2>4. Propietat intel·lectual i industrial</h2>
+	<p>Tots els continguts del web (textos, fotografies, imatges, logotips, disseny i codi) són propietat del titular o de tercers que n'han autoritzat l'ús, i estan protegits per la normativa de propietat intel·lectual i industrial. Queda prohibida la seva reproducció, distribució o transformació, totals o parcials, sense l'autorització expressa del titular.</p>
+
+	<h2>5. Responsabilitat</h2>
+	<p>El titular treballa perquè la informació del web sigui correcta i estigui actualitzada, però no garanteix l'absència d'errors i es reserva el dret de modificar-ne els continguts en qualsevol moment. Els preus, la disponibilitat i les condicions que es mostren tenen caràcter informatiu fins que es confirmi la reserva.</p>
+	<p>El titular no es fa responsable dels danys derivats d'interrupcions del servei, errors tècnics o de l'ús inadequat del web per part de l'usuari.</p>
+
+	<h2>6. Enllaços a tercers</h2>
+	<p>El web pot incloure enllaços o continguts integrats de tercers (per exemple, mapes de Google o el calendari de disponibilitat d'Escapada Rural). El titular no controla aquests serveis ni es fa responsable dels seus continguts ni de les seves polítiques de privacitat.</p>
+
+	<h2>7. Protecció de dades i galetes</h2>
+	<p>El tractament de les dades personals es descriu a la <a href={legalPath('privacy', lang)}>Política de privacitat</a>, i l'ús de galetes, a la <a href={legalPath('cookies', lang)}>Política de galetes</a>.</p>
+
+	<h2>8. Legislació aplicable i jurisdicció</h2>
+	<p>Aquest avís legal es regeix per la legislació espanyola. Per resoldre qualsevol controvèrsia, les parts se sotmeten als jutjats i tribunals que corresponguin segons la normativa vigent; si l'usuari té la condició de consumidor, seran competents els del seu domicili.</p>
+</LegalPage>

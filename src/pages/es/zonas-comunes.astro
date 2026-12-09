@@ -2,40 +2,87 @@
 export const lang = 'es';
 export const slug = 'zonas-comunes';
 import Layout from '../../layouts/Layout.astro';
+import ZoneSections from '../../components/home/ZoneSections.astro';
 import Hero from '../../components/home/Hero.astro';
-import ZonesGrid from '../../components/home/ZonesGrid.astro';
 
-import imgHero from '../../assets/pages/la-casa/zona-comu1.webp';
+import imgHero from '../../assets/pages/interior/Torre-de-Mejanell-interior-16CARR.webp';
+
+// Cuina i menjador
+import cuinaMenjador02 from '../../assets/pages/interior/Torre-de-Mejanell-interior-02.webp';
 import cuina from '../../assets/pages/la-casa/cuina-torre-mejanell.webp';
-import dutxa from '../../assets/pages/la-casa/dutxa-minusvalids.webp';
 import menjador from '../../assets/pages/la-casa/menjador.webp';
+
+// Sala d'estar
+import salaEstar16 from '../../assets/pages/interior/Torre-de-Mejanell-interior-16CARR.webp';
+import salaEstar17 from '../../assets/pages/interior/Torre-de-Mejanell-interior-17.webp';
+
+// Pati interior
+import patiInterior05 from '../../assets/pages/interior/Torre-de-Mejanell-interior-05.webp';
+import patiInterior06 from '../../assets/pages/interior/Torre-de-Mejanell-interior-06.webp';
+import patiInterior07 from '../../assets/pages/interior/Torre-de-Mejanell-interior-07.webp';
+
+// Espais exteriors
 import patiExterior from '../../assets/pages/la-casa/pati-exterior.webp';
-import patiInterior2 from '../../assets/pages/la-casa/pati-interior2.webp';
-import taulaExteiror from '../../assets/pages/la-casa/taula-exteiror.webp';
-import zonaComu2 from '../../assets/pages/la-casa/zona-comu2.webp';
+import taulaExterior from '../../assets/pages/la-casa/taula-exteiror.webp';
 import barbacoa from '../../assets/pages/instalacions/barbacoa.webp';
 import piscina from '../../assets/pages/instalacions/piscina-torre-mejanell.webp';
 
-const spaces = [
-  { title: 'Cocina', image: cuina },
-  { title: 'Comedor', image: menjador },
-  { title: 'Patio interior', image: patiInterior2 },
-  { title: 'Exterior', image: patiExterior },
-  { title: 'Mesa exterior', image: taulaExteiror },
-  { title: 'Zona común', image: zonaComu2 },
-  { title: 'Lavabo adaptado', image: dutxa },
-  // { title: 'Lavabo con pica', image: lavabo },
-  { title: 'Barbacoa', image: barbacoa },
-  { title: 'Piscina', image: piscina },
+// Banys compartits
+import bany08 from '../../assets/pages/interior/Torre-de-Mejanell-interior-08PP.webp';
+import bany14Adaptat from '../../assets/pages/interior/Torre-de-Mejanell-interior-14PPAdp.webp';
+import bany15Adaptat from '../../assets/pages/interior/Torre-de-Mejanell-interior-15PPAd.webp';
+import bany26 from '../../assets/pages/interior/Torre-de-Mejanell-interior-26SPc.webp';
+import bany27 from '../../assets/pages/interior/Torre-de-Mejanell-interior-27SPC.webp';
+
+// Cada sección: título, texto opcional y fotos del carrusel (cámbialas aquí)
+const zones = [
+    {
+        title: 'Cocina y comedor',
+        text: 'Una cocina totalmente equipada y un comedor amplio para compartir mesa y sobremesa en familia o con amigos.',
+        images: [cuinaMenjador02, cuina, menjador],
+    },
+    {
+        title: 'Sala de estar',
+        text: 'Espacios acogedores entre paredes de piedra para relajarse, leer o pasar la tarde junto a la chimenea.',
+        images: [salaEstar16, salaEstar17],
+    },
+    {
+        title: 'Patio interior',
+        text: 'El corazón de la casa: un patio cerrado entre muros de piedra, tranquilo y soleado, ideal para desayunar al aire libre.',
+        images: [patiInterior05, patiInterior06, patiInterior07],
+    },
+    {
+        title: 'Espacios exteriores',
+        text: 'Patio, mesa exterior, barbacoa y piscina rodeados de campos y viñas para disfrutar del aire libre.',
+        images: [patiExterior, taulaExterior, barbacoa, piscina],
+    },
+    {
+        title: 'Baños compartidos',
+        text: 'Baños completos y cómodos, incluido un baño adaptado para personas con movilidad reducida.',
+        images: [
+            bany08,
+            { src: bany14Adaptat, badge: 'Adaptado' },
+            { src: bany15Adaptat, badge: 'Adaptado' },
+            bany26,
+            bany27,
+        ],
+    },
 ];
 ---
 
 <Layout lang={lang} slug={slug} title="Zonas comunes | Torre de Mejanell">
   <main class="bg-[#fcfbf9]">
-    <Hero tag="La Casa" title="Zonas comunes" subtitle="Descubre los espacios compartidos de Torre de Mejanell" image={imgHero} />
 
-    <section class="max-w-7xl mx-auto py-24 px-6">
-      <ZonesGrid zones={spaces} />
+    <Hero
+        tag="La Casa"
+        title="Zonas comunes"
+        subtitle="Descubre todos los espacios comunes y nuestras instalaciones"
+        image={imgHero}
+    />
+
+    <section class="max-w-6xl mx-auto py-24 px-6">
+        <ZoneSections zones={zones} enlargeLabel="Ampliar" closeLabel="Cerrar" />
     </section>
+
   </main>
 </Layout>

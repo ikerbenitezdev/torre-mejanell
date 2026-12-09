@@ -1,0 +1,43 @@
+---
+export const lang = 'en';
+export const slug = 'cookie-policy';
+import LegalPage from '../../components/legal/LegalPage.astro';
+import { legal, legalPath } from '../../data/legal';
+---
+
+<LegalPage lang={lang} page="cookies" title="Cookie policy" description="Which cookies the Torre de Mejanell website uses and how to manage them.">
+	<h2>1. What are cookies?</h2>
+	<p>Cookies are small files that a website stores in your browser to remember information about your visit. There are also similar technologies, such as the browser's local storage (localStorage).</p>
+
+	<h2>2. Which cookies we use</h2>
+	<p>This website <strong>does not use its own analytics or advertising cookies</strong>. We only store your choice on the cookie notice so that it does not appear again.</p>
+	<div class="table-wrap">
+		<table>
+			<thead><tr><th>Name</th><th>Owner</th><th>Purpose</th><th>Duration</th></tr></thead>
+			<tbody>
+				<tr><td>tm_cookie_consent_v1 (localStorage)</td><td>{legal.domain}</td><td>Technical: remembers whether you accepted or rejected cookies</td><td>Until you delete it</td></tr>
+			</tbody>
+		</table>
+	</div>
+
+	<h2>3. Third-party cookies</h2>
+	<p>Some pages include third-party content that may set its own cookies when it loads:</p>
+	<ul>
+		<li><strong>Google Maps</strong> (Google Ireland Ltd.), on the map in the contact and location pages. More information: <a href="https://policies.google.com/technologies/cookies" rel="noopener" target="_blank">Google's cookie policy</a>.</li>
+		<li><strong>Escapada Rural</strong>, on the availability calendar in the prices and occupancy page. More information: <a href="https://www.escapadarural.com" rel="noopener" target="_blank">escapadarural.com</a>.</li>
+	</ul>
+	<p>We do not control these cookies; they are the responsibility of the third parties listed above.</p>
+
+	<h2>4. How to manage or delete cookies</h2>
+	<p>You can allow, block or delete cookies in your browser settings:</p>
+	<ul>
+		<li><a href="https://support.google.com/chrome/answer/95647" rel="noopener" target="_blank">Google Chrome</a></li>
+		<li><a href="https://support.mozilla.org/kb/enhanced-tracking-protection-firefox-desktop" rel="noopener" target="_blank">Mozilla Firefox</a></li>
+		<li><a href="https://support.apple.com/guide/safari/sfri11471/mac" rel="noopener" target="_blank">Safari</a></li>
+		<li><a href="https://support.microsoft.com/microsoft-edge" rel="noopener" target="_blank">Microsoft Edge</a></li>
+	</ul>
+	<p>If you block third-party cookies, the map or the availability calendar may not display correctly.</p>
+
+	<h2>5. More information</h2>
+	<p>If you have any questions, email us at <a href={`mailto:${legal.email}`}>{legal.email}</a>. You can read how we process your data in the <a href={legalPath('privacy', lang)}>Privacy policy</a>.</p>
+</LegalPage>

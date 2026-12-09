@@ -1,0 +1,308 @@
+---
+export const lang = 'fr';
+export const slug = 'environs';
+
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/home/Hero.astro';
+import { Image } from 'astro:assets';
+
+import cisterImg from '../../assets/pages/entorn/cister.webp';
+import botigues from '../../assets/pages/entorn/botigues.webp';  
+import bttImg from '../../assets/pages/entorn/btt-segarra.webp';
+import vinyaImg from '../../assets/pages/entorn/vinya-torre-mejanell.webp';
+import correfocImg from '../../assets/pages/entorn/correfoc.webp';
+import gastronomia1 from '../../assets/pages/entorn/gastronomia1.webp';
+import gastronomia2 from '../../assets/pages/entorn/gastronomia2.webp';
+---
+
+<Layout lang={lang} slug={slug} title="Guide des environs | Torre de Mejanell">
+  <Hero
+    tag="Découvrez la Segarra"
+    title="Les environs de Mejanell"
+    subtitle="Tout ce qu’il y a à faire et à découvrir à proximité : activités, gastronomie, commerces locaux et visites incontournables."
+    image={cisterImg}
+  />
+
+  <main class="bg-[#fcfbfa] text-[#1f1a17] py-20 md:py-32 relative z-10">
+    <div class="max-w-7xl mx-auto px-8 md:px-12 space-y-28 md:space-y-36">
+      <section id="turisme-actiu" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-7 space-y-8">
+          <div class="space-y-4">
+            <p class="text-xs tracking-[0.3em] uppercase font-bold text-[#7a5a3d]">Tourisme actif</p>
+            <h2 class="text-4xl md:text-5xl font-serif text-[#7a5a3d]">Nature et sport</h2>
+            <p class="text-base md:text-lg text-[#6b5f56] leading-relaxed max-w-2xl">
+              Vivez le territoire autrement grâce aux activités de plein air, aux sorties d’aventure et aux installations sportives proches, pour tous les âges.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <article class="rounded-[1.75rem] border border-[#d8d3cb]/50 bg-white p-8 shadow-sm space-y-5">
+              <h3 class="text-lg font-serif text-[#1f1a17]">Aventure et eau</h3>
+              <ul class="space-y-2 text-sm text-[#6b5f56] leading-relaxed list-disc pl-5">
+                <li>Randonnées pédestres</li>
+                <li>Parcours de VTT</li>
+                <li>Vols en montgolfière</li>
+                <li>Balades à cheval</li>
+                <li>Cervera Aventura : paintball et autres activités</li>
+                <li>Kayak au Club Nàutic Segre-Rialb et avec La Pica Trips sur le Segre</li>
+              </ul>
+            </article>
+
+            <article class="rounded-[1.75rem] border border-[#d8d3cb]/50 bg-[#f4f1ed] p-8 shadow-sm space-y-5">
+              <h3 class="text-lg font-serif text-[#1f1a17]">Installations à proximité</h3>
+              <ul class="space-y-2 text-sm text-[#6b5f56] leading-relaxed list-disc pl-5">
+                <li>Golf / Pitch &amp; Putt à l’Àrea de Guissona</li>
+                <li>Ski à Port del Comte, à 1 heure</li>
+                <li>Piscines couvertes à Cervera</li>
+                <li>Piscines municipales à Sant Ramon</li>
+                <li>Courts de padel à BonÀrea et Sant Ramon</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="rounded-[1.75rem] border border-[#d8d3cb]/50 bg-[#fffaf5] p-8 shadow-sm">
+            <p class="text-xs tracking-wider uppercase font-bold text-[#7a5a3d]">Vélos disponibles à la maison</p>
+            <p class="mt-3 text-sm text-[#6b5f56] leading-relaxed">
+              Vous disposez de 4 VTT pour adultes et de 3 vélos pour enfants, en petite et moyenne taille.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="grid grid-cols-2 gap-4">
+            <figure class="rounded-[2rem] overflow-hidden bg-[#e5e1dc] shadow-sm aspect-[4/5]">
+              <Image src={bttImg} alt="Parcours de VTT dans la Segarra" class="w-full h-full object-cover" />
+            </figure>
+            <figure class="rounded-[2rem] overflow-hidden bg-[#e5e1dc] shadow-sm aspect-[4/5] mt-10">
+              <Image src={vinyaImg} alt="Promenade dans les vignes autour de Mejanell" class="w-full h-full object-cover" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="gastronomia" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-7 space-y-8">
+          <div class="space-y-4">
+            <p class="text-xs tracking-[0.3em] uppercase font-bold text-[#7a5a3d]">Gastronomie</p>
+            <h2 class="text-4xl md:text-5xl font-serif text-[#7a5a3d]">Bars et restaurants recommandés</h2>
+            <p class="text-base md:text-lg text-[#6b5f56] leading-relaxed max-w-2xl">
+              La gastronomie de la Segarra se distingue par la qualité de ses produits locaux et sa cuisine traditionnelle.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <article class="rounded-[1.75rem] border border-[#d8d3cb]/50 bg-white p-8 shadow-sm space-y-5">
+              <h3 class="text-lg font-serif text-[#1f1a17]">Sant Ramon</h3>
+              <ul class="space-y-2 text-sm text-[#6b5f56] leading-relaxed list-disc pl-5">
+                <li>Bar Les Planes</li>
+                <li>Bar Centre, face au monastère</li>
+              </ul>
+              <h3 class="text-lg font-serif text-[#1f1a17] pt-2">Cervera</h3>
+              <ul class="space-y-2 text-sm text-[#6b5f56] leading-relaxed list-disc pl-5">
+                <li>El Gran Cafè</li>
+                <li>Els Comdals</li>
+                <li>Rôtisserie Romina, à emporter</li>
+              </ul>
+            </article>
+
+            <article class="rounded-[1.75rem] border border-[#d8d3cb]/50 bg-[#f4f1ed] p-8 shadow-sm space-y-5">
+              <h3 class="text-lg font-serif text-[#1f1a17]">Autres adresses</h3>
+              <ul class="space-y-2 text-sm text-[#6b5f56] leading-relaxed list-disc pl-5">
+                <li>Can Jaumet</li>
+                <li>El Gòtic</li>
+                <li>Torrecombelles</li>
+                <li>Àrea de Guissona, buffet à volonté</li>
+                <li>La Bassa, à Guissona</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="rounded-[1.75rem] border border-[#d8d3cb]/50 bg-[#fffaf5] p-8 shadow-sm space-y-4">
+            <p class="text-xs tracking-wider uppercase font-bold text-[#7a5a3d]">Œnotourisme</p>
+            <p class="text-sm text-[#6b5f56] leading-relaxed">
+              À 25-30 minutes de la maison, vous trouverez les caves du Bages, la boutique spécialisée <span class="font-medium text-[#7a5a3d]">ARTIUM</span> à Artés, des visites à Sant Sadurní d’Anoia chez Codorníu et le Castell del Remei, avec des vins d’excellente qualité.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="grid grid-cols-2 gap-4">
+            <figure class="rounded-[2rem] overflow-hidden bg-[#e5e1dc] shadow-sm aspect-[4/5]">
+              <Image src={gastronomia1} alt="Gastronomie locale" class="w-full h-full object-cover" />
+            </figure>
+            <figure class="rounded-[2rem] overflow-hidden bg-[#e5e1dc] shadow-sm aspect-[4/5] mt-10">
+              <Image src={gastronomia2} alt="Gastronomie locale" class="w-full h-full object-cover" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="festes-cultural" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-7 space-y-8">
+          <div class="space-y-4">
+            <p class="text-xs tracking-[0.3em] uppercase font-bold text-[#7a5a3d]">Fêtes et événements culturels</p>
+            <h2 class="text-4xl md:text-5xl font-serif text-[#7a5a3d]">Fêtes, culture et traditions</h2>
+            <p class="text-base md:text-lg text-[#6b5f56] leading-relaxed max-w-2xl">
+              Un agenda très riche toute l’année : fêtes populaires, théâtre, Semaine sainte, traditions de Noël et foires gastronomiques.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <article class="rounded-[1.75rem] border border-[#d8d3cb]/50 bg-white p-8 shadow-sm space-y-5">
+              <h3 class="text-lg font-serif text-[#1f1a17]">Fêtes populaires</h3>
+              <ul class="space-y-2 text-sm text-[#6b5f56] leading-relaxed list-disc pl-5">
+                <li>Aquelarre de Cervera, en août</li>
+                <li>Fête patronale de Sant Ramon avec les Tres Tombs, le 31 août</li>
+                <li>Foire de l’œuf de Sant Guim de Freixenet, en juin</li>
+              </ul>
+            </article>
+
+            <article class="rounded-[1.75rem] border border-[#d8d3cb]/50 bg-[#f4f1ed] p-8 shadow-sm space-y-5">
+              <h3 class="text-lg font-serif text-[#1f1a17]">Culture et spectacles</h3>
+              <ul class="space-y-2 text-sm text-[#6b5f56] leading-relaxed list-disc pl-5">
+                <li>Foire du théâtre de Tàrrega, en septembre</li>
+                <li>La Passion de Cervera, pendant la Semaine sainte</li>
+                <li>Foire du touron et du chocolat d’Agramunt</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="rounded-[1.75rem] border border-[#d8d3cb]/50 bg-[#fffaf5] p-8 shadow-sm space-y-4">
+            <p class="text-xs tracking-wider uppercase font-bold text-[#7a5a3d]">Traditions de Noël</p>
+            <ul class="space-y-2 text-sm text-[#6b5f56] leading-relaxed list-disc pl-5">
+              <li>Crèche vivante de Sant Guim de la Plana</li>
+              <li>Crèches vivantes de Torres de Fals et d’autres villages</li>
+              <li>Pastorets de Calaf (spectacle de Noël)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-[2rem] overflow-hidden bg-[#e5e1dc] shadow-sm aspect-[4/5]">
+            <Image src={correfocImg} alt="Fêtes et traditions de la Segarra" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </section>
+
+      <section id="comerc-proximitat" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-7 space-y-8">
+          <div class="space-y-4">
+            <p class="text-xs tracking-[0.3em] uppercase font-bold text-[#7a5a3d]">Commerces de proximité</p>
+            <h2 class="text-4xl md:text-5xl font-serif text-[#7a5a3d]">Produits locaux et marchés</h2>
+            <p class="text-base md:text-lg text-[#6b5f56] leading-relaxed max-w-2xl">
+               Commerces de proximité et produits artisanaux
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <article class="rounded-[1.75rem] border border-[#d8d3cb]/50 bg-white p-8 shadow-sm space-y-5">
+              <h3 class="text-lg font-serif text-[#1f1a17]">Boulangeries</h3>
+              <ul class="space-y-2 text-sm text-[#6b5f56] leading-relaxed list-disc pl-5">
+                <li>Chocolate Box - Cal Colom, à Cervera</li>
+                <li>Pa d’Abans, à Cervera</li>
+                <li>La Garbiana, à Tarroja</li>
+                <li>Boulangerie de Sant Ramon</li>
+              </ul>
+            </article>
+
+            <article class="rounded-[1.75rem] border border-[#d8d3cb]/50 bg-[#f4f1ed] p-8 shadow-sm space-y-5">
+              <h3 class="text-lg font-serif text-[#1f1a17]">Boucheries</h3>
+              <ul class="space-y-2 text-sm text-[#6b5f56] leading-relaxed list-disc pl-5">
+                <li>Can Magí, à Torà</li>
+                <li>Can Vilà, à Cervera</li>
+                <li>Àrea de Guissona</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="rounded-[1.75rem] border border-[#d8d3cb]/50 bg-[#fffaf5] p-8 shadow-sm">
+            <p class="text-xs tracking-wider uppercase font-bold text-[#7a5a3d]">Marchés hebdomadaires</p>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center text-sm">
+              <div class="rounded-xl border border-[#d8d3cb]/30 bg-white p-4 shadow-sm">
+                <strong>Lundi</strong>
+                <br />
+                <span class="text-[#7a5a3d] font-medium">Tàrrega</span>
+              </div>
+              <div class="rounded-xl border border-[#d8d3cb]/30 bg-white p-4 shadow-sm">
+                <strong>Vendredi</strong>
+                <br />
+                <span class="text-[#7a5a3d] font-medium">Cervera</span>
+              </div>
+              <div class="rounded-xl border border-[#d8d3cb]/30 bg-white p-4 shadow-sm">
+                <strong>Samedi</strong>
+                <br />
+                <span class="text-[#7a5a3d] font-medium">Calaf</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-[2rem] overflow-hidden bg-[#e5e1dc] shadow-sm aspect-[4/5]">
+            <Image src={botigues} alt="Marchés et patrimoine à proximité" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </section>
+
+      <section id="visites-proximitat" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-7 space-y-8">
+          <div class="space-y-4">
+            <p class="text-xs tracking-[0.3em] uppercase font-bold text-[#7a5a3d]">Visites à proximité</p>
+            <h2 class="text-4xl md:text-5xl font-serif text-[#7a5a3d]">Patrimoine historique et culturel</h2>
+            <p class="text-base md:text-lg text-[#6b5f56] leading-relaxed max-w-2xl">
+              Découvrez les châteaux et villages médiévaux qui font de la Segarra un territoire à l’histoire et à l’identité uniques.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <article class="rounded-[1.75rem] border border-[#d8d3cb]/50 bg-white p-8 shadow-sm space-y-5">
+              <h3 class="text-lg font-serif text-[#1f1a17]">Patrimoine historique</h3>
+              <ul class="space-y-2 text-sm text-[#6b5f56] leading-relaxed list-disc pl-5">
+                <li>Monastère de Sant Ramon</li>
+                <li>Montfalcó Murallat (village fortifié)</li>
+                <li>Vieille ville de Cervera</li>
+                <li>Carreró de les Bruixes (ruelle des sorcières)</li>
+                <li>Route des châteaux de la Segarra</li>
+                <li>Centre d’interprétation des châteaux du Sió, à Concabella</li>
+              </ul>
+            </article>
+
+            <article class="rounded-[1.75rem] border border-[#d8d3cb]/50 bg-[#f4f1ed] p-8 shadow-sm space-y-5">
+              <h3 class="text-lg font-serif text-[#1f1a17]">À visiter aussi</h3>
+              <ul class="space-y-2 text-sm text-[#6b5f56] leading-relaxed list-disc pl-5">
+                <li>Tour de Vallferosa</li>
+                <li>Ville romaine de Guissona</li>
+                <li>Mémorial de la guerre civile de Pujalt</li>
+                <li>Mines de sel de Cardona</li>
+                <li>Musée du monastère de Sant Ramon</li>
+                <li>Musée de la vie paysanne, musée régional et musée Marc Márquez</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="rounded-[1.75rem] border border-[#d8d3cb]/50 bg-[#fffaf5] p-8 shadow-sm space-y-4">
+            <p class="text-xs tracking-wider uppercase font-bold text-[#7a5a3d]">Villages et itinéraires culturels</p>
+            <p class="text-sm text-[#6b5f56] leading-relaxed">
+              Une halte vaut aussi la peine à Verdú, Pujalt, Guimerà, Penelles, Món Sant Benet et au monastère de Montserrat, ainsi qu’aux châteaux de les Pallargues, Florejacs et Cardona.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <figure class="rounded-[2rem] overflow-hidden bg-[#e5e1dc] shadow-sm">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/2/27/Monestir_de_Santa_Maria_de_Vallbona_%28Vallbona_de_les_Monges%29_-_2.jpg"
+              alt="Monastère de Santa Maria de Vallbona (Vallbona de les Monges)"
+              class="w-full aspect-[4/5] object-cover"
+            />
+          </figure>
+          <figcaption class="text-xs text-[#6b5f56] mt-2 px-1">
+            Photo : Maria Rosa Ferré,
+            <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="license noopener">CC BY-SA 2.0</a>,
+            via <a href="https://commons.wikimedia.org/wiki/File:Monestir_de_Santa_Maria_de_Vallbona_(Vallbona_de_les_Monges)_-_2.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>
+          </figcaption>
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>

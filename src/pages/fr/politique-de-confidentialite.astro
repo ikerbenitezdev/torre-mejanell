@@ -1,0 +1,60 @@
+---
+export const lang = 'fr';
+export const slug = 'politique-de-confidentialite';
+import LegalPage from '../../components/legal/LegalPage.astro';
+import { legal, legalPath } from '../../data/legal';
+---
+
+<LegalPage lang={lang} page="privacy" title="Politique de confidentialité" description="Comment Torre de Mejanell traite les données personnelles.">
+	<p>Cette politique explique comment nous traitons vos données personnelles, conformément au Règlement (UE) 2016/679 sur la protection des données (RGPD) et à la loi organique espagnole 3/2018 sur la protection des données personnelles et la garantie des droits numériques (LOPDGDD).</p>
+
+	<h2>1. Responsable du traitement</h2>
+	<dl>
+		<dt>Responsable</dt><dd>{legal.owner}</dd>
+		<dt>NIF</dt><dd>{legal.taxId}</dd>
+		<dt>Adresse</dt><dd>{legal.address}</dd>
+		<dt>E-mail</dt><dd><a href={`mailto:${legal.email}`}>{legal.email}</a></dd>
+		<dt>Téléphone</dt><dd>{legal.phones.join(' · ')}</dd>
+	</dl>
+
+	<h2>2. Données traitées</h2>
+	<ul>
+		<li><strong>Demandes :</strong> nom, adresse e-mail, téléphone et contenu du message lorsque vous nous écrivez via le formulaire de contact, par e-mail ou par téléphone.</li>
+		<li><strong>Réservations et séjours :</strong> données d’identification et de contact, dates du séjour, nombre de personnes et données de paiement.</li>
+		<li><strong>Registre des voyageurs :</strong> les données de la pièce d’identité que la loi nous oblige à recueillir pour chaque voyageur à son arrivée.</li>
+	</ul>
+
+	<h2>3. Finalités et base juridique</h2>
+	<div class="table-wrap">
+		<table>
+			<thead><tr><th>Finalité</th><th>Base juridique</th></tr></thead>
+			<tbody>
+				<tr><td>Répondre aux demandes d’information</td><td>Consentement et intérêt légitime à traiter votre demande (art. 6.1.a et 6.1.f RGPD)</td></tr>
+				<tr><td>Gérer la réservation, le séjour et le paiement</td><td>Exécution du contrat (art. 6.1.b RGPD)</td></tr>
+				<tr><td>Transmettre le registre des voyageurs aux autorités et respecter les obligations fiscales</td><td>Obligation légale (art. 6.1.c RGPD)</td></tr>
+			</tbody>
+		</table>
+	</div>
+	<p>Nous ne prenons aucune décision automatisée et ne réalisons aucun profilage à partir de vos données, et nous ne les utilisons pas pour vous envoyer de la publicité sans votre consentement.</p>
+
+	<h2>4. Durée de conservation</h2>
+	<p>Nous conservons les demandes le temps nécessaire pour y répondre, et au maximum un an. Les données de réservation sont conservées pendant la durée de la relation, puis pendant les délais exigés par la loi (par exemple six ans pour les documents comptables et fiscaux et trois ans pour le registre des voyageurs).</p>
+
+	<h2>5. Destinataires</h2>
+	<p>Nous ne communiquons vos données que lorsque c’est nécessaire :</p>
+	<ul>
+		<li>Aux forces de l’ordre (Mossos d’Esquadra) pour le registre des voyageurs, et à l’administration fiscale, lorsque la loi l’exige.</li>
+		<li>À nos prestataires (hébergement web, messagerie ou plateformes de réservation comme Escapada Rural), qui ne traitent les données que selon nos instructions.</li>
+	</ul>
+	<p>Si un prestataire traite des données en dehors de l’Espace économique européen, il le fait avec les garanties prévues par le RGPD.</p>
+
+	<h2>6. Vos droits</h2>
+	<p>Vous pouvez à tout moment exercer vos droits d’accès, de rectification, d’effacement, d’opposition, de limitation du traitement et de portabilité, et retirer votre consentement. Écrivez-nous à <a href={`mailto:${legal.email}`}>{legal.email}</a> en précisant le droit que vous souhaitez exercer.</p>
+	<p>Si vous estimez que vos données n’ont pas été traitées correctement, vous pouvez introduire une réclamation auprès de l’Autorité catalane de protection des données (<a href="https://apdcat.gencat.cat" rel="noopener" target="_blank">apdcat.gencat.cat</a>) ou de l’Agence espagnole de protection des données (<a href="https://www.aepd.es" rel="noopener" target="_blank">aepd.es</a>).</p>
+
+	<h2>7. Sécurité</h2>
+	<p>Nous appliquons les mesures techniques et organisationnelles appropriées pour protéger vos données contre la perte, l’utilisation abusive ou l’accès non autorisé.</p>
+
+	<h2>8. Cookies</h2>
+	<p>Vous pouvez consulter les cookies utilisés par le site dans la <a href={legalPath('cookies', lang)}>Politique de cookies</a>.</p>
+</LegalPage>

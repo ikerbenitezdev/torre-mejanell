@@ -2,22 +2,50 @@
 export const lang = 'ca';
 export const slug = 'instalacions';
 import Layout from '../layouts/Layout.astro';
-import ZonesGrid from '../components/home/ZonesGrid.astro';
+import ZoneSections from '../components/home/ZoneSections.astro';
 import Hero from '../components/home/Hero.astro';
 
-import imgHero from '../assets/pages/instalacions/casa-arbre-mejanell.webp';
-import casaArbre from '../assets/pages/instalacions/casa-arbre-mejanell.webp';
-import llitElastic from '../assets/pages/instalacions/llit-elastic-torre-mejanell.webp';
-import pingPong from '../assets/pages/instalacions/ping-pong-mejanell.webp';
-import barbacoa from '../assets/pages/instalacions/barbacoa.webp';
-import piscina from '../assets/pages/instalacions/piscina-torre-mejanell.webp';
+import imgHero from '../assets/pages/exterior/Torre-de-Mejanell-Exterior-01.webp';
 
+// Piscina
+import piscina02 from '../assets/pages/exterior/Torre-de-Mejanell-piscina-02.webp';
+import piscina01 from '../assets/pages/carrousel/Torre-de-Mejanell-piscina-01CARR.webp';
+import piscina03 from '../assets/pages/hero/Torre-de-Mejanell-piscina-03.webp';
+
+// Sala de jocs
+import jocs04 from '../assets/pages/exterior/Torre-de-Mejanell-Exterior-04.webp';
+import jocs01 from '../assets/pages/exterior/Torre-de-Mejanell-Exterior-01.webp';
+import jocs42 from '../assets/pages/home/Torre-de-Mejanell-interior-42.webp';
+
+// Barbacoa
+import barbacoa from '../assets/pages/instalacions/barbacoa.webp';
+
+// Terrat
+import terrat08 from '../assets/pages/carrousel/Torre-de-Mejanell-Exterior-08CARR.webp';
+import torreDalt from '../assets/pages/la-casa/torre-dalt.webp';
+
+// Cada sección: título, texto opcional y fotos del carrusel (cámbialas aquí)
 const facilities = [
-  { title: 'Casa de l’arbre', image: casaArbre },
-  { title: 'Llit elàstic', image: llitElastic },
-  { title: 'Ping-pong', image: pingPong },
-  { title: 'Barbacoa', image: barbacoa },
-  { title: 'Piscina', image: piscina },
+  {
+    title: 'Piscina',
+    text: 'Una piscina envoltada de camps i vinyes per refrescar-se i prendre el sol durant els dies d’estiu.',
+    images: [piscina02, piscina01, piscina03],
+  },
+  {
+    title: 'Sala de jocs',
+    text: 'Un espai per a grans i petits amb jocs per passar-ho bé plegats, tant de dia com de nit.',
+    images: [jocs04, jocs01, jocs42],
+  },
+  {
+    title: 'Barbacoa',
+    text: 'Barbacoa a l’aire lliure per preparar grans àpats i allargar la sobretaula sota les estrelles.',
+    images: [barbacoa],
+  },
+  {
+    title: 'Terrat',
+    text: 'Dalt de la torre, un terrat amb vistes obertes sobre el paisatge de la Segarra.',
+    images: [terrat08, torreDalt],
+  },
 ];
 ---
 
@@ -30,8 +58,8 @@ const facilities = [
       image={imgHero}
     />
 
-    <section class="max-w-7xl mx-auto py-24 px-6">
-      <ZonesGrid zones={facilities} />
+    <section class="max-w-6xl mx-auto py-24 px-6">
+      <ZoneSections zones={facilities} />
     </section>
   </main>
 </Layout>

@@ -1,0 +1,141 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { legal, legalSlugs, legalPath, type Lang } from '../../data/legal';
+
+interface Props {
+	lang: Lang;
+	page: keyof typeof legalSlugs;
+	title: string;
+	description?: string;
+}
+
+const { lang, page, title, description } = Astro.props;
+
+const labels = {
+	ca: { tag: 'Informació legal', updated: 'Última actualització', notice: 'Avís legal', privacy: 'Política de privacitat', cookies: 'Política de galetes' },
+	es: { tag: 'Información legal', updated: 'Última actualización', notice: 'Aviso legal', privacy: 'Política de privacidad', cookies: 'Política de cookies' },
+	en: { tag: 'Legal information', updated: 'Last updated', notice: 'Legal notice', privacy: 'Privacy policy', cookies: 'Cookie policy' },
+	fr: { tag: 'Informations légales', updated: 'Dernière mise à jour', notice: 'Mentions légales', privacy: 'Politique de confidentialité', cookies: 'Politique de cookies' },
+}[lang];
+
+const others = (['notice', 'privacy', 'cookies'] as const).filter((p) => p !== page);
+---
+
+<Layout lang={lang} slug={legalSlugs[page][lang]} title={`${title} | Torre de Mejanell`} description={description}>
+	<main class="bg-[#fcfbf9] px-6 py-20 lg:py-28">
+		<article class="legal mx-auto max-w-3xl">
+			<p class="text-xs font-extrabold uppercase tracking-[0.28em] text-[#7a5a3d]">{labels.tag}</p>
+			<h1 class="mt-4 font-serif text-4xl tracking-[-0.03em] text-[#1f1a17] sm:text-5xl">{title}</h1>
+			<p class="mt-4 text-sm text-[#6b5f56]">{labels.updated}: {legal.updated[lang]}</p>
+			<div class="mt-12">
+				<slot />
+			</div>
+			<nav class="mt-16 flex flex-wrap gap-x-8 gap-y-3 border-t border-[#e5dcd0] pt-8 text-sm font-medium">
+				{others.map((p) => (
+					<a href={legalPath(p, lang)} class="text-[#7a5a3d] underline-offset-4 hover:underline">{labels[p]}</a>
+				))}
+			</nav>
+		</article>
+	</main>
+</Layout>
+
+<style>
+	.legal :global(h2) {
+		margin-top: 2.75rem;
+		margin-bottom: 0.875rem;
+		font-family: var(--font-serif, Georgia, serif);
+		font-size: 1.5rem;
+		line-height: 1.3;
+		color: #1f1a17;
+	}
+	.legal :global(h3) {
+		margin-top: 1.5rem;
+		margin-bottom: 0.5rem;
+		font-weight: 600;
+		color: #1f1a17;
+	}
+	.legal :global(p),
+	.legal :global(li),
+	.legal :global(td),
+	.legal :global(dd) {
+		font-size: 1rem;
+		line-height: 1.75;
+		color: #4a413a;
+	}
+	.legal :global(p) {
+		margin-bottom: 1rem;
+	}
+	.legal :global(ul) {
+		margin-bottom: 1rem;
+		padding-left: 1.25rem;
+		list-style: disc;
+	}
+	.legal :global(li) {
+		margin-bottom: 0.375rem;
+	}
+	.legal :global(a) {
+		color: #7a5a3d;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.legal :global(strong) {
+		color: #1f1a17;
+		font-weight: 600;
+	}
+	.legal :global(dl) {
+		display: grid;
+		grid-template-columns: minmax(9rem, max-content) 1fr;
+		gap: 0.5rem 1.5rem;
+		margin-bottom: 1rem;
+		padding: 1.5rem;
+		border: 1px solid #e5dcd0;
+		border-radius: 1rem;
+		background: #fff;
+	}
+	.legal :global(dt) {
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: #7a5a3d;
+		padding-top: 0.3rem;
+	}
+	.legal :global(.table-wrap) {
+		overflow-x: auto;
+		margin-bottom: 1rem;
+		border: 1px solid #e5dcd0;
+		border-radius: 1rem;
+		background: #fff;
+	}
+	.legal :global(table) {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.9375rem;
+	}
+	.legal :global(th) {
+		text-align: left;
+		padding: 0.75rem 1rem;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: #7a5a3d;
+		border-bottom: 1px solid #e5dcd0;
+	}
+	.legal :global(td) {
+		padding: 0.75rem 1rem;
+		vertical-align: top;
+		border-bottom: 1px solid #f0e9e0;
+	}
+	.legal :global(tr:last-child td) {
+		border-bottom: 0;
+	}
+	@media (max-width: 640px) {
+		.legal :global(dl) {
+			grid-template-columns: 1fr;
+		}
+		.legal :global(dd) {
+			margin-bottom: 0.5rem;
+		}
+	}
+</style>

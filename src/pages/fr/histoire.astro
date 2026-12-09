@@ -1,0 +1,111 @@
+---
+export const lang = 'fr';
+export const slug = 'histoire';
+import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import BuildingAnimation from '../../components/home/BuildTower.astro';
+
+import castellAntic from '../../assets/pages/historia/torre-mejanell-antiga.webp'; 
+import historiaTorre from '../../assets/pages/historia/historia-torre.webp';
+import antigaTorre from '../../assets/pages/historia/historica-torre.webp';
+import contacteTorre from '../../assets/pages/contacte/contacte-torre-mejanell.webp';
+
+---
+
+<Layout lang={lang} slug={slug} title="Notre histoire | Torre de Mejanell">
+  <main class="bg-[#fcfbf9] text-[#1f1a17] overflow-x-hidden">
+    
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex flex-col lg:flex-row items-center justify-center bg-[#1a1715] px-10 py-20 md:py-0 md:px-20 gap-12 overflow-hidden border-b border-[#2d2a28]">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#26211e] via-[#1a1715] to-[#12100f] pointer-events-none"></div>
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');"></div>
+
+        <div class="w-full lg:w-1/2 max-w-xl relative z-10 space-y-8 text-left lg:pr-12">
+            <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">Héritage, pierre et transformation</span>
+            <h1 id="hero-title" class="text-5xl md:text-7xl font-serif text-[#f4efe9] tracking-tight leading-[0.95]">
+                Comment s’est bâtie <br><span class="italic text-[#c5a073]">notre histoire</span>
+            </h1>
+            <p id="hero-desc" class="text-base text-[#d1ccc6] font-light leading-relaxed max-w-md border-l border-[#c5a073]/30 pl-6">
+                Des fondations de la tour de guet du XIe siècle jusqu’à sa transformation en grande maison de maître. Un voyage architectural sculpté à la main, pierre après pierre.
+            </p>
+        </div>
+
+        <div id="hero-animation" class="w-full lg:w-1/2 flex justify-center items-center relative z-10">
+            <BuildingAnimation class="w-full h-auto max-w-[550px] lg:max-w-[650px] brightness-[1.1] contrast-[1.2]" />
+        </div>
+    </section>
+
+    <!-- Historia Medieval: bloques de texto intercalados con fotos -->
+    <section class="py-24 px-6 max-w-6xl mx-auto space-y-24">
+
+        <!-- Bloque 1: La Marca Hispànica -->
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6">
+                <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">VIIIe–XIe siècles</span>
+                <h2 class="text-4xl font-serif text-[#1f1a17]">La Marche d’Espagne</h2>
+                <div class="space-y-4 text-base text-[#6b5f56] leading-relaxed">
+                    <p>Au haut Moyen Âge, l’actuelle Segarra faisait partie d’une bande de territoire inégale et désorganisée qui servait de frontière entre chrétiens et musulmans. En 711, les Arabes envahirent la péninsule Ibérique et poursuivirent leur expansion vers le reste de l’Europe par les Pyrénées orientales ; ils furent finalement vaincus par les Francs en 732, lors de la célèbre bataille de Poitiers.</p>
+                    <p>Dès lors, les Francs gagnèrent du terrain sur les Arabes et créèrent un territoire libre autour des Pyrénées qui, à l’époque de Charlemagne, prit le nom de Marche d’Espagne, car il servait de frontière entre l’Hispanie dominée par les Arabes et l’Empire carolingien. Ce territoire s’agrandit peu à peu et vit naître différents comtés gouvernés par des nobles venus de diverses régions de l’Empire.</p>
+                    <p>À mesure que les troupes chrétiennes avançaient, les comtes confiaient les terres à des nobles ou à l’Église pour qu’ils les repeuplent et les cultivent. Mais pour cela, le territoire se couvrit d’abord de tours de défense (ou de guet), dont certaines devinrent des châteaux.</p>
+                </div>
+            </div>
+            <div class="aspect-[4/3] bg-[#e8e4de] rounded-2xl overflow-hidden">
+                <Image src={antigaTorre} alt="L’ancienne Torre de Mejanell, témoin de la Marche d’Espagne" class="w-full h-full object-cover" />
+            </div>
+        </div>
+
+        <!-- Bloque 2: Les torres de defensa -->
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="aspect-[4/3] bg-[#e8e4de] rounded-2xl overflow-hidden lg:order-first">
+                <Image src={historiaTorre} alt="Tour de défense médiévale de la Segarra" class="w-full h-full object-cover" />
+            </div>
+            <div class="space-y-6">
+                <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">Xe–XIIe siècles</span>
+                <h2 class="text-4xl font-serif text-[#1f1a17]">Les tours de défense</h2>
+                <div class="space-y-4 text-base text-[#6b5f56] leading-relaxed">
+                    <p>À la fin du Xe siècle et au début du XIe, on construisit des tours de défense à l’abri desquelles naquirent les villages qui forment encore aujourd’hui cette partie de la Segarra. C’étaient des tours militaires, d’où partait la muraille qui entourait les petits noyaux ruraux ; leur rôle était de surveiller les mouvements des troupes ennemies et d’alerter la population en cas d’attaque pour qu’elle se réfugie dans l’enceinte. Les tours communiquaient aussi entre elles.</p>
+                    <p>Au XIIe siècle, lorsque la frontière chrétienne descendit vers la Catalogne Nouvelle, ces tours perdirent leur fonction et restèrent comme symbole du pouvoir du seigneur féodal. Les châteaux, eux, furent transformés en demeures seigneuriales.</p>
+                    <p>Ces tours étaient généralement cylindriques, avec des murs très épais (environ 1,5 mètre), et leur porte d’entrée se trouvait à 6 ou 7 mètres de hauteur pour les rendre plus imprenables : on y accédait par une échelle en bois que l’on montait et descendait avec des cordes. Le niveau inférieur servait sans doute d’entrepôt et les étages supérieurs logeaient les soldats. Le sommet se terminait par des créneaux, et les ouvertures vers l’extérieur étaient des meurtrières par lesquelles les soldats tiraient leurs flèches.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bloque 3: La Torre de Mejanell -->
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6">
+                <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">Du XIe siècle à nos jours</span>
+                <h2 class="text-4xl font-serif text-[#1f1a17]">La Torre de Mejanell</h2>
+                <div class="space-y-4 text-base text-[#6b5f56] leading-relaxed">
+                    <p>L’origine de l’ensemble médiéval de Mejanell, situé sur le territoire de Malacara, dans la commune d’Estaràs, remonte au XIe siècle, lorsque furent construites la tour et, à son abri, une église et d’autres dépendances. Le premier document connu qui mentionne Mejanell avec certitude date de 1098.</p>
+                    <p>Au XIVe siècle, le mas fut bâti autour de la tour, en s’appuyant sur ses murs courbes ; la maison conserve encore certaines structures d’origine, comme les arcades, l’étable, le cellier ou la cuve à vin.</p>
+                    <p>En 1638, Ramon de Sabater, seigneur de Malacara et de Mejanell, céda ce domaine en emphytéose (cession d’un bien en échange d’une redevance annuelle) à Cebrià Domingo. Lorsque les seigneuries furent abolies au XIXe siècle, la propriété resta aux mains de la famille Domingo, qui en est toujours propriétaire et qui, après plusieurs années de rénovation, l’a transformée en gîte rural indépendant.</p>
+                </div>
+            </div>
+            <div class="aspect-[4/3] bg-[#e8e4de] rounded-2xl overflow-hidden">
+                <Image src={contacteTorre} alt="La Torre de Mejanell aujourd’hui" class="w-full h-full object-cover" />
+            </div>
+        </div>
+    </section>
+
+    
+
+    <div class="flex justify-center pb-24 pt-4">
+        <a href="/fr/tarifs-et-disponibilites/" class="inline-flex items-center justify-center relative z-30 rounded-full text-xs px-8 py-4 font-bold bg-[#1f1a17] hover:bg-[#7a5a3d] transition-all duration-300 shadow-md hover:-translate-y-0.5 uppercase tracking-wider" style="color: #f4efe9; isolation: isolate;">
+            Réservez votre séjour
+        </a>
+    </div>
+  </main>
+</Layout>
+
+<script type="module">
+    import { animate, inView, cubicBezier } from "motion";
+    const premiumEase = cubicBezier(0.16, 1, 0.3, 1);
+
+    if (typeof window !== "undefined") {
+        animate("#hero-title, #hero-desc", { opacity: [0, 1], x: [-20, 0] }, { duration: 1.4, delay: 0.3, easing: premiumEase });
+        animate("#hero-animation", { opacity: [0, 1], scale: [0.95, 1] }, { duration: 1.8, easing: premiumEase });
+        inView(".wine-step", (info) => {
+            animate(info.target, { opacity: [0, 1], y: [40, 0] }, { duration: 1, easing: premiumEase });
+        }, { margin: "-20% 0px -20% 0px" });
+    }
+</script>

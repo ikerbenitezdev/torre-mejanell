@@ -1,10 +1,10 @@
 ---
-type Lang = 'ca' | 'es' | 'en';
+type Lang = 'ca' | 'es' | 'en' | 'fr';
 type RouteGroup = Record<Lang, string>;
 
 const {
 	title = 'Torre Mejanell',
-	description = 'Descobreix la Torre de Mejanell, una casa rural exclusiva a la Segarra on la història, el silenci i la calma s\'uneixen. Gaudeix d\'espais amplis, confort absolut i una atmosfera pensada per desconnectar en plena natura.',
+	description: descriptionProp,
 	lang = 'ca',
 	slug = '',
 	translations = {},
@@ -16,6 +16,15 @@ const {
 	translations?: Partial<RouteGroup>;
 };
 
+// Descripción por defecto de cada idioma (si la página no pasa la suya)
+const defaultDescriptions: Record<Lang, string> = {
+	ca: 'Descobreix la Torre de Mejanell, una casa rural exclusiva a la Segarra on la història, el silenci i la calma s\'uneixen. Gaudeix d\'espais amplis, confort absolut i una atmosfera pensada per desconnectar en plena natura.',
+	es: 'Descubre la Torre de Mejanell, una casa rural exclusiva en la Segarra donde se unen la historia, el silencio y la calma. Disfruta de espacios amplios, confort absoluto y un ambiente pensado para desconectar en plena naturaleza.',
+	en: 'Discover Torre de Mejanell, an exclusive rural house in the Segarra where history, silence and calm come together. Enjoy spacious rooms, complete comfort and an atmosphere made for unwinding in the heart of nature.',
+	fr: 'Découvrez la Torre de Mejanell, un gîte rural d’exception dans la Segarra, où se rejoignent l’histoire, le silence et le calme. Profitez d’espaces généreux, d’un confort absolu et d’une atmosphère pensée pour déconnecter en pleine nature.',
+};
+const description = descriptionProp ?? defaultDescriptions[lang];
+
 import '../styles/global.css';
 import Header from '../components/site/Header.astro';
 import Footer from '../components/site/Footer.astro';
@@ -24,25 +33,29 @@ import CookieConsent from '../components/CookieConsent.astro';
 const SITE = Astro.site ?? 'https://castelldemejanell.com';
 
 // base path per language
-const basePaths: RouteGroup = { ca: '/', es: '/es/', en: '/en/' };
+const basePaths: RouteGroup = { ca: '/', es: '/es/', en: '/en/', fr: '/fr/' };
 
 // Known route groups for this site. Each group maps a single content page across languages.
 const routeGroups: RouteGroup[] = [
-	{ ca: '', es: '', en: '' },
-	{ ca: 'historia', es: 'historia', en: 'history' },
-	{ ca: 'habitacions', es: 'habitaciones', en: 'rooms' },
-	{ ca: 'la-casa', es: 'la-casa', en: 'the-house' },
-	{ ca: 'entorn', es: 'entorno', en: 'surroundings' },
-	{ ca: 'localitzacio', es: 'como-llegar', en: 'location' },
-	{ ca: 'fotos', es: 'fotos', en: 'photos' },
-	{ ca: 'preus-i-reserves', es: 'precios-y-reservas', en: 'prices-and-booking' },
-	{ ca: 'turisme', es: 'turismo', en: 'tourism' },
-	{ ca: 'opinions', es: 'opiniones', en: 'reviews' },
-	{ ca: 'preus-i-ocupacio', es: 'precios-y-ocupacion', en: 'prices-and-occupancy' },
-	{ ca: 'la-vinya', es: 'la-viña', en: 'the-vineyard'},
-	{ ca: 'els-origens', es: 'los-origenes', en: 'the-origins'},
-	{ ca: 'zones-comuns', es: 'zonas-comunes', en: 'common-areas' },
-	{ ca: 'instalacions', es: 'instalaciones', en: 'facilities' },
+	{ ca: '', es: '', en: '', fr: '' },
+	{ ca: 'historia', es: 'historia', en: 'history', fr: 'histoire' },
+	{ ca: 'habitacions', es: 'habitaciones', en: 'rooms', fr: 'chambres' },
+	{ ca: 'la-casa', es: 'la-casa', en: 'the-house', fr: 'la-maison' },
+	{ ca: 'entorn', es: 'entorno', en: 'surroundings', fr: 'environs' },
+	{ ca: 'localitzacio', es: 'como-llegar', en: 'location', fr: 'acces' },
+	{ ca: 'fotos', es: 'fotos', en: 'photos', fr: 'photos' },
+	{ ca: 'preus-i-reserves', es: 'precios-y-reservas', en: 'prices-and-booking', fr: 'tarifs-et-reservations' },
+	{ ca: 'turisme', es: 'turismo', en: 'tourism', fr: 'tourisme' },
+	{ ca: 'opinions', es: 'opiniones', en: 'reviews', fr: 'avis' },
+	{ ca: 'preus-i-ocupacio', es: 'precios-y-ocupacion', en: 'prices-and-occupancy', fr: 'tarifs-et-disponibilites' },
+	{ ca: 'la-vinya', es: 'la-viña', en: 'the-vineyard', fr: 'le-vignoble' },
+	{ ca: 'els-origens', es: 'los-origenes', en: 'the-origins', fr: 'les-origines' },
+	{ ca: 'zones-comuns', es: 'zonas-comunes', en: 'common-areas', fr: 'espaces-communs' },
+	{ ca: 'instalacions', es: 'instalaciones', en: 'facilities', fr: 'equipements' },
+	{ ca: 'contacte', es: 'contacto', en: 'contact', fr: 'contact' },
+	{ ca: 'avis-legal', es: 'aviso-legal', en: 'legal-notice', fr: 'mentions-legales' },
+	{ ca: 'politica-de-privacitat', es: 'politica-de-privacidad', en: 'privacy-policy', fr: 'politique-de-confidentialite' },
+	{ ca: 'politica-de-galetes', es: 'politica-de-cookies', en: 'cookie-policy', fr: 'politique-de-cookies' },
 
 ];
 
@@ -55,6 +68,7 @@ const localizedSlugs = routeGroup
 		ca: translations.ca ?? normSlug,
 		es: translations.es ?? normSlug,
 		en: translations.en ?? normSlug,
+		fr: translations.fr ?? normSlug,
 	};
 
 const makeUrl = (langKey: Lang) => {
@@ -89,13 +103,14 @@ const makeUrl = (langKey: Lang) => {
 		<link rel="alternate" href={makeUrl('ca')} hreflang="ca" />
 		<link rel="alternate" href={makeUrl('es')} hreflang="es" />
 		<link rel="alternate" href={makeUrl('en')} hreflang="en" />
+		<link rel="alternate" href={makeUrl('fr')} hreflang="fr" />
 		<link rel="alternate" href={makeUrl('ca')} hreflang="x-default" />
 	</head>
 	<body>
 		<Header lang={lang} slug={slug} />
 		<slot />
 		<Footer lang={lang} slug={slug} />
-		<CookieConsent />
+		<CookieConsent lang={lang} />
 		<button
 			id="scroll-top-button"
 			class="scroll-top-button"

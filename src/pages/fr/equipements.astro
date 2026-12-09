@@ -1,0 +1,65 @@
+---
+export const lang = 'fr';
+export const slug = 'equipements';
+import Layout from '../../layouts/Layout.astro';
+import ZoneSections from '../../components/home/ZoneSections.astro';
+import Hero from '../../components/home/Hero.astro';
+
+import imgHero from '../../assets/pages/exterior/Torre-de-Mejanell-Exterior-01.webp';
+
+// Piscina
+import piscina02 from '../../assets/pages/exterior/Torre-de-Mejanell-piscina-02.webp';
+import piscina01 from '../../assets/pages/carrousel/Torre-de-Mejanell-piscina-01CARR.webp';
+import piscina03 from '../../assets/pages/hero/Torre-de-Mejanell-piscina-03.webp';
+
+// Sala de jocs
+import jocs04 from '../../assets/pages/exterior/Torre-de-Mejanell-Exterior-04.webp';
+import jocs01 from '../../assets/pages/exterior/Torre-de-Mejanell-Exterior-01.webp';
+import jocs42 from '../../assets/pages/home/Torre-de-Mejanell-interior-42.webp';
+
+// Barbacoa
+import barbacoa from '../../assets/pages/instalacions/barbacoa.webp';
+
+// Terrat
+import terrat08 from '../../assets/pages/carrousel/Torre-de-Mejanell-Exterior-08CARR.webp';
+import torreDalt from '../../assets/pages/la-casa/torre-dalt.webp';
+
+// Cada sección: título, texto opcional y fotos del carrusel (cámbialas aquí)
+const facilities = [
+  {
+    title: 'Piscine',
+    text: 'Une piscine entourée de champs et de vignes pour se rafraîchir et bronzer pendant les journées d’été.',
+    images: [piscina02, piscina01, piscina03],
+  },
+  {
+    title: 'Salle de jeux',
+    text: 'Un espace pour petits et grands, avec des jeux pour s’amuser ensemble, de jour comme de nuit.',
+    images: [jocs04, jocs01, jocs42],
+  },
+  {
+    title: 'Barbecue',
+    text: 'Un barbecue en plein air pour préparer de grands repas et prolonger la soirée sous les étoiles.',
+    images: [barbacoa],
+  },
+  {
+    title: 'Toit-terrasse',
+    text: 'Au sommet de la tour, un toit-terrasse avec une vue dégagée sur les paysages de la Segarra.',
+    images: [terrat08, torreDalt],
+  },
+];
+---
+
+<Layout lang={lang} slug={slug} title="Équipements | Torre de Mejanell">
+  <main class="bg-[#fcfbf9]">
+    <Hero
+      tag="La Maison"
+      title="Équipements"
+      subtitle="Découvrez les espaces et services de Torre de Mejanell"
+      image={imgHero}
+    />
+
+    <section class="max-w-6xl mx-auto py-24 px-6">
+      <ZoneSections zones={facilities} enlargeLabel="Agrandir" closeLabel="Fermer" />
+    </section>
+  </main>
+</Layout>

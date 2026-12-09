@@ -2,31 +2,64 @@
 export const lang = 'es';
 export const slug = 'instalaciones';
 import Layout from '../../layouts/Layout.astro';
+import ZoneSections from '../../components/home/ZoneSections.astro';
 import Hero from '../../components/home/Hero.astro';
-import ZonesGrid from '../../components/home/ZonesGrid.astro';
 
-import imgHero from '../../assets/pages/instalacions/casa-arbre-mejanell.webp';
-import casaArbre from '../../assets/pages/instalacions/casa-arbre-mejanell.webp';
-import llitElastic from '../../assets/pages/instalacions/llit-elastic-torre-mejanell.webp';
-import pingPong from '../../assets/pages/instalacions/ping-pong-mejanell.webp';
+import imgHero from '../../assets/pages/exterior/Torre-de-Mejanell-Exterior-01.webp';
+
+// Piscina
+import piscina02 from '../../assets/pages/exterior/Torre-de-Mejanell-piscina-02.webp';
+import piscina01 from '../../assets/pages/carrousel/Torre-de-Mejanell-piscina-01CARR.webp';
+import piscina03 from '../../assets/pages/hero/Torre-de-Mejanell-piscina-03.webp';
+
+// Sala de jocs
+import jocs04 from '../../assets/pages/exterior/Torre-de-Mejanell-Exterior-04.webp';
+import jocs01 from '../../assets/pages/exterior/Torre-de-Mejanell-Exterior-01.webp';
+import jocs42 from '../../assets/pages/home/Torre-de-Mejanell-interior-42.webp';
+
+// Barbacoa
 import barbacoa from '../../assets/pages/instalacions/barbacoa.webp';
-import piscina from '../../assets/pages/instalacions/piscina-torre-mejanell.webp';
 
+// Terrat
+import terrat08 from '../../assets/pages/carrousel/Torre-de-Mejanell-Exterior-08CARR.webp';
+import torreDalt from '../../assets/pages/la-casa/torre-dalt.webp';
+
+// Cada sección: título, texto opcional y fotos del carrusel (cámbialas aquí)
 const facilities = [
-  { title: 'Casa del árbol', image: casaArbre },
-  { title: 'Cama elástica', image: llitElastic },
-  { title: 'Ping-pong', image: pingPong },
-  { title: 'Barbacoa', image: barbacoa },
-  { title: 'Piscina', image: piscina },
+  {
+    title: 'Piscina',
+    text: 'Una piscina rodeada de campos y viñedos para refrescarse y tomar el sol durante los días de verano.',
+    images: [piscina02, piscina01, piscina03],
+  },
+  {
+    title: 'Sala de juegos',
+    text: 'Un espacio para mayores y pequeños con juegos para pasarlo bien juntos, tanto de día como de noche.',
+    images: [jocs04, jocs01, jocs42],
+  },
+  {
+    title: 'Barbacoa',
+    text: 'Barbacoa al aire libre para preparar grandes comidas y alargar la sobremesa bajo las estrellas.',
+    images: [barbacoa],
+  },
+  {
+    title: 'Azotea',
+    text: 'En lo alto de la torre, una azotea con vistas abiertas sobre el paisaje de la Segarra.',
+    images: [terrat08, torreDalt],
+  },
 ];
 ---
 
 <Layout lang={lang} slug={slug} title="Instalaciones | Torre de Mejanell">
   <main class="bg-[#fcfbf9]">
-    <Hero tag="La Casa" title="Instalaciones" subtitle="Descubre los espacios y servicios de Torre de Mejanell" image={imgHero} />
+    <Hero
+      tag="La Casa"
+      title="Instalaciones"
+      subtitle="Descubre los espacios y servicios de Torre de Mejanell"
+      image={imgHero}
+    />
 
-    <section class="max-w-7xl mx-auto py-24 px-6">
-      <ZonesGrid zones={facilities} />
+    <section class="max-w-6xl mx-auto py-24 px-6">
+      <ZoneSections zones={facilities} enlargeLabel="Ampliar" closeLabel="Cerrar" />
     </section>
   </main>
 </Layout>

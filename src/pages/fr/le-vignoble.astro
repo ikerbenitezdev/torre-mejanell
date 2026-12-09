@@ -1,0 +1,120 @@
+---
+export const lang = 'fr';
+export const slug = 'le-vignoble';
+import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import vinya from '../../assets/pages/entorn/vinya-torre-mejanell.webp';
+import vinyaCamp from '../../assets/pages/historia/vinya/camp-vinya.webp';
+import vinyaTall from '../../assets/pages/historia/vinya/tall-vinya.webp';
+import viEtiqueta from '../../assets/pages/historia/vinya/vi-etiqueta.webp';
+import vinyaElaboracio from '../../assets/pages/historia/vinya/vinya-mejanell-elaboracio.webp';
+import vinyaRecollida from '../../assets/pages/historia/vinya/vinya-mejanell-recollida.webp';
+import vinyaVi from '../../assets/pages/historia/vinya/vinya-mejanell-vi.webp';
+import bodega01 from '../../assets/pages/historia/vinya/Torre-de-Mejanell-Bodega-01.webp';
+import bodega03 from '../../assets/pages/historia/vinya/Torre-de-Mejanell-Bodega-03.webp';
+import bodega06 from '../../assets/pages/historia/vinya/Torre-de-Mejanell-Bodega-06CARR.webp';
+import viElaboracioVideo from '../../assets/pages/historia/vi-elaboracio-mejanell.mp4';
+import Hero from '../../components/home/Hero.astro';
+---
+
+<Layout lang={lang} slug={slug} title="Le vignoble | Torre de Mejanell">
+  <main class="bg-[#fcfbf9] text-[#1f1a17] overflow-x-hidden">
+
+    <Hero 
+        tag="Histoire"
+        title="Le Vignoble"
+        subtitle="Découvrez comment nous cultivons la vigne et élaborons notre vin."
+        image={vinya}
+    />
+
+    <section class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6">
+                <h2 class="text-4xl font-serif text-[#1f1a17]">Renouer avec l’héritage de la vigne</h2>
+                <div class="space-y-4 text-base text-[#6b5f56] leading-relaxed">
+                    <p>Autrefois, la Torre de Mejanell était un domaine agricole aux cultures variées, parmi lesquelles la vigne.</p>
+                    <p>Aujourd’hui, nous avons voulu faire revivre une partie de cet héritage en cultivant une petite vigne et en élaborant notre propre vin, comme on le faisait traditionnellement.</p>
+                </div>
+            </div>
+
+            <div class="aspect-[4/3] bg-[#e8e4de] rounded-2xl flex items-center justify-center text-[#7a5a3d]/50 italic overflow-hidden shadow-lg">
+               <Image src={vinyaTall} alt="Travaux dans la vigne de la Torre de Mejanell" class="w-full h-full object-cover rounded-2xl" />
+            </div>
+        </div>
+
+        <div class="my-16 grid items-center gap-10 rounded-[2rem] bg-[#f4efe9] px-6 py-8 md:px-10 lg:grid-cols-[1.2fr_0.8fr]">
+            <div class="w-full max-w-[600px] justify-self-center overflow-hidden rounded-[1.75rem] border border-[#e5dcd0] bg-[#e8e4de] p-2 shadow-lg lg:justify-self-end">
+                <video
+                    class="block w-full rounded-[1.25rem]"
+                    src={viElaboracioVideo}
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    aria-label="Élaboration du vin de la Torre de Mejanell"
+                    disablepictureinpicture
+                    controlslist="nodownload noplaybackrate noremoteplayback"
+                ></video>
+            </div>
+
+            <div class="space-y-4">
+                <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#7a5a3d]">Production maison</p>
+                <h3 class="text-3xl font-serif text-[#1f1a17]">Du raisin à notre vin</h3>
+                <p class="text-base leading-relaxed text-[#6b5f56]">Un petit aperçu de l’élaboration du vin de la Torre de Mejanell, une tradition liée à notre terre que nous faisons revivre.</p>
+            </div>
+        </div>
+
+        <!-- El nostre producte -->
+        <div class="mb-16">
+            <div class="mb-10 text-center">
+                <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#7a5a3d]">Notre cave</p>
+                <h3 class="mt-3 text-3xl font-serif text-[#1f1a17] md:text-4xl">Notre production</h3>
+            </div>
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+                <div class="aspect-[3/4] overflow-hidden rounded-2xl bg-[#e8e4de] shadow-lg">
+                    <Image src={bodega01} alt="Le vin de la Torre de Mejanell" class="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.04]" />
+                </div>
+                <div class="aspect-[3/4] overflow-hidden rounded-2xl bg-[#e8e4de] shadow-lg sm:-translate-y-6">
+                    <Image src={bodega06} alt="La cave de la Torre de Mejanell" class="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.04]" />
+                </div>
+                <div class="aspect-[3/4] overflow-hidden rounded-2xl bg-[#e8e4de] shadow-lg">
+                    <Image src={bodega03} alt="Bouteilles de vin de la Torre de Mejanell" class="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.04]" />
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6 items-stretch">
+            <div class="lg:col-span-4 aspect-[16/10] bg-[#e8e4de] rounded-2xl overflow-hidden shadow-lg">
+                <Image src={vinyaCamp} alt="Champ de vigne" class="w-full h-full object-cover rounded-2xl" />
+            </div>
+            <div class="lg:col-span-2 rounded-2xl overflow-hidden shadow-lg flex items-center justify-center">
+                <Image src={viEtiqueta} alt="Étiquette du vin de la Torre de Mejanell" class="w-full h-auto object-contain" />
+            </div>
+            <div class="lg:col-span-2 aspect-[4/3] bg-[#e8e4de] rounded-2xl overflow-hidden shadow-lg">
+                <Image src={vinyaRecollida} alt="Vendanges" class="w-full h-full object-cover rounded-2xl" />
+            </div>
+            <div class="lg:col-span-2 aspect-[4/3] bg-[#e8e4de] rounded-2xl overflow-hidden shadow-lg">
+                <Image src={vinyaElaboracio} alt="Élaboration du vin" class="w-full h-full object-cover rounded-2xl" />
+            </div>
+            <div class="lg:col-span-2 aspect-[4/3] bg-[#e8e4de] rounded-2xl overflow-hidden shadow-lg">
+                <Image src={vinyaVi} alt="Espace de vinification" class="w-full h-full object-cover rounded-2xl" />
+            </div>
+        </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+    import { animate, cubicBezier } from "motion";
+    const premiumEase = cubicBezier(0.16, 1, 0.3, 1);
+
+    if (typeof window !== "undefined") {
+        animate("#hero-animation", { opacity: [0, 1], scale: [0.96, 1] }, { duration: 1.8, ease: premiumEase });
+
+        const elaborationVideo = document.querySelector<HTMLVideoElement>('video[aria-label="Élaboration du vin de la Torre de Mejanell"]');
+        elaborationVideo?.addEventListener('pause', () => {
+            void elaborationVideo.play();
+        });
+    }
+</script>

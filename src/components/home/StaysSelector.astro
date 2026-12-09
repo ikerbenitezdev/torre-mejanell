@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 
 interface Props {
-    lang?: 'ca' | 'es' | 'en';
+    lang?: 'ca' | 'es' | 'en' | 'fr';
 }
 
 const { lang = 'ca' } = Astro.props;
@@ -33,6 +33,14 @@ const roomContent = {
         { title: '2-person room', text: 'Two single beds', image: '../../assets/pages/rooms/torre-mejanell-2-persones.webp' },
         { title: '2-person room', text: 'Two single beds with a washbasin', image: '../../assets/pages/rooms/torre-mejanell-2-persones4.webp' },
         { title: 'Double room', text: 'A room on the ground floor for two people.', image: '../../assets/pages/rooms/torre-mejanell-doble1.webp' },
+    ],
+    fr: [
+        { title: 'Chambre 3 personnes', text: 'Chambre avec deux lits simples, un lit bébé et un lavabo.', image: '../../assets/pages/rooms/torre-mejanell-3-persones.webp' },
+        { title: 'Chambre double', text: 'Chambre au rez-de-chaussée avec un lit double.', image: '../../assets/pages/rooms/torre-mejanell-doble2.webp' },
+        { title: 'Chambre 2 personnes', text: 'Un lit double', image: '../../assets/pages/rooms/torre-mejanell-2-persones3.webp' },
+        { title: 'Chambre 2 personnes', text: 'Deux lits simples', image: '../../assets/pages/rooms/torre-mejanell-2-persones.webp' },
+        { title: 'Chambre 2 personnes', text: 'Deux lits simples avec lavabo', image: '../../assets/pages/rooms/torre-mejanell-2-persones4.webp' },
+        { title: 'Chambre double', text: 'Chambre au rez-de-chaussée pour deux personnes.', image: '../../assets/pages/rooms/torre-mejanell-doble1.webp' },
     ],
 } as const;
 

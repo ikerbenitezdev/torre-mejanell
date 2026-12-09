@@ -1,0 +1,60 @@
+---
+export const lang = 'ca';
+export const slug = 'politica-de-privacitat';
+import LegalPage from '../components/legal/LegalPage.astro';
+import { legal, legalPath } from '../data/legal';
+---
+
+<LegalPage lang={lang} page="privacy" title="Política de privacitat" description="Com tractem les dades personals a Torre de Mejanell.">
+	<p>En aquesta política t'expliquem com tractem les teves dades personals, d'acord amb el Reglament (UE) 2016/679 general de protecció de dades (RGPD) i la Llei orgànica 3/2018 de protecció de dades personals i garantia dels drets digitals (LOPDGDD).</p>
+
+	<h2>1. Responsable del tractament</h2>
+	<dl>
+		<dt>Responsable</dt><dd>{legal.owner}</dd>
+		<dt>NIF</dt><dd>{legal.taxId}</dd>
+		<dt>Adreça</dt><dd>{legal.address}</dd>
+		<dt>Correu</dt><dd><a href={`mailto:${legal.email}`}>{legal.email}</a></dd>
+		<dt>Telèfon</dt><dd>{legal.phones.join(' · ')}</dd>
+	</dl>
+
+	<h2>2. Quines dades tractem</h2>
+	<ul>
+		<li><strong>Consultes:</strong> nom, correu electrònic, telèfon i el contingut del missatge quan ens escrius pel formulari de contacte, per correu o per telèfon.</li>
+		<li><strong>Reserves i estades:</strong> dades d'identificació i de contacte, dates de l'estada, nombre d'hostes i dades de pagament.</li>
+		<li><strong>Registre de viatgers:</strong> les dades del document d'identitat que la llei ens obliga a recollir de cada hoste en arribar.</li>
+	</ul>
+
+	<h2>3. Finalitats i base legal</h2>
+	<div class="table-wrap">
+		<table>
+			<thead><tr><th>Finalitat</th><th>Base legal</th></tr></thead>
+			<tbody>
+				<tr><td>Respondre consultes i sol·licituds d'informació</td><td>Consentiment i interès legítim a atendre la teva petició (art. 6.1.a i 6.1.f RGPD)</td></tr>
+				<tr><td>Gestionar la reserva, l'estada i el cobrament</td><td>Execució del contracte (art. 6.1.b RGPD)</td></tr>
+				<tr><td>Comunicar el registre de viatgers a les autoritats i complir les obligacions fiscals</td><td>Obligació legal (art. 6.1.c RGPD)</td></tr>
+			</tbody>
+		</table>
+	</div>
+	<p>No prenem decisions automatitzades ni elaborem perfils amb les teves dades, i no les fem servir per enviar-te publicitat sense el teu consentiment.</p>
+
+	<h2>4. Durant quant de temps les conservem</h2>
+	<p>Conservem les consultes el temps necessari per respondre-les i, com a màxim, un any. Les dades de reserva es conserven mentre duri la relació i, després, durant els terminis que exigeix la llei (per exemple, sis anys per a la documentació comptable i fiscal i tres anys per al registre de viatgers).</p>
+
+	<h2>5. A qui les comuniquem</h2>
+	<p>Només comuniquem les teves dades quan és necessari:</p>
+	<ul>
+		<li>A les Forces i Cossos de Seguretat (Mossos d'Esquadra), pel que fa al registre de viatgers, i a l'Administració tributària, quan ho exigeix la llei.</li>
+		<li>A proveïdors que ens presten serveis (allotjament web, correu electrònic o plataformes de reserva com Escapada Rural), que només tracten les dades seguint les nostres instruccions.</li>
+	</ul>
+	<p>Si algun proveïdor tracta dades fora de l'Espai Econòmic Europeu, ho fa amb les garanties que preveu el RGPD.</p>
+
+	<h2>6. Els teus drets</h2>
+	<p>Pots exercir en qualsevol moment els drets d'accés, rectificació, supressió, oposició, limitació del tractament i portabilitat, i retirar el consentiment que hagis donat. Envia'ns un correu a <a href={`mailto:${legal.email}`}>{legal.email}</a> indicant quin dret vols exercir.</p>
+	<p>Si consideres que no hem tractat bé les teves dades, pots presentar una reclamació a l'Autoritat Catalana de Protecció de Dades (<a href="https://apdcat.gencat.cat" rel="noopener" target="_blank">apdcat.gencat.cat</a>) o a l'Agència Espanyola de Protecció de Dades (<a href="https://www.aepd.es" rel="noopener" target="_blank">aepd.es</a>).</p>
+
+	<h2>7. Seguretat</h2>
+	<p>Apliquem les mesures tècniques i organitzatives adequades per protegir les teves dades contra la pèrdua, l'ús indegut o l'accés no autoritzat.</p>
+
+	<h2>8. Galetes</h2>
+	<p>Pots consultar quines galetes fa servir el web a la <a href={legalPath('cookies', lang)}>Política de galetes</a>.</p>
+</LegalPage>

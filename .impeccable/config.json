@@ -20,6 +20,33 @@
         ],
         "createdAt": "2026-12-06T18:18:24.852Z",
         "reason": "Claude: #zone-modal-img is the lightbox image; its src is set at runtime by the component script"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/pages/en/rooms.astro"
+        ],
+        "createdAt": "2026-12-09T00:02:25.615Z",
+        "reason": "agent: gallery modal <img id=modal-img> starts with empty src and is filled by JS when opened; same pattern as src/pages/habitacions.astro"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/pages/es/habitaciones.astro"
+        ],
+        "createdAt": "2026-12-09T00:02:25.956Z",
+        "reason": "agent: gallery modal <img id=modal-img> starts with empty src and is filled by JS when opened; same pattern as src/pages/habitacions.astro"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/pages/fr/chambres.astro"
+        ],
+        "createdAt": "2026-12-09T00:27:44.893Z",
+        "reason": "agent: gallery modal <img id=modal-img> starts with empty src and is filled by JS when opened; same pattern as src/pages/habitacions.astro"
       }
     ]
   }

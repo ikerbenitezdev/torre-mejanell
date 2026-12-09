@@ -1,0 +1,93 @@
+---
+export const lang = 'fr';
+export const slug = '';
+import Layout from '../../layouts/Layout.astro';
+import HeroSection from '../../components/home/HeroSection.astro';
+import StaysGrid from '../../components/home/StaysGrid.astro';
+import KidsFunSpaces from '../../components/home/KidsFunSpaces.astro';
+import HouseShowcase from '../../components/home/HouseShowcase.astro';
+import ExperiencesSection from '../../components/home/ExperiencesSection.astro';
+import ServicesGrid from '../../components/home/ServicesGrid.astro';
+import SurroundingsBeta from '../../components/home/SurroundingsBeta.astro';
+import Reviews from '../../components/home/Reviews.astro';
+---
+
+<Layout lang={lang} slug={slug} title="Torre de Mejanell | Escapade rurale" description="Découvrez notre gîte rural : un ancien mas restauré et transformé en refuge de tourisme rural, où les rêves se mêlent au charme de la nature.">
+	<main>
+		<HeroSection
+			title="Bienvenue à la Torre de Mejanell"
+			subtitle="Château de Mejanell"
+			description="Évadez-vous dans un paradis rural chargé d’histoire"
+			primaryLabel="Chambres"
+			primaryHref="#estancias"
+			secondaryLabel="Tarifs et disponibilités"
+			secondaryHref="/fr/tarifs-et-disponibilites/"
+			altText="Château de Mejanell"
+		/>
+		<HouseShowcase lang="fr" title="Découvrez la maison" />
+		<div class="mx-auto flex items-center gap-4 py-2 text-[#c9743e] md:py-4" style="width: min(100% - 2rem, 1080px);" aria-hidden="true">
+			<span class="h-px flex-1 bg-current opacity-30"></span>
+			<svg class="h-3 w-3 rotate-45" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="2" width="8" height="8" /></svg>
+			<span class="h-px flex-1 bg-current opacity-30"></span>
+		</div>
+		<ExperiencesSection
+			title="Un ancien mas restauré et transformé en gîte de tourisme rural"
+			description="De la pierre, du bois et du silence au milieu des vignes. Un lieu pour déconnecter, partager la table et profiter de la Segarra."
+		/>
+		<StaysGrid
+			lang="fr"
+			title="Chambres"
+			subtitle="Authenticité · Tranquillité · Confort"
+			buttonLabel="Voir toutes les chambres"
+			buttonHref="/fr/chambres/"
+			rooms={[
+				{ title: 'Chambre 3 personnes', text: 'Chambre avec deux lits simples, un lit bébé et un lavabo.', image: '../../assets/pages/rooms/Torre-de-Mejanell-interior-30.webp' },
+				{ title: 'Chambre double', text: 'Chambre au rez-de-chaussée avec un lit double pour deux personnes.', image: '../../assets/pages/rooms/Torre-de-Mejanell-interior-11CARR.webp' },
+				{ title: 'Chambre 2 personnes', text: 'Chambre avec un lit double pour deux personnes.', image: '../../assets/pages/rooms/Torre-de-Mejanell-interior-28.webp' },
+			]}
+		/>
+		<KidsFunSpaces lang="fr" />
+		<SurroundingsBeta
+			title="Les environs de Mejanell"
+			cards={[
+				{ eyebrow: 'Tourisme actif', title: 'Des itinéraires uniques et des paysages spectaculaires à vélo', description: 'Découvrez des itinéraires uniques, des sentiers millénaires et des paysages spectaculaires à vélo.', href: '/fr/environs/#turisme-actiu', alt: 'Parcours de VTT et randonnées dans la Segarra', image: 'btt' },
+				{ eyebrow: 'Gastronomie', title: 'Œnotourisme et restaurants de la région', description: 'Dégustations de vins locaux et cuisine traditionnelle de notre terroir.', href: '/fr/environs/#gastronomia', alt: 'Vignes et œnotourisme à la Torre de Mejanell', image: 'vinya' },
+				{ eyebrow: 'Culture', title: 'Patrimoine historique', description: 'Explorez la Route du Cister et les châteaux de la Segarra', href: '/fr/environs/#visites-proximitat', alt: 'Patrimoine historique et Route du Cister', image: 'cister' },
+			]}
+		/>
+		<ServicesGrid
+			eyebrow="Confort et bien-être"
+			heading="Services et équipements"
+			houseServicesHeading="Services de la maison"
+			kitchenHeading="Cuisine équipée"
+			houseItems={[
+				{ icon: 'BedDouble', text: 'Lits d’appoint' },
+				{ icon: 'Baby', text: 'Lit bébé' },
+				{ icon: 'Bath', text: '5 salles de bains' },
+				{ icon: 'ChefHat', text: 'Repas livrés à domicile' },
+				{ icon: 'Waves', text: 'Piscine' },
+				{ icon: 'Tv', text: 'Télévision' },
+				{ icon: 'Flame', text: 'Cheminée' },
+				{ icon: 'Trees', text: 'Mobilier de jardin' },
+				{ icon: 'Sofa', text: 'Table et chaises' },
+				{ icon: 'Bike', text: 'Vélos' },
+				{ icon: 'Dices', text: 'Jeux de société' },
+				{ icon: 'Flame', text: 'Barbecue / charbon' },
+				{ icon: 'Flame', text: 'Poêle à paella' },
+			]}
+			kitchenItems={[
+				{ icon: 'WashingMachine', text: 'Lave-linge' },
+				{ icon: 'Utensils', text: 'Lave-vaisselle' },
+				{ icon: 'Refrigerator', text: '2 réfrigérateurs' },
+				{ icon: 'CookingPot', text: 'Four' },
+				{ icon: 'Microwave', text: 'Micro-ondes' },
+				{ icon: 'Flame', text: 'Plaque vitrocéramique' },
+				{ icon: 'Citrus', text: 'Presse-agrumes' },
+				{ icon: 'Utensils', text: 'Mixeur' },
+				{ icon: 'Coffee', text: 'Nespresso et cafetière italienne' },
+			]}
+		/>
+		<Reviews heading="Ce que disent nos clients" eyebrow="Témoignages" />
+		<script id="shapo-embed-js" type="text/javascript" src="https://cdn.shapo.io/js/embed.js" defer></script>
+	</main>
+</Layout>

@@ -1,0 +1,43 @@
+---
+export const lang = 'es';
+export const slug = 'politica-de-cookies';
+import LegalPage from '../../components/legal/LegalPage.astro';
+import { legal, legalPath } from '../../data/legal';
+---
+
+<LegalPage lang={lang} page="cookies" title="Política de cookies" description="Qué cookies utiliza la web de Torre de Mejanell y cómo gestionarlas.">
+	<h2>1. ¿Qué son las cookies?</h2>
+	<p>Las cookies son pequeños archivos que una web guarda en tu navegador para recordar información sobre tu visita. También existen tecnologías similares, como el almacenamiento local del navegador (localStorage).</p>
+
+	<h2>2. Qué cookies utilizamos</h2>
+	<p>Esta web <strong>no utiliza cookies propias de análisis ni de publicidad</strong>. Solo guardamos tu decisión sobre el aviso de cookies para que no vuelva a aparecer.</p>
+	<div class="table-wrap">
+		<table>
+			<thead><tr><th>Nombre</th><th>Titular</th><th>Finalidad</th><th>Duración</th></tr></thead>
+			<tbody>
+				<tr><td>tm_cookie_consent_v1 (localStorage)</td><td>{legal.domain}</td><td>Técnica: recuerda si has aceptado o rechazado las cookies</td><td>Hasta que la borres</td></tr>
+			</tbody>
+		</table>
+	</div>
+
+	<h2>3. Cookies de terceros</h2>
+	<p>Algunas páginas incluyen contenidos de terceros que pueden instalar sus propias cookies al cargarse:</p>
+	<ul>
+		<li><strong>Google Maps</strong> (Google Ireland Ltd.), en el mapa de las páginas de contacto y de cómo llegar. Más información: <a href="https://policies.google.com/technologies/cookies" rel="noopener" target="_blank">política de cookies de Google</a>.</li>
+		<li><strong>Escapada Rural</strong>, en el calendario de disponibilidad de la página de precios y ocupación. Más información: <a href="https://www.escapadarural.com" rel="noopener" target="_blank">escapadarural.com</a>.</li>
+	</ul>
+	<p>Nosotros no controlamos estas cookies; su control y responsabilidad corresponden a los terceros mencionados.</p>
+
+	<h2>4. Cómo gestionar o eliminar las cookies</h2>
+	<p>Puedes permitir, bloquear o eliminar las cookies desde la configuración de tu navegador:</p>
+	<ul>
+		<li><a href="https://support.google.com/chrome/answer/95647" rel="noopener" target="_blank">Google Chrome</a></li>
+		<li><a href="https://support.mozilla.org/kb/enhanced-tracking-protection-firefox-desktop" rel="noopener" target="_blank">Mozilla Firefox</a></li>
+		<li><a href="https://support.apple.com/guide/safari/sfri11471/mac" rel="noopener" target="_blank">Safari</a></li>
+		<li><a href="https://support.microsoft.com/microsoft-edge" rel="noopener" target="_blank">Microsoft Edge</a></li>
+	</ul>
+	<p>Si bloqueas las cookies de terceros, es posible que el mapa o el calendario de disponibilidad no se muestren correctamente.</p>
+
+	<h2>5. Más información</h2>
+	<p>Para cualquier duda, escríbenos a <a href={`mailto:${legal.email}`}>{legal.email}</a>. Puedes consultar cómo tratamos tus datos en la <a href={legalPath('privacy', lang)}>Política de privacidad</a>.</p>
+</LegalPage>

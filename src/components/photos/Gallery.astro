@@ -2,89 +2,145 @@
 import { Image } from 'astro:assets';
 
 interface Props {
-	lang?: 'ca' | 'es' | 'en';
+	lang?: 'ca' | 'es' | 'en' | 'fr';
 }
 
 const { lang = 'ca' } = Astro.props;
 
 const content = {
 	ca: {
-		heading: 'Galeria de la casa i les seves zones comuns',
-		description: "Una selecció d'imatges de la casa, els espais comuns i les zones exteriors.",
+		heading: 'Galeria de Torre de Mejanell',
+		description: "Una selecció d'imatges dels exteriors, les zones comunes, les instal·lacions i les habitacions.",
 		tag: 'Fotos',
 	},
 	es: {
-		heading: 'Galería de la casa y sus zonas comunes',
-		description: 'Una selección de imágenes de la casa, los espacios comunes y las zonas exteriores.',
+		heading: 'Galería de Torre de Mejanell',
+		description: 'Una selección de imágenes de los exteriores, las zonas comunes, las instalaciones y las habitaciones.',
 		tag: 'Fotos',
 	},
 	en: {
-		heading: 'Gallery of the house and its common areas',
-		description: 'A selection of images of the house, the shared spaces and the outdoor areas.',
+		heading: 'Torre de Mejanell gallery',
+		description: 'A selection of images of the outdoors, common areas, facilities and rooms.',
+		tag: 'Photos',
+	},
+	fr: {
+		heading: 'Galerie de Torre de Mejanell',
+		description: 'Une sélection d’images des extérieurs, des espaces communs, des équipements et des chambres.',
 		tag: 'Photos',
 	},
 } as const;
 
-import barbacoaImg from '../../assets/pages/instalacions/barbacoa.webp';
-import cuinaImg from '../../assets/pages/la-casa/cuina-torre-mejanell.webp';
-import dutxaImg from '../../assets/pages/la-casa/dutxa-minusvalids.webp';
-import menjador from '../../assets/pages/la-casa/menjador.webp';
-import menjadorImg from '../../assets/pages/la-casa/menajdor-torre-mejanell.webp';
-import patiExteriorImg from '../../assets/pages/la-casa/pati-exterior.webp';
-import patiInteriorImg from '../../assets/pages/la-casa/pati-interior.webp';
-import patiInterior2Img from '../../assets/pages/la-casa/pati-interior2.webp';
-import taulaExteriorImg from '../../assets/pages/la-casa/taula-exteiror.webp';
-import zonaComu1Img from '../../assets/pages/la-casa/zona-comu1.webp';
-import zonaComu2Img from '../../assets/pages/la-casa/zona-comu2.webp';
-import torreAntigaImg from '../../assets/pages/historia/torre-mejanell-antiga.webp';
-import room1 from '../../assets/pages/rooms/torre-mejanell-3-persones.webp';
-import room2 from '../../assets/pages/rooms/torre-mejanell-doble2.webp';
-import room3 from '../../assets/pages/rooms/torre-mejanell-2-persones3.webp';
-import room4 from '../../assets/pages/rooms/torre-mejanell-2-persones.webp';
-import room5 from '../../assets/pages/rooms/torre-mejanell-2-persones4.webp';
-import room6 from '../../assets/pages/rooms/torre-mejanell-doble1.webp';
-import exteriorCasaImg from '../../assets/pages/la-casa/exterior-casa.webp';
-import torreDaltImg from '../../assets/pages/la-casa/torre-dalt.webp';
-import torreBaixImg from '../../assets/pages/la-casa/torre-baix.webp';
-import piscinaNitImg from '../../assets/pages/la-casa/piscina-nit.webp';
-import piscinaDiaImg from '../../assets/pages/instalacions/piscina-torre-mejanell.webp';
-import casaArbre from '../../assets/pages/instalacions/casa-arbre-mejanell.webp';
-import bicisMejanell from '../../assets/pages/la-casa/bicis-torre-mejanell.webp';
+// Totes les imatges de src/assets/pages, indexades per ruta
+const allImages = import.meta.glob<{ default: ImageMetadata }>(
+	'../../assets/pages/**/*.{webp,jpg,png}',
+	{ eager: true },
+);
+const img = (path: string) => {
+	const mod = allImages[`../../assets/pages/${path}`];
+	if (!mod) throw new Error(`Gallery: no existeix la imatge ${path}`);
+	return mod.default;
+};
 
-const housePhotos = [
-	{ src: patiExteriorImg, alt: 'Pati exterior de la casa', span: 'md:col-span-5 md:row-span-2' },
-	{ src: menjadorImg, alt: 'Menjador de Torre de Mejanell', span: 'md:col-span-7' },
-	{ src: cuinaImg, alt: 'Cuina de la casa', span: 'md:col-span-4' },
-	{ src: zonaComu1Img, alt: 'Zona comuna 1', span: 'md:col-span-4' },
-	{ src: zonaComu2Img, alt: 'Zona comuna 2', span: 'md:col-span-4' },
-	{ src: patiInteriorImg, alt: 'Pati interior', span: 'md:col-span-6' },
-	{ src: patiInterior2Img, alt: 'Segon pati interior', span: 'md:col-span-6' },
-	{ src: taulaExteriorImg, alt: 'Taula exterior', span: 'md:col-span-5' },
-	{ src: barbacoaImg, alt: 'Zona de barbacoa', span: 'md:col-span-7 md:row-span-2' },
-	{ src: dutxaImg, alt: 'Dutxa adaptada', span: 'md:col-span-4' },
-	{ src: menjador, alt: 'Menjador de Torre de Mejanell', span: 'md:col-span-4' },
-	{ src: exteriorCasaImg, alt: 'Exterior de la casa', span: 'md:col-span-6' },
-	{ src: torreDaltImg, alt: 'Torre dalt', span: 'md:col-span-6' },
-	{ src: torreBaixImg, alt: 'Torre baix', span: 'md:col-span-6' },
-	{ src: piscinaNitImg, alt: 'Piscina de nit', span: 'md:col-span-6' },
-	{ src: piscinaDiaImg, alt: 'Piscina de dia', span: 'md:col-span-6' },
-	{ src: casaArbre, alt: 'Casa de l\'arbre', span: 'md:col-span-6' },
-	{ src: bicisMejanell, alt: 'Bicicletes de Torre de Mejanell', span: 'md:col-span-6' },
+// Recull de les fotos que es fan servir al web, agrupades per categoria.
+// Per afegir-ne o treure'n, edita aquestes llistes (ruta relativa a src/assets/pages).
+const categories = [
+	{
+		label: { ca: 'Exteriors i piscina', es: 'Exteriores y piscina', en: 'Outdoors and pool', fr: 'Extérieurs et piscine' },
+		photos: [
+			'exterior/Torre-de-Mejanell-Exterior-01.webp',
+			'carrousel/Torre-de-Mejanell-Exterior-08CARR.webp',
+			'la-casa/torre-dalt.webp',
+			'carrousel/Torre-de-Mejanell-Exterior-06CARR.webp',
+			'carrousel/Torre-de-Mejanell-Exterior-10CARR.webp',
+			'exterior/Torre-de-Mejanell-Exterior-09.webp',
+			'home/exterior-torre-mejanell.webp',
+			'la-casa/exterior-casa.webp',
+			'la-casa/torre-baix.webp',
+			'la-casa/pati-exterior.webp',
+			'la-casa/taula-exteiror.webp',
+			'exterior/Torre-de-Mejanell-piscina-02.webp',
+			'carrousel/Torre-de-Mejanell-piscina-01CARR.webp',
+			'hero/Torre-de-Mejanell-piscina-03.webp',
+			'instalacions/piscina-torre-mejanell.webp',
+			'la-casa/piscina-nit.webp',
+		],
+	},
+	{
+		label: { ca: 'Zones comunes', es: 'Zonas comunes', en: 'Common areas', fr: 'Espaces communs' },
+		photos: [
+			'interior/Torre-de-Mejanell-interior-02.webp',
+			'la-casa/cuina-torre-mejanell.webp',
+			'la-casa/menjador.webp',
+			'la-casa/menajdor-torre-mejanell.webp',
+			'interior/Torre-de-Mejanell-interior-16CARR.webp',
+			'interior/Torre-de-Mejanell-interior-17.webp',
+			'carrousel/Torre-de-Mejanell-interior-04CARR.webp',
+			'home/Torre-de-Mejanell-interior-13.webp',
+			'home/Torre-de-Mejanell-interior-21.webp',
+			'home/Torre-de-Mejanell-interior-23.webp',
+			'home/escales-torre-mejanell.webp',
+			'la-casa/zona-comu1.webp',
+			'la-casa/zona-comu2.webp',
+			'interior/Torre-de-Mejanell-interior-05.webp',
+			'interior/Torre-de-Mejanell-interior-06.webp',
+			'interior/Torre-de-Mejanell-interior-07.webp',
+			'la-casa/pati-interior.webp',
+			'la-casa/pati-interior2.webp',
+			'carrousel/Torre-de-Mejanell-Bodega-06CARR.webp',
+			'interior/Torre-de-Mejanell-interior-08PP.webp',
+			'interior/Torre-de-Mejanell-interior-14PPAdp.webp',
+			'interior/Torre-de-Mejanell-interior-15PPAd.webp',
+			'interior/Torre-de-Mejanell-interior-26SPc.webp',
+			'interior/Torre-de-Mejanell-interior-27SPC.webp',
+			'la-casa/dutxa-minusvalids.webp',
+		],
+	},
+	{
+		label: { ca: 'Instal·lacions', es: 'Instalaciones', en: 'Facilities', fr: 'Équipements' },
+		photos: [
+			'exterior/Torre-de-Mejanell-Exterior-04.webp',
+			'home/Torre-de-Mejanell-interior-42.webp',
+			'instalacions/barbacoa.webp',
+			'instalacions/casa-arbre-mejanell.webp',
+			'instalacions/llit-elastic-torre-mejanell.webp',
+			'la-casa/bicis-torre-mejanell.webp',
+		],
+	},
+	{
+		label: { ca: 'Habitacions', es: 'Habitaciones', en: 'Rooms', fr: 'Chambres' },
+		photos: [
+			'rooms/torre-mejanell-3-persones.webp',
+			'rooms/torre-mejanell-doble2.webp',
+			'rooms/torre-mejanell-2-persones3.webp',
+			'rooms/torre-mejanell-2-persones.webp',
+			'rooms/torre-mejanell-2-persones4.webp',
+			'rooms/torre-mejanell-doble1.webp',
+			'rooms/habitacio-individual1.webp',
+			'rooms/habitació planta baixa.webp',
+			'rooms/Torre-de-Mejanell-interior-09.webp',
+			'rooms/Torre-de-Mejanell-interior-10.webp',
+			'rooms/Torre-de-Mejanell-interior-11CARR.webp',
+			'rooms/Torre-de-Mejanell-interior-12.webp',
+			'rooms/Torre-de-Mejanell-interior-25.webp',
+			'rooms/Torre-de-Mejanell-interior-28.webp',
+			'rooms/Torre-de-Mejanell-interior-30.webp',
+			'rooms/Torre-de-Mejanell-interior-32.webp',
+			'rooms/Torre-de-Mejanell-interior-33.webp',
+			'rooms/Torre-de-Mejanell-interior-35.webp',
+			'rooms/Torre-de-Mejanell-interior-36.webp',
+			'rooms/Torre-de-Mejanell-interior-38CARR.webp',
+			'rooms/Torre-de-Mejanell-interior-40.webp',
+		],
+	},
+].map((category) => ({
+	label: category.label[lang],
+	photos: category.photos.map((path, i) => ({
+		src: img(path),
+		alt: `${category.label[lang]} – Torre de Mejanell (${i + 1})`,
+	})),
+}));
 
-];
-
-
-
-const roomPhotos = [
-    { src: room1, alt: 'Habitació 3 persones', span: 'md:col-span-6' },
-    { src: room2, alt: 'Habitació doble', span: 'md:col-span-6' },
-    { src: room3, alt: 'Habitació 2 persones', span: 'md:col-span-4' },
-    { src: room4, alt: 'Habitació 2 persones', span: 'md:col-span-4' },
-    { src: room5, alt: 'Habitació 2 persones', span: 'md:col-span-4' },
-    { src: room6, alt: 'Habitació doble', span: 'md:col-span-12' },
-];
-
-const galleryPhotos = [...housePhotos, ...roomPhotos];
+const heights = ['h-[28rem]', 'h-[22rem]', 'h-[18rem]', 'h-[24rem]', 'h-[20rem]', 'h-[26rem]', 'h-[19rem]'];
 ---
 
 <section class="bg-[#fcfbfa] px-6 py-16 md:py-24">
@@ -98,28 +154,17 @@ const galleryPhotos = [...housePhotos, ...roomPhotos];
 				{content[lang].description}
 			</p>
 		</header>
-		<div class="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4 [column-fill:_balance]">
-			{galleryPhotos.map((photo, index) => {
-				const heightClass = index % 7 === 0
-					? 'h-[28rem]'
-					: index % 7 === 1
-						? 'h-[22rem]'
-						: index % 7 === 2
-							? 'h-[18rem]'
-							: index % 7 === 3
-								? 'h-[24rem]'
-								: index % 7 === 4
-									? 'h-[20rem]'
-									: index % 7 === 5
-										? 'h-[26rem]'
-										: 'h-[19rem]';
-
-				return (
-					<figure class={`mb-4 break-inside-avoid overflow-hidden rounded-[1.75rem] bg-[#e5e1dc] shadow-sm ${heightClass}`}>
-						<Image src={photo.src} alt={photo.alt} class="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
-					</figure>
-				);
-			})}
-		</div>
+		{categories.map((category) => (
+			<div class="pb-16 last:pb-0">
+				<h2 class="pb-8 text-center text-2xl font-serif tracking-[-0.02em] text-[#1f1a17] sm:text-3xl">{category.label}</h2>
+				<div class="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4 [column-fill:_balance]">
+					{category.photos.map((photo, index) => (
+						<figure class={`mb-4 break-inside-avoid overflow-hidden rounded-[1.75rem] bg-[#e5e1dc] shadow-sm ${heights[index % heights.length]}`}>
+							<Image src={photo.src} alt={photo.alt} loading="lazy" class="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
+						</figure>
+					))}
+				</div>
+			</div>
+		))}
 	</div>
 </section>

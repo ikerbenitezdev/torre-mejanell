@@ -1,0 +1,44 @@
+---
+export const lang = 'es';
+export const slug = 'aviso-legal';
+import LegalPage from '../../components/legal/LegalPage.astro';
+import { legal, legalPath } from '../../data/legal';
+---
+
+<LegalPage lang={lang} page="notice" title="Aviso legal" description="Aviso legal y condiciones de uso de la web de Torre de Mejanell.">
+	<h2>1. Datos identificativos</h2>
+	<p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), te informamos de los datos del titular de esta web:</p>
+	<dl>
+		<dt>Titular</dt><dd>{legal.owner}</dd>
+		<dt>NIF</dt><dd>{legal.taxId}</dd>
+		<dt>Nombre comercial</dt><dd>{legal.tradeName}</dd>
+		<dt>Dirección</dt><dd>{legal.address}</dd>
+		<dt>Correo</dt><dd><a href={`mailto:${legal.email}`}>{legal.email}</a></dd>
+		<dt>Teléfono</dt><dd>{legal.phones.join(' · ')}</dd>
+		<dt>Registro de Turismo</dt><dd>{legal.tourismRegistry}</dd>
+		{legal.mercantileRegistry && (<><dt>Registro Mercantil</dt><dd>{legal.mercantileRegistry}</dd></>)}
+	</dl>
+
+	<h2>2. Objeto</h2>
+	<p>Esta web ({legal.domain}) tiene como finalidad dar a conocer el alojamiento rural Torre de Mejanell, sus instalaciones y su entorno, y facilitar el contacto y la reserva a las personas interesadas.</p>
+	<p>El acceso y uso de la web atribuyen la condición de usuario e implican la aceptación de este aviso legal. Si no estás de acuerdo, te pedimos que no utilices la web.</p>
+
+	<h2>3. Condiciones de uso</h2>
+	<p>El usuario se compromete a hacer un uso adecuado de la web y de sus contenidos, conforme a la ley, la buena fe y este aviso legal. En concreto, no utilizará la web para actividades ilícitas ni para introducir virus o cualquier otro sistema que pueda dañarla.</p>
+
+	<h2>4. Propiedad intelectual e industrial</h2>
+	<p>Todos los contenidos de la web (textos, fotografías, imágenes, logotipos, diseño y código) son propiedad del titular o de terceros que han autorizado su uso, y están protegidos por la normativa de propiedad intelectual e industrial. Queda prohibida su reproducción, distribución o transformación, totales o parciales, sin la autorización expresa del titular.</p>
+
+	<h2>5. Responsabilidad</h2>
+	<p>El titular trabaja para que la información de la web sea correcta y esté actualizada, pero no garantiza la ausencia de errores y se reserva el derecho a modificar sus contenidos en cualquier momento. Los precios, la disponibilidad y las condiciones mostradas tienen carácter informativo hasta que se confirme la reserva.</p>
+	<p>El titular no se hace responsable de los daños derivados de interrupciones del servicio, errores técnicos o del uso inadecuado de la web por parte del usuario.</p>
+
+	<h2>6. Enlaces a terceros</h2>
+	<p>La web puede incluir enlaces o contenidos integrados de terceros (por ejemplo, mapas de Google o el calendario de disponibilidad de Escapada Rural). El titular no controla estos servicios ni se hace responsable de sus contenidos ni de sus políticas de privacidad.</p>
+
+	<h2>7. Protección de datos y cookies</h2>
+	<p>El tratamiento de los datos personales se describe en la <a href={legalPath('privacy', lang)}>Política de privacidad</a>, y el uso de cookies, en la <a href={legalPath('cookies', lang)}>Política de cookies</a>.</p>
+
+	<h2>8. Legislación aplicable y jurisdicción</h2>
+	<p>Este aviso legal se rige por la legislación española. Para resolver cualquier controversia, las partes se someten a los juzgados y tribunales que correspondan según la normativa vigente; si el usuario tiene la condición de consumidor, serán competentes los de su domicilio.</p>
+</LegalPage>

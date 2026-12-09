@@ -1,0 +1,44 @@
+---
+export const lang = 'en';
+export const slug = 'legal-notice';
+import LegalPage from '../../components/legal/LegalPage.astro';
+import { legal, legalPath } from '../../data/legal';
+---
+
+<LegalPage lang={lang} page="notice" title="Legal notice" description="Legal notice and terms of use of the Torre de Mejanell website.">
+	<h2>1. Owner information</h2>
+	<p>In accordance with Article 10 of Spanish Law 34/2002 on Information Society Services and Electronic Commerce (LSSI-CE), the owner of this website is:</p>
+	<dl>
+		<dt>Owner</dt><dd>{legal.owner}</dd>
+		<dt>Tax ID (NIF)</dt><dd>{legal.taxId}</dd>
+		<dt>Trade name</dt><dd>{legal.tradeName}</dd>
+		<dt>Address</dt><dd>{legal.address}</dd>
+		<dt>Email</dt><dd><a href={`mailto:${legal.email}`}>{legal.email}</a></dd>
+		<dt>Phone</dt><dd>{legal.phones.join(' · ')}</dd>
+		<dt>Tourism Registry</dt><dd>{legal.tourismRegistry}</dd>
+		{legal.mercantileRegistry && (<><dt>Companies Registry</dt><dd>{legal.mercantileRegistry}</dd></>)}
+	</dl>
+
+	<h2>2. Purpose</h2>
+	<p>This website ({legal.domain}) presents the Torre de Mejanell rural accommodation, its facilities and its surroundings, and makes it easier for interested guests to get in touch and book.</p>
+	<p>Accessing and using the website makes you a user and means you accept this legal notice. If you do not agree with it, please do not use the website.</p>
+
+	<h2>3. Terms of use</h2>
+	<p>Users agree to use the website and its content appropriately, in accordance with the law, good faith and this legal notice. In particular, they will not use the website for unlawful purposes or to introduce viruses or any other system that could damage it.</p>
+
+	<h2>4. Intellectual and industrial property</h2>
+	<p>All content on the website (texts, photographs, images, logos, design and code) belongs to the owner or to third parties who have authorised its use, and is protected by intellectual and industrial property law. Reproducing, distributing or transforming it, in whole or in part, without the owner's express permission is prohibited.</p>
+
+	<h2>5. Liability</h2>
+	<p>The owner works to keep the information on the website accurate and up to date, but cannot guarantee that it is free of errors, and may change the content at any time. Prices, availability and conditions shown are for information only until a booking is confirmed.</p>
+	<p>The owner is not liable for any damage caused by service interruptions, technical errors or improper use of the website by users.</p>
+
+	<h2>6. Third-party links</h2>
+	<p>The website may include links to, or embedded content from, third parties (for example, Google Maps or the Escapada Rural availability calendar). The owner does not control these services and is not responsible for their content or privacy policies.</p>
+
+	<h2>7. Data protection and cookies</h2>
+	<p>How we process personal data is explained in the <a href={legalPath('privacy', lang)}>Privacy policy</a>, and how we use cookies in the <a href={legalPath('cookies', lang)}>Cookie policy</a>.</p>
+
+	<h2>8. Governing law and jurisdiction</h2>
+	<p>This legal notice is governed by Spanish law. Any dispute will be submitted to the courts that have jurisdiction under applicable law; where the user is a consumer, the courts of their place of residence will have jurisdiction.</p>
+</LegalPage>

@@ -2,7 +2,7 @@ import fs from 'fs/promises';
 import path from 'path';
 
 const SITE = 'https://castelldemejanell.com';
-const basePaths: Record<string, string> = { ca: '/', es: '/es/', en: '/en/' };
+const basePaths: Record<string, string> = { ca: '/', es: '/es/', en: '/en/', fr: '/fr/' };
 
 async function walk(dir: string): Promise<string[]> {
   const entries = await fs.readdir(dir, { withFileTypes: true });

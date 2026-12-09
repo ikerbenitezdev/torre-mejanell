@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 
 interface Props {
-    lang?: 'ca' | 'es' | 'en';
+    lang?: 'ca' | 'es' | 'en' | 'fr';
     title?: string;
     subtitle?: string;
     note?: string;
@@ -129,6 +129,18 @@ const copyByLang = {
             },
         ],
         placeholders: ['Add image 1 here', 'Add image 2 here', 'Add image 3 here', 'Add image 4 here'],
+    },
+    fr: {
+        title: 'Des espaces pour les plus petits',
+        subtitle: 'Jouer, rire et imaginer',
+        note: 'Ajoutez vos 4 images dans le champ image de chaque scène.',
+        cards: [
+            { title: 'Espace de jeu 1', text: 'Un grand coin pour partager de bons moments en famille.', alt: 'Espace de jeu familial', image: defaultImagePaths[0] },
+            { title: 'Espace de jeu 2', text: 'De la lumière, du confort et une ambiance amusante pour les enfants.', alt: 'Espace intérieur pour les enfants', image: defaultImagePaths[1] },
+            { title: 'Espace de jeu 3', text: 'Un décor idéal pour explorer et inventer des aventures.', alt: 'Espace enfants de la maison', image: defaultImagePaths[2] },
+            { title: 'Espace de jeu 4', text: 'Pensé pour profiter ensemble, dans le calme et la bonne humeur.', alt: 'Coin enfants de la maison', image: defaultImagePaths[3] },
+        ],
+        placeholders: ['Ajoutez ici la photo 1', 'Ajoutez ici la photo 2', 'Ajoutez ici la photo 3', 'Ajoutez ici la photo 4'],
     },
 } as const;
 

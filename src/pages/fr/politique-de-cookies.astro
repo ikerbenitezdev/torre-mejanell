@@ -1,0 +1,43 @@
+---
+export const lang = 'fr';
+export const slug = 'politique-de-cookies';
+import LegalPage from '../../components/legal/LegalPage.astro';
+import { legal, legalPath } from '../../data/legal';
+---
+
+<LegalPage lang={lang} page="cookies" title="Politique de cookies" description="Les cookies utilisés par le site de Torre de Mejanell et comment les gérer.">
+	<h2>1. Qu’est-ce qu’un cookie ?</h2>
+	<p>Les cookies sont de petits fichiers qu’un site enregistre dans votre navigateur pour mémoriser des informations sur votre visite. Il existe aussi des technologies similaires, comme le stockage local du navigateur (localStorage).</p>
+
+	<h2>2. Les cookies que nous utilisons</h2>
+	<p>Ce site <strong>n’utilise pas ses propres cookies de mesure d’audience ni de publicité</strong>. Nous enregistrons seulement votre choix concernant le bandeau cookies, pour qu’il ne s’affiche plus.</p>
+	<div class="table-wrap">
+		<table>
+			<thead><tr><th>Nom</th><th>Titulaire</th><th>Finalité</th><th>Durée</th></tr></thead>
+			<tbody>
+				<tr><td>tm_cookie_consent_v1 (localStorage)</td><td>{legal.domain}</td><td>Technique : mémorise si vous avez accepté ou refusé les cookies</td><td>Jusqu’à suppression</td></tr>
+			</tbody>
+		</table>
+	</div>
+
+	<h2>3. Cookies tiers</h2>
+	<p>Certaines pages intègrent des contenus tiers susceptibles de déposer leurs propres cookies lors de leur chargement :</p>
+	<ul>
+		<li><strong>Google Maps</strong> (Google Ireland Ltd.), sur la carte des pages Contact et Comment venir. En savoir plus : <a href="https://policies.google.com/technologies/cookies" rel="noopener" target="_blank">politique de cookies de Google</a>.</li>
+		<li><strong>Escapada Rural</strong>, sur le calendrier de disponibilités de la page Tarifs et disponibilités. En savoir plus : <a href="https://www.escapadarural.com" rel="noopener" target="_blank">escapadarural.com</a>.</li>
+	</ul>
+	<p>Nous ne contrôlons pas ces cookies ; ils relèvent de la responsabilité des tiers mentionnés.</p>
+
+	<h2>4. Gérer ou supprimer les cookies</h2>
+	<p>Vous pouvez autoriser, bloquer ou supprimer les cookies dans les paramètres de votre navigateur :</p>
+	<ul>
+		<li><a href="https://support.google.com/chrome/answer/95647" rel="noopener" target="_blank">Google Chrome</a></li>
+		<li><a href="https://support.mozilla.org/kb/enhanced-tracking-protection-firefox-desktop" rel="noopener" target="_blank">Mozilla Firefox</a></li>
+		<li><a href="https://support.apple.com/guide/safari/sfri11471/mac" rel="noopener" target="_blank">Safari</a></li>
+		<li><a href="https://support.microsoft.com/microsoft-edge" rel="noopener" target="_blank">Microsoft Edge</a></li>
+	</ul>
+	<p>Si vous bloquez les cookies tiers, la carte ou le calendrier de disponibilités risquent de ne pas s’afficher correctement.</p>
+
+	<h2>5. En savoir plus</h2>
+	<p>Pour toute question, écrivez-nous à <a href={`mailto:${legal.email}`}>{legal.email}</a>. Vous pouvez consulter la manière dont nous traitons vos données dans la <a href={legalPath('privacy', lang)}>Politique de confidentialité</a>.</p>
+</LegalPage>
