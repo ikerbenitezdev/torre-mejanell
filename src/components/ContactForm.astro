@@ -1,0 +1,97 @@
+---
+// Formulari de contacte: envia a /api/send-email (Resend).
+// Amb JavaScript s'envia sense recarregar; sense JavaScript, el servidor torna a la pàgina amb ?form=sent|error.
+import type { Lang } from '../data/legal';
+import { legalPath } from '../data/legal';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const t = {
+	ca: { heading: "Envia'ns un missatge", name: 'Nom', email: 'Correu electrònic', message: 'Missatge', send: 'Enviar missatge', sending: 'Enviant…', sent: "Gràcies! Hem rebut el teu missatge i et respondrem aviat.", error: "No s'ha pogut enviar el missatge. Torna-ho a provar o escriu-nos a rosa@castelldemejanell.com.", privacy: 'En enviar el formulari acceptes que tractem les teves dades per respondre la consulta, segons la', privacyLink: 'Política de privacitat' },
+	es: { heading: 'Envíanos un mensaje', name: 'Nombre', email: 'Correo electrónico', message: 'Mensaje', send: 'Enviar mensaje', sending: 'Enviando…', sent: '¡Gracias! Hemos recibido tu mensaje y te responderemos pronto.', error: 'No se ha podido enviar el mensaje. Vuelve a intentarlo o escríbenos a rosa@castelldemejanell.com.', privacy: 'Al enviar el formulario aceptas que tratemos tus datos para responder a tu consulta, según la', privacyLink: 'Política de privacidad' },
+	en: { heading: 'Send us a message', name: 'Name', email: 'Email', message: 'Message', send: 'Send message', sending: 'Sending…', sent: 'Thank you! We have received your message and will reply soon.', error: 'Your message could not be sent. Please try again or email us at rosa@castelldemejanell.com.', privacy: 'By sending this form you agree that we process your data to answer your enquiry, as described in our', privacyLink: 'Privacy policy' },
+	fr: { heading: 'Envoyez-nous un message', name: 'Nom', email: 'Adresse e-mail', message: 'Message', send: 'Envoyer le message', sending: 'Envoi…', sent: 'Merci ! Nous avons bien reçu votre message et vous répondrons rapidement.', error: 'Le message n’a pas pu être envoyé. Réessayez ou écrivez-nous à rosa@castelldemejanell.com.', privacy: 'En envoyant ce formulaire, vous acceptez que nous traitions vos données pour répondre à votre demande, conformément à notre', privacyLink: 'Politique de confidentialité' },
+}[lang];
+
+const labelClass = 'block text-[10px] font-bold uppercase tracking-widest text-[#7a5a3d] mb-2';
+const inputClass = 'w-full bg-[#fcfbf9] border border-[#e5dcd0] p-3 rounded-xl focus:ring-1 focus:ring-[#c5a073] outline-none transition';
+---
+
+<h2 class="text-3xl font-serif text-[#1f1a17] mb-8">{t.heading}</h2>
+
+<form id="contact-form" action="/api/send-email" method="POST" class="space-y-6" data-sending={t.sending} data-sent={t.sent} data-error={t.error}>
+	<input type="hidden" name="lang" value={lang} />
+	<!-- Camp parany contra spam: amagat per a les persones -->
+	<div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+		<label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+	</div>
+
+	<div>
+		<label for="cf-name" class={labelClass}>{t.name}</label>
+		<input id="cf-name" type="text" name="name" required maxlength="120" autocomplete="name" class={inputClass} />
+	</div>
+	<div>
+		<label for="cf-email" class={labelClass}>{t.email}</label>
+		<input id="cf-email" type="email" name="email" required maxlength="200" autocomplete="email" class={inputClass} />
+	</div>
+	<div>
+		<label for="cf-message" class={labelClass}>{t.message}</label>
+		<textarea id="cf-message" name="message" rows="5" required maxlength="5000" class={inputClass}></textarea>
+	</div>
+
+	<p class="text-xs leading-relaxed text-[#6b5f56]">
+		{t.privacy} <a href={legalPath('privacy', lang)} class="underline underline-offset-2 hover:text-[#7a5a3d]">{t.privacyLink}</a>.
+	</p>
+
+	<button type="submit" class="w-full bg-[#1f1a17] text-[#f8f4ec] py-4 rounded-full font-bold hover:bg-[#7a5a3d] transition-all duration-300 uppercase tracking-widest text-xs shadow-md disabled:opacity-60 disabled:cursor-wait">
+		{t.send}
+	</button>
+
+	<p id="contact-form-status" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></p>
+</form>
+
+<script>
+	const form = document.getElementById('contact-form') as HTMLFormElement | null;
+	const status = document.getElementById('contact-form-status');
+
+	const showStatus = (kind: 'sent' | 'error') => {
+		if (!form || !status) return;
+		status.textContent = (kind === 'sent' ? form.dataset.sent : form.dataset.error) ?? '';
+		status.className = `rounded-xl px-4 py-3 text-sm font-medium ${kind === 'sent' ? 'bg-[#eef3e8] text-[#3f5a2c]' : 'bg-[#f8e9e4] text-[#8a3b22]'}`;
+	};
+
+	// Tornada sense JavaScript (?form=sent|error)
+	const formParam = new URLSearchParams(location.search).get('form');
+	if (formParam === 'sent' || formParam === 'error') showStatus(formParam);
+
+	form?.addEventListener('submit', async (event) => {
+		event.preventDefault();
+		const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+		const label = button?.textContent ?? '';
+		if (button) {
+			button.disabled = true;
+			button.textContent = form.dataset.sending ?? label;
+		}
+		try {
+			const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+			const json = await res.json().catch(() => ({ ok: false }));
+			if (res.ok && json.ok) {
+				form.reset();
+				showStatus('sent');
+			} else {
+				showStatus('error');
+			}
+		} catch {
+			showStatus('error');
+		} finally {
+			if (button) {
+				button.disabled = false;
+				button.textContent = label;
+			}
+		}
+	});
+</script>

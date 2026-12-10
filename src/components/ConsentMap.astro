@@ -1,0 +1,77 @@
+---
+// Mapa de Google que només es carrega amb el consentiment de galetes
+// (o si l'usuari prem "Carregar el mapa"). Així Google no instal·la galetes abans d'hora.
+import type { Lang } from '../data/legal';
+import { legalPath } from '../data/legal';
+
+interface Props {
+	lang: Lang;
+	class?: string;
+}
+
+const { lang, class: className = '' } = Astro.props;
+
+const MAP_SRC =
+	'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2975.3526685805566!2d1.327915576135805!3d41.77708517124976!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a47e0034685351%3A0x400fa7d02844520!2s25215%20Estar%C3%A0s%2C%20Lleida!5e0!3m2!1ses!2ses!4v1717000000000!5m2!1ses!2ses';
+const MAPS_LINK = 'https://www.google.com/maps/search/?api=1&query=25215+Estar%C3%A0s%2C+Lleida';
+
+const t = {
+	ca: { title: 'Mapa de Torre de Mejanell', text: 'En carregar el mapa, Google pot instal·lar galetes al teu navegador.', load: 'Carregar el mapa', open: 'Obrir a Google Maps', policy: 'Política de galetes' },
+	es: { title: 'Mapa de Torre de Mejanell', text: 'Al cargar el mapa, Google puede instalar cookies en tu navegador.', load: 'Cargar el mapa', open: 'Abrir en Google Maps', policy: 'Política de cookies' },
+	en: { title: 'Map of Torre de Mejanell', text: 'Loading the map allows Google to set cookies in your browser.', load: 'Load the map', open: 'Open in Google Maps', policy: 'Cookie policy' },
+	fr: { title: 'Carte de Torre de Mejanell', text: 'En chargeant la carte, Google peut déposer des cookies dans votre navigateur.', load: 'Charger la carte', open: 'Ouvrir dans Google Maps', policy: 'Politique de cookies' },
+}[lang];
+---
+
+<div class:list={['consent-map relative h-full w-full bg-[#efe7dc]', className]} data-src={MAP_SRC} data-title={t.title}>
+	<div class="consent-map-placeholder flex h-full w-full flex-col items-center justify-center gap-4 p-8 text-center">
+		<svg class="h-10 w-10 text-[#7a5a3d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+			<path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
+			<circle cx="12" cy="9.5" r="2.5" />
+		</svg>
+		<p class="font-serif text-lg text-[#1f1a17]">25215 Estaràs, Lleida</p>
+		<p class="max-w-xs text-sm leading-relaxed text-[#6b5f56]">
+			{t.text} <a href={legalPath('cookies', lang)} class="underline underline-offset-2 hover:text-[#7a5a3d]">{t.policy}</a>
+		</p>
+		<div class="flex flex-wrap items-center justify-center gap-3">
+			<button type="button" class="consent-map-load cursor-pointer rounded-full bg-[#1f1a17] px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-[#f8f4ec] transition-colors hover:bg-[#7a5a3d]">
+				{t.load}
+			</button>
+			<a href={MAPS_LINK} target="_blank" rel="noopener" class="rounded-full border border-[#1f1a17]/20 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-[#1f1a17] transition-colors hover:bg-white">
+				{t.open}
+			</a>
+		</div>
+	</div>
+</div>
+
+<script>
+	const CONSENT_KEY = 'tm_cookie_consent_v1';
+
+	function loadMap(container: HTMLElement) {
+		if (container.dataset.loaded) return;
+		container.dataset.loaded = '1';
+		const iframe = document.createElement('iframe');
+		iframe.src = container.dataset.src ?? '';
+		iframe.title = container.dataset.title ?? '';
+		iframe.loading = 'lazy';
+		iframe.allowFullscreen = true;
+		iframe.referrerPolicy = 'no-referrer-when-downgrade';
+		iframe.className = 'absolute inset-0 h-full w-full border-0';
+		container.replaceChildren(iframe);
+	}
+
+	function loadAll() {
+		document.querySelectorAll<HTMLElement>('.consent-map').forEach(loadMap);
+	}
+
+	document.querySelectorAll<HTMLElement>('.consent-map').forEach((container) => {
+		container.querySelector('.consent-map-load')?.addEventListener('click', () => loadMap(container));
+	});
+
+	try {
+		if (localStorage.getItem(CONSENT_KEY) === 'accepted') loadAll();
+	} catch {
+		/* localStorage no disponible: el mapa queda a l'espera del botó */
+	}
+	window.addEventListener('tm:cookies-accepted', loadAll);
+</script>

@@ -12,7 +12,7 @@ import SurroundingsBeta from '../../components/home/SurroundingsBeta.astro';
 import Reviews from '../../components/home/Reviews.astro';
 ---
 
-<Layout lang={lang} slug={slug} title="Torre de Mejanell | Rural Escape" description="Discover our rural house: a restored farmhouse turned into a rural tourism retreat where dreams mingle with the charm of nature.">
+<Layout lang={lang} slug={slug} title="Torre de Mejanell | Rural Escape" description="A whole rural house in the Segarra for up to 18 guests: an 11th-century medieval tower turned farmhouse, with a pool, garden, its own vineyard and total calm.">
 	<main>
 		<HeroSection
 			title="Welcome to Torre de Mejanell"
@@ -37,15 +37,21 @@ import Reviews from '../../components/home/Reviews.astro';
 			title="Our Rooms"
 			subtitle="Authenticity · Tranquility · Comfort"
 			buttonLabel="View all rooms"
-			buttonHref="/en/rooms"
+			buttonHref="/en/rooms/"
+			lang="en"
+			rooms={[
+				{ title: '3-person room', text: 'A room with two single beds, a cot and a washbasin.', image: '../../assets/pages/rooms/Torre-de-Mejanell-interior-30.webp' },
+				{ title: 'Double room', text: 'A ground-floor room with a double bed for two people.', image: '../../assets/pages/rooms/Torre-de-Mejanell-interior-11CARR.webp' },
+				{ title: '2-person room', text: 'A room with a double bed for two people.', image: '../../assets/pages/rooms/Torre-de-Mejanell-interior-28.webp' },
+			]}
 		/>
 		<KidsFunSpaces lang="en" />
 		<SurroundingsBeta
 			title="The surroundings of Mejanell"
 			cards={[
-				{ eyebrow: 'Active Tourism', title: 'Discover unique routes and spectacular landscapes on two wheels', description: 'Discover unique routes, ancient trails and spectacular landscapes on two wheels.', href: '/en/surroundings#active-tourism', alt: 'BTT routes and hiking in the Segarra', image: 'btt' },
-				{ eyebrow: 'Gastronomy', title: 'Enotourism and restaurants in the region', description: 'Tastings of local wines and traditional cuisine from our land.', href: '/en/surroundings#gastronomy', alt: 'Vineyards and enotourism at Torre Mejanell', image: 'vinya' },
-				{ eyebrow: 'Culture', title: 'Historic Heritage', description: 'Explore the Cister Route and the castles of the Segarra', href: '/en/surroundings#heritage', alt: 'Historic heritage and the Cister Route', image: 'cister' },
+				{ eyebrow: 'Active Tourism', title: 'Discover unique routes and spectacular landscapes on two wheels', description: 'Discover unique routes, ancient trails and spectacular landscapes on two wheels.', href: '/en/surroundings/#turisme-actiu', alt: 'BTT routes and hiking in the Segarra', image: 'btt' },
+				{ eyebrow: 'Gastronomy', title: 'Enotourism and restaurants in the region', description: 'Tastings of local wines and traditional cuisine from our land.', href: '/en/surroundings/#gastronomia', alt: 'Vineyards and enotourism at Torre Mejanell', image: 'vinya' },
+				{ eyebrow: 'Culture', title: 'Historic Heritage', description: 'Explore the Cister Route and the castles of the Segarra', href: '/en/surroundings/#visites-proximitat', alt: 'Historic heritage and the Cister Route', image: 'cister' },
 			]}
 		/>
 		<ServicesGrid

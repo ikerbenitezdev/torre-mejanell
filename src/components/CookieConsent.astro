@@ -98,7 +98,7 @@ const policyUrl = legalPath('cookies', lang);
       acceptBtn?.addEventListener('click', () => {
         localStorage.setItem(CONSENT_KEY, 'accepted');
         hideConsent();
-        // place for initializing analytics if needed
+        window.dispatchEvent(new Event('tm:cookies-accepted'));
       });
 
       rejectBtn?.addEventListener('click', () => {

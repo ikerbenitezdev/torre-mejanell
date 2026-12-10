@@ -8,12 +8,15 @@ const {
 	lang = 'ca',
 	slug = '',
 	translations = {},
+	image,
 } = Astro.props as {
 	title?: string;
 	description?: string;
 	lang?: Lang;
 	slug?: string;
 	translations?: Partial<RouteGroup>;
+	/** Imatge per compartir (normalment la del hero). Si no n'hi ha, es fa servir la general. */
+	image?: ImageMetadata;
 };
 
 // Descripción por defecto de cada idioma (si la página no pasa la suya)
@@ -29,8 +32,13 @@ import '../styles/global.css';
 import Header from '../components/site/Header.astro';
 import Footer from '../components/site/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import { getImage } from 'astro:assets';
+import shareImageSource from '../assets/pages/hero/torre-de-mejanell.webp';
+
+// Imatge per compartir a WhatsApp i xarxes: JPG 1200×630 (format recomanat)
+const shareImage = await getImage({ src: image ?? shareImageSource, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
 // Base site; prefer Astro.site if configured, fallback to production hostname
-const SITE = Astro.site ?? 'https://castelldemejanell.com';
+const SITE = Astro.site ?? 'https://torredemejanell.com';
 
 // base path per language
 const basePaths: RouteGroup = { ca: '/', es: '/es/', en: '/en/', fr: '/fr/' };
@@ -40,13 +48,8 @@ const routeGroups: RouteGroup[] = [
 	{ ca: '', es: '', en: '', fr: '' },
 	{ ca: 'historia', es: 'historia', en: 'history', fr: 'histoire' },
 	{ ca: 'habitacions', es: 'habitaciones', en: 'rooms', fr: 'chambres' },
-	{ ca: 'la-casa', es: 'la-casa', en: 'the-house', fr: 'la-maison' },
 	{ ca: 'entorn', es: 'entorno', en: 'surroundings', fr: 'environs' },
-	{ ca: 'localitzacio', es: 'como-llegar', en: 'location', fr: 'acces' },
 	{ ca: 'fotos', es: 'fotos', en: 'photos', fr: 'photos' },
-	{ ca: 'preus-i-reserves', es: 'precios-y-reservas', en: 'prices-and-booking', fr: 'tarifs-et-reservations' },
-	{ ca: 'turisme', es: 'turismo', en: 'tourism', fr: 'tourisme' },
-	{ ca: 'opinions', es: 'opiniones', en: 'reviews', fr: 'avis' },
 	{ ca: 'preus-i-ocupacio', es: 'precios-y-ocupacion', en: 'prices-and-occupancy', fr: 'tarifs-et-disponibilites' },
 	{ ca: 'la-vinya', es: 'la-viña', en: 'the-vineyard', fr: 'le-vignoble' },
 	{ ca: 'els-origens', es: 'los-origenes', en: 'the-origins', fr: 'les-origines' },
@@ -90,7 +93,14 @@ const makeUrl = (langKey: Lang) => {
 		<meta name="description" content={description} />
 		<meta name="theme-color" content="#f6efe4" />
 		<meta name="generator" content={Astro.generator} />
-		<meta property="og:image" content="/torre-de-mejanell.webp" />
+		<meta property="og:image" content={new URL(shareImage.src, SITE).toString()} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Torre de Mejanell" />
+		<meta property="og:url" content={makeUrl(lang)} />
+		<meta property="og:site_name" content="Torre de Mejanell" />
+		<meta property="og:locale" content={{ ca: 'ca_ES', es: 'es_ES', en: 'en_GB', fr: 'fr_FR' }[lang]} />
+		<meta name="twitter:card" content="summary_large_image" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />

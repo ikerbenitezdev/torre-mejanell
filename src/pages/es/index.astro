@@ -12,7 +12,7 @@ import SurroundingsBeta from '../../components/home/SurroundingsBeta.astro';
 import Reviews from '../../components/home/Reviews.astro';
 ---
 
-<Layout lang={lang} slug={slug} title="Torre de Mejanell | Escapada rural" description="Descubre nuestra casa rural: una antigua masía transformada en un refugio de turismo rural donde los sueños se mezclan con el encanto de la naturaleza.">
+<Layout lang={lang} slug={slug} title="Torre de Mejanell | Escapada rural" description="Casa rural completa en la Segarra para hasta 18 personas: una torre medieval del siglo XI convertida en masía, con piscina, jardín, viña propia y calma absoluta.">
 	<main>
 		<HeroSection
 			title="Bienvenidos a la Torre de Mejanell"
@@ -37,15 +37,21 @@ import Reviews from '../../components/home/Reviews.astro';
 			title="Habitaciones"
 			subtitle="Autenticidad · Tranquilidad · Confort"
 			buttonLabel="Ver más habitaciones"
-			buttonHref="/es/habitaciones"
+			buttonHref="/es/habitaciones/"
+			lang="es"
+			rooms={[
+				{ title: 'Habitación 3 personas', text: 'Habitación de dos camas individuales con cuna y lavabo.', image: '../../assets/pages/rooms/Torre-de-Mejanell-interior-30.webp' },
+				{ title: 'Habitación doble', text: 'Habitación en la planta baja con cama de matrimonio para dos personas.', image: '../../assets/pages/rooms/Torre-de-Mejanell-interior-11CARR.webp' },
+				{ title: 'Habitación 2 personas', text: 'Habitación con cama de matrimonio para dos personas.', image: '../../assets/pages/rooms/Torre-de-Mejanell-interior-28.webp' },
+			]}
 		/>
 		<KidsFunSpaces lang="es" />
 		<SurroundingsBeta
 			title="El entorno de Mejanell"
 			cards={[
-				{ eyebrow: 'Turismo Activo', title: 'Descubre rutas únicas y paisajes espectaculares sobre dos ruedas', description: 'Descubre rutas únicas, senderos milenarios y paisajes espectaculares sobre dos ruedas.', href: '/es/entorno#turismo', alt: 'Rutas de BTT y senderismo en la Segarra', image: 'btt' },
-				{ eyebrow: 'Gastronomía', title: 'Enoturismo y restaurantes de la comarca', description: 'Catas de vinos de proximidad y cocina tradicional de nuestra tierra.', href: '/es/entorno#gastronomia', alt: 'Viñas y enoturismo en Torre Mejanell', image: 'vinya' },
-				{ eyebrow: 'Cultura', title: 'Patrimonio Histórico', description: 'Explora la Ruta del Císter y los castillos de la Segarra', href: '/es/entorno#patrimonio', alt: 'Patrimonio histórico y Ruta del Císter', image: 'cister' },
+				{ eyebrow: 'Turismo Activo', title: 'Descubre rutas únicas y paisajes espectaculares sobre dos ruedas', description: 'Descubre rutas únicas, senderos milenarios y paisajes espectaculares sobre dos ruedas.', href: '/es/entorno/#turisme-actiu', alt: 'Rutas de BTT y senderismo en la Segarra', image: 'btt' },
+				{ eyebrow: 'Gastronomía', title: 'Enoturismo y restaurantes de la comarca', description: 'Catas de vinos de proximidad y cocina tradicional de nuestra tierra.', href: '/es/entorno/#gastronomia', alt: 'Viñas y enoturismo en Torre Mejanell', image: 'vinya' },
+				{ eyebrow: 'Cultura', title: 'Patrimonio Histórico', description: 'Explora la Ruta del Císter y los castillos de la Segarra', href: '/es/entorno/#visites-proximitat', alt: 'Patrimonio histórico y Ruta del Císter', image: 'cister' },
 			]}
 		/>
 		<ServicesGrid

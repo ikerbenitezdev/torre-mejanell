@@ -1,19 +1,19 @@
-// Dades legals del titular del web. Omple els camps marcats amb [PENDENT]:
-// apareixen a l'avís legal, la política de privacitat i la de galetes en els 3 idiomes.
+// Dades legals del titular del web: apareixen a l'avís legal, la política de privacitat
+// i la de galetes en els 4 idiomes.
 export const legal = {
 	/** Nom i cognoms de la persona titular, o raó social si és una empresa */
-	owner: '[PENDENT: nom del titular o raó social]',
+	owner: 'Rosa Domingo Riera',
 	/** NIF / DNI / CIF del titular */
-	taxId: '[PENDENT: NIF]',
+	taxId: '43704006G',
 	/** Adreça postal completa */
-	address: '[PENDENT: adreça], 25215 Estaràs (Lleida)',
+	address: 'Torre de Mejanell s/n, 25215 Estaràs (Lleida)',
 	/** Número d'inscripció al Registre de Turisme de Catalunya (p. ex. PL-000xxx o HUTL-xxxxxx) */
-	tourismRegistry: '[PENDENT: núm. Registre de Turisme de Catalunya]',
+	tourismRegistry: 'PL-000662',
 	/** Dades del Registre Mercantil, només si és una societat (si no, deixa-ho buit: '') */
 	mercantileRegistry: '',
 	email: 'rosa@castelldemejanell.com',
-	phones: ['(+34) 610 421 113', '(+34) 687 562 123'],
-	domain: 'castelldemejanell.com',
+	phones: ['(+34) 610 421 113', '(+34) 687 562 123', '(+34) 630 337 152'],
+	domain: 'torredemejanell.com',
 	tradeName: 'Torre de Mejanell',
 	/** Data de l'última revisió dels textos legals */
 	updated: { ca: '9 de desembre de 2026', es: '9 de diciembre de 2026', en: '9 December 2026', fr: '9 décembre 2026' },

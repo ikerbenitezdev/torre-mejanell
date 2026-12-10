@@ -5,65 +5,107 @@ import Layout from '../../layouts/Layout.astro';
 import { Image } from 'astro:assets';
 import BuildingAnimation from '../../components/home/BuildTower.astro';
 
-import castellAntic from '../../assets/pages/historia/torre-mejanell-antiga.webp';
+import castellAntic from '../../assets/pages/historia/torre-mejanell-antiga.webp'; 
 import historiaTorre from '../../assets/pages/historia/historia-torre.webp';
 import antigaTorre from '../../assets/pages/historia/historica-torre.webp';
 import contacteTorre from '../../assets/pages/contacte/contacte-torre-mejanell.webp';
+
 ---
 
-<Layout lang={lang} slug={slug} title="Nuestra historia y el vino | Torre de Mejanell">
+<Layout lang={lang} slug={slug} title="Nuestra historia | Torre de Mejanell" description="De torre de vigía del siglo XI a casa solariega y alojamiento rural: descubre la historia de la Torre de Mejanell, piedra a piedra." image={antigaTorre}>
   <main class="bg-[#fcfbf9] text-[#1f1a17] overflow-x-hidden">
+    
+    <!-- Hero Section -->
     <section class="relative min-h-[90vh] flex flex-col lg:flex-row items-center justify-center bg-[#1a1715] px-10 py-20 md:py-0 md:px-20 gap-12 overflow-hidden border-b border-[#2d2a28]">
-      <div class="absolute inset-0 bg-gradient-to-br from-[#26211e] via-[#1a1715] to-[#12100f] pointer-events-none"></div>
-      <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-[#26211e] via-[#1a1715] to-[#12100f] pointer-events-none"></div>
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');"></div>
 
-      <div class="w-full lg:w-1/2 max-w-xl relative z-10 space-y-8 text-left lg:pr-12">
-        <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">Legado, piedra y transformación</span>
-        <h1 id="hero-title" class="text-5xl md:text-7xl font-serif text-[#f4efe9] tracking-tight leading-[0.95]">
-          Cómo se levantó <br><span class="italic text-[#c5a073]">nuestra historia</span>
-        </h1>
-        <p id="hero-desc" class="text-base text-[#d1ccc6] font-light leading-relaxed max-w-md border-l border-[#c5a073]/30 pl-6">
-          Desde los cimientos de atalaya del siglo XI hasta su evolución como gran casa pairal. Un viaje arquitectónico esculpido a mano, piedra a piedra.
-        </p>
-      </div>
+        <div class="w-full lg:w-1/2 max-w-xl relative z-10 space-y-8 text-left lg:pr-12">
+            <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">Legado, piedra y transformación</span>
+            <h1 id="hero-title" class="text-5xl md:text-7xl font-serif text-[#f4efe9] tracking-tight leading-[0.95]">
+                Cómo se levantó <br><span class="italic text-[#c5a073]">nuestra historia</span>
+            </h1>
+            <p id="hero-desc" class="text-base text-[#d1ccc6] font-light leading-relaxed max-w-md border-l border-[#c5a073]/30 pl-6">
+                Desde los cimientos de la torre de vigía del siglo XI hasta su evolución como gran casa solariega. Un viaje arquitectónico esculpido a mano, piedra a piedra.
+            </p>
+        </div>
 
-      <div id="hero-animation" class="w-full lg:w-1/2 flex justify-center items-center relative z-10">
-        <BuildingAnimation class="w-full h-auto max-w-[550px] lg:max-w-[650px] brightness-[1.1] contrast-[1.2]" />
-      </div>
+        <div id="hero-animation" class="w-full lg:w-1/2 flex justify-center items-center relative z-10">
+            <BuildingAnimation class="w-full h-auto max-w-[550px] lg:max-w-[650px] brightness-[1.1] contrast-[1.2]" />
+        </div>
     </section>
 
-    <section class="py-24 px-6 max-w-6xl mx-auto">
-      <div class="grid lg:grid-cols-2 gap-16 items-center">
-        <div class="space-y-6">
-          <h2 class="text-4xl font-serif text-[#1f1a17]">Restauración del conjunto medieval de la Torre de Mejanell</h2>
-          <div class="space-y-4 text-base text-[#6b5f56] leading-relaxed">
-            <p>Desde la torre de vigilancia del siglo XI hasta nuestros días.</p>
-          </div>
-        </div>
-        <div class="aspect-[4/3] bg-[#e8e4de] rounded-2xl flex items-center justify-center text-[#7a5a3d]/50 italic">
-          <Image src={antigaTorre} alt="Castillo de Mejanell" class="w-full h-full object-cover rounded-2xl" />
-        </div>
-      </div>
+    <!-- Historia Medieval: bloques de texto intercalados con fotos -->
+    <section class="py-24 px-6 max-w-6xl mx-auto space-y-24">
 
-      <div class="mt-16 aspect-[21/9] bg-[#e8e4de] rounded-2xl flex items-center justify-center text-[#7a5a3d]/50 italic">
-        <Image src={historiaTorre} alt="Historia de la Torre de Mejanell" class="w-full h-full object-cover rounded-2xl" />
-      </div>
+        <!-- Bloque 1: La Marca Hispànica -->
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6">
+                <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">Siglos VIII–XI</span>
+                <h2 class="text-4xl font-serif text-[#1f1a17]">La Marca Hispánica</h2>
+                <div class="space-y-4 text-base text-[#6b5f56] leading-relaxed">
+                    <p>En época altomedieval, lo que hoy es la Segarra formaba parte de una franja de territorio desigual y desorganizado que hacía de frontera entre cristianos y musulmanes. En el año 711 los árabes invadieron la península ibérica y continuaron su expansión hacia el resto de Europa a través de los Pirineos orientales; finalmente, en el 732, fueron derrotados por los francos en la famosa batalla de Poitiers.</p>
+                    <p>Desde entonces, los francos fueron ganando terreno a los árabes y crearon un territorio libre alrededor del Pirineo que, en época de Carlomagno, pasó a llamarse Marca Hispánica, ya que hacía de frontera entre la Hispania dominada por los árabes y el Imperio carolingio. Este territorio se fue ampliando y surgieron distintos condados gobernados por nobles procedentes de diferentes partes del Imperio.</p>
+                    <p>A medida que las tropas cristianas avanzaban sobre el territorio, los condes cedían las tierras a nobles o a la Iglesia para que las repoblaran y las trabajaran. Pero para ello, el territorio se llenó primero de torres de defensa (o de vigía), algunas de las cuales evolucionaron hasta convertirse en castillos.</p>
+                </div>
+            </div>
+            <div class="aspect-[4/3] bg-[#e8e4de] rounded-2xl overflow-hidden">
+                <Image src={antigaTorre} alt="La antigua Torre de Mejanell, testigo de la Marca Hispánica" class="w-full h-full object-cover" />
+            </div>
+        </div>
+
+        <!-- Bloque 2: Les torres de defensa -->
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="aspect-[4/3] bg-[#e8e4de] rounded-2xl overflow-hidden lg:order-first">
+                <Image src={historiaTorre} alt="Torre de defensa medieval de la Segarra" class="w-full h-full object-cover" />
+            </div>
+            <div class="space-y-6">
+                <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">Siglos X–XII</span>
+                <h2 class="text-4xl font-serif text-[#1f1a17]">Las torres de defensa</h2>
+                <div class="space-y-4 text-base text-[#6b5f56] leading-relaxed">
+                    <p>A finales del siglo X y principios del XI se construyeron torres de defensa a cuyo abrigo fueron surgiendo los pueblos que todavía hoy forman esta parte de la Segarra. Eran torres de carácter militar, de las que partía la muralla que cerraba los pequeños núcleos rurales; su función era vigilar el movimiento de las tropas enemigas y avisar a la población en caso de ataque para que se refugiara dentro del recinto. Las torres también se comunicaban entre sí.</p>
+                    <p>Ya en el siglo XII, cuando la frontera cristiana fue bajando hacia la Cataluña Nueva, estas torres perdieron su función y quedaron como símbolo del poder del señor feudal. Los castillos, a su vez, se transformaron en casas palacio.</p>
+                    <p>Estas torres solían ser cilíndricas, con muros muy gruesos (de unos 1,5 metros), y la puerta de acceso se situaba a unos 6 o 7 metros de altura para hacerlas más inexpugnables, de modo que se accedía a la torre por una escalera de madera que se subía y bajaba con cuerdas. Se cree que la planta inferior servía de almacén y que en las restantes se alojaban los soldados. La parte superior terminaba en almenas y las aberturas al exterior eran saeteras por donde los soldados disparaban sus flechas.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bloque 3: La Torre de Mejanell -->
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6">
+                <span class="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-[#c5a073]">Del siglo XI a hoy</span>
+                <h2 class="text-4xl font-serif text-[#1f1a17]">La Torre de Mejanell</h2>
+                <div class="space-y-4 text-base text-[#6b5f56] leading-relaxed">
+                    <p>El origen del conjunto medieval de Mejanell, situado en el término de Malacara, dentro del municipio de Estaràs, se remonta al siglo XI, cuando se construyeron la torre y, a su abrigo, una iglesia y otras dependencias. El primer documento conocido que se refiere con total seguridad a Mejanell es de 1098.</p>
+                    <p>En el siglo XIV se construyó la masía alrededor de la torre, integrándose en sus muros curvos; la casa todavía conserva algunas estructuras originales, como las arcadas, el establo, la bodega o el lagar.</p>
+                    <p>En 1638, Ramon de Sabater, señor de Malacara y también de Mejanell, cede este núcleo en enfiteusis (cesión de una propiedad a cambio de un pago anual o censo) a Cebrià Domingo. Cuando en el siglo XIX se abolieron los señoríos, la propiedad quedó en manos de la familia Domingo, que todavía es su propietaria y que, tras unos años de rehabilitación, la ha convertido en un alojamiento rural independiente.</p>
+                </div>
+            </div>
+            <div class="aspect-[4/3] bg-[#e8e4de] rounded-2xl overflow-hidden">
+                <Image src={contacteTorre} alt="La Torre de Mejanell en la actualidad" class="w-full h-full object-cover" />
+            </div>
+        </div>
     </section>
 
-    <div class="pt-4 px-6 pb-16">
-      <a href="/es/precios-y-ocupacion" class="inline-flex items-center justify-center relative z-30 rounded-full text-xs px-8 py-4 font-bold bg-[#1f1a17] hover:bg-[#7a5a3d] transition-all duration-300 shadow-md hover:-translate-y-0.5 uppercase tracking-wider" style="color: #f4efe9; isolation: isolate;">
-        Reserva tu estancia
-      </a>
+    
+
+    <div class="flex justify-center pb-24 pt-4">
+        <a href="/es/precios-y-ocupacion/" class="inline-flex items-center justify-center relative z-30 rounded-full text-xs px-8 py-4 font-bold bg-[#1f1a17] hover:bg-[#7a5a3d] transition-all duration-300 shadow-md hover:-translate-y-0.5 uppercase tracking-wider" style="color: #f4efe9; isolation: isolate;">
+            Reserva tu estancia
+        </a>
     </div>
   </main>
 </Layout>
 
 <script type="module">
-  import { animate, cubicBezier } from "motion";
-  const premiumEase = cubicBezier(0.16, 1, 0.3, 1);
+    import { animate, inView, cubicBezier } from "motion";
+    const premiumEase = cubicBezier(0.16, 1, 0.3, 1);
 
-  if (typeof window !== "undefined") {
-    animate("#hero-title, #hero-desc", { opacity: [0, 1], x: [-20, 0] }, { duration: 1.4, delay: 0.3, easing: premiumEase });
-    animate("#hero-animation", { opacity: [0, 1], scale: [0.95, 1] }, { duration: 1.8, easing: premiumEase });
-  }
+    if (typeof window !== "undefined") {
+        animate("#hero-title, #hero-desc", { opacity: [0, 1], x: [-20, 0] }, { duration: 1.4, delay: 0.3, easing: premiumEase });
+        animate("#hero-animation", { opacity: [0, 1], scale: [0.95, 1] }, { duration: 1.8, easing: premiumEase });
+        inView(".wine-step", (info) => {
+            animate(info.target, { opacity: [0, 1], y: [40, 0] }, { duration: 1, easing: premiumEase });
+        }, { margin: "-20% 0px -20% 0px" });
+    }
 </script>
