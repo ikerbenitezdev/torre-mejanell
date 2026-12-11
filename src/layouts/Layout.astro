@@ -33,6 +33,7 @@ import Header from '../components/site/Header.astro';
 import Footer from '../components/site/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { getImage } from 'astro:assets';
+import { legal } from '../data/legal';
 import shareImageSource from '../assets/pages/hero/torre-de-mejanell.webp';
 
 // Imatge per compartir a WhatsApp i xarxes: JPG 1200×630 (format recomanat)
@@ -81,6 +82,31 @@ const makeUrl = (langKey: Lang) => {
 	const path = `${base}${targetSlug}`.replace(/\/+/g, '/');
 	return new URL(path.endsWith('/') ? path : `${path}/`, SITE).toString();
 };
+// Dades estructurades (schema.org) a la portada: ajuden Google a reconèixer l'allotjament
+const isHomePage = !slug;
+const lodgingSchema = isHomePage ? {
+	'@context': 'https://schema.org',
+	'@type': 'LodgingBusiness',
+	name: 'Torre de Mejanell',
+	alternateName: 'Castell de Mejanell',
+	url: makeUrl(lang),
+	image: new URL(shareImage.src, SITE).toString(),
+	description,
+	telephone: '+34610421113',
+	email: legal.email,
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: 'Torre de Mejanell s/n',
+		postalCode: '25215',
+		addressLocality: 'Estaràs',
+		addressRegion: 'Lleida',
+		addressCountry: 'ES',
+	},
+	geo: { '@type': 'GeoCoordinates', latitude: 41.7771, longitude: 1.3279 },
+	numberOfRooms: 7,
+	amenityFeature: ['Piscina', 'Barbacoa', 'Llar de foc', 'Sala de jocs', 'Bicicletes', 'Cuina equipada'].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+} : null;
+
 ---
 
 <!doctype html>
@@ -105,6 +131,7 @@ const makeUrl = (langKey: Lang) => {
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
 		<title>{title}</title>
+		{lodgingSchema && <script type="application/ld+json" set:html={JSON.stringify(lodgingSchema)} />}
 
 		<!-- canonical for current language/page -->
 		<link rel="canonical" href={makeUrl(lang)} />

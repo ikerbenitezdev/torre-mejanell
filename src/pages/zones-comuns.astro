@@ -1,4 +1,6 @@
 ---
+export const lang = 'ca';
+export const slug = 'zones-comuns';
 import Layout from '../layouts/Layout.astro';
 import ZoneSections from '../components/home/ZoneSections.astro';
 import Hero from '../components/home/Hero.astro';
@@ -68,7 +70,7 @@ const zones = [
 ];
 ---
 
-<Layout lang="ca" slug="zones-comuns" title="Zones Comuns | Torre de Mejanell" description="Cuina equipada, menjador, sala d’estar amb llar de foc, pati interior i espais exteriors per compartir l’estada a la Torre de Mejanell." image={imgHero}>
+<Layout lang={lang} slug={slug} title="Zones Comuns | Torre de Mejanell" description="Cuina equipada, menjador, sala d’estar amb llar de foc, pati interior i espais exteriors per compartir l’estada a la Torre de Mejanell." image={imgHero}>
   <main class="bg-[#fcfbf9]">
 
     <Hero
