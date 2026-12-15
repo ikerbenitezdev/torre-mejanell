@@ -43,6 +43,9 @@ const img = (path: string) => {
 
 // Recull de les fotos que es fan servir al web, agrupades per categoria.
 // Per afegir-ne o treure'n, edita aquestes llistes (ruta relativa a src/assets/pages).
+// Fotos horitzontals que es mostren a tot l'ample (sense retallar) al principi del seu apartat
+const WIDE_PHOTOS = new Set(['home/castell-mejanell-aerea.webp']);
+
 const categories = [
 	{
 		label: { ca: 'Exteriors i piscina', es: 'Exteriores y piscina', en: 'Outdoors and pool', fr: 'Extérieurs et piscine' },
@@ -138,6 +141,7 @@ const categories = [
 	photos: category.photos.map((path, i) => ({
 		src: img(path),
 		alt: `${category.label[lang]} – Torre de Mejanell (${i + 1})`,
+		wide: WIDE_PHOTOS.has(path),
 	})),
 }));
 
@@ -158,8 +162,13 @@ const heights = ['h-[28rem]', 'h-[22rem]', 'h-[18rem]', 'h-[24rem]', 'h-[20rem]'
 		{categories.map((category) => (
 			<div class="pb-16 last:pb-0">
 				<h2 class="pb-8 text-center text-2xl font-serif tracking-[-0.02em] text-[#1f1a17] sm:text-3xl">{category.label}</h2>
+				{category.photos.filter((photo) => photo.wide).map((photo) => (
+					<figure class="mb-4 overflow-hidden rounded-[1.75rem] bg-[#e5e1dc] shadow-sm">
+						<Image src={photo.src} alt={photo.alt} widths={[640, 1024, 1600, 2000]} sizes="(min-width: 1280px) 1280px, 100vw" loading="lazy" class="h-auto w-full transition-transform duration-700 hover:scale-[1.02]" />
+					</figure>
+				))}
 				<div class="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4 [column-fill:_balance]">
-					{category.photos.map((photo, index) => (
+					{category.photos.filter((photo) => !photo.wide).map((photo, index) => (
 						<figure class={`mb-4 break-inside-avoid overflow-hidden rounded-[1.75rem] bg-[#e5e1dc] shadow-sm ${heights[index % heights.length]}`}>
 							<Image src={photo.src} alt={photo.alt} loading="lazy" class="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
 						</figure>
