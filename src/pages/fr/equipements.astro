@@ -24,6 +24,11 @@ import barbacoa from '../../assets/pages/instalacions/barbacoa.webp';
 import terrat08 from '../../assets/pages/carrousel/Torre-de-Mejanell-Exterior-08CARR.webp';
 import torreDalt from '../../assets/pages/la-casa/torre-dalt.webp';
 
+// Casa de l'arbre, bicicletes i llit elàstic
+import casaArbre from '../../assets/pages/instalacions/casa-arbre-mejanell.webp';
+import bicis from '../../assets/pages/la-casa/bicis-torre-mejanell.webp';
+import llitElastic from '../../assets/pages/instalacions/llit-elastic-torre-mejanell.webp';
+
 // Cada sección: título, texto opcional y fotos del carrusel (cámbialas aquí)
 const facilities = [
   {
@@ -42,14 +47,29 @@ const facilities = [
     images: [barbacoa],
   },
   {
-    title: 'Toit-terrasse',
-    text: 'Au sommet de la tour, un toit-terrasse avec une vue dégagée sur les paysages de la Segarra.',
+    title: 'Belvédère de la tour',
+    text: 'Au sommet de la tour, un belvédère avec une vue dégagée sur les paysages de la Segarra.',
     images: [terrat08, torreDalt],
+  },
+  {
+    title: 'Cabane dans l’arbre',
+    text: 'Une cachette en bois entre les branches où les enfants peuvent inventer des aventures et jouer dehors.',
+    images: [casaArbre],
+  },
+  {
+    title: 'Vélos',
+    text: 'Des VTT pour adultes et enfants pour parcourir les chemins et les vignes de la Segarra.',
+    images: [bicis],
+  },
+  {
+    title: 'Trampoline',
+    text: 'Des sauts et des rires en plein air, près de la maison et toujours à portée de vue.',
+    images: [llitElastic],
   },
 ];
 ---
 
-<Layout lang={lang} slug={slug} title="Équipements | Torre de Mejanell" description="Piscine entourée de champs, salle de jeux, barbecue et toit-terrasse avec vue sur la Segarra : les équipements de la Torre de Mejanell." image={imgHero}>
+<Layout lang={lang} slug={slug} title="Équipements | Torre de Mejanell" description="Piscine entourée de champs, salle de jeux, barbecue et belvédère au sommet de la tour, cabane dans l’arbre, vélos et trampoline : les équipements de la Torre de Mejanell." image={imgHero}>
   <main class="bg-[#fcfbf9]">
     <Hero
       tag="La Maison"

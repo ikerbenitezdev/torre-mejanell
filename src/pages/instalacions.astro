@@ -24,6 +24,11 @@ import barbacoa from '../assets/pages/instalacions/barbacoa.webp';
 import terrat08 from '../assets/pages/carrousel/Torre-de-Mejanell-Exterior-08CARR.webp';
 import torreDalt from '../assets/pages/la-casa/torre-dalt.webp';
 
+// Casa de l'arbre, bicicletes i llit elàstic
+import casaArbre from '../assets/pages/instalacions/casa-arbre-mejanell.webp';
+import bicis from '../assets/pages/la-casa/bicis-torre-mejanell.webp';
+import llitElastic from '../assets/pages/instalacions/llit-elastic-torre-mejanell.webp';
+
 // Cada sección: título, texto opcional y fotos del carrusel (cámbialas aquí)
 const facilities = [
   {
@@ -42,14 +47,29 @@ const facilities = [
     images: [barbacoa],
   },
   {
-    title: 'Terrat',
-    text: 'Dalt de la torre, un terrat amb vistes obertes sobre el paisatge de la Segarra.',
+    title: 'Mirador de la torre',
+    text: 'Dalt de la torre, un mirador amb vistes obertes sobre el paisatge de la Segarra.',
     images: [terrat08, torreDalt],
+  },
+  {
+    title: 'Casa de l’arbre',
+    text: 'Un amagatall de fusta entre les branques on els més petits poden inventar aventures i jugar a l’aire lliure.',
+    images: [casaArbre],
+  },
+  {
+    title: 'Bicicletes',
+    text: 'Bicicletes de muntanya per a adults i infants per recórrer els camins i les vinyes de la Segarra.',
+    images: [bicis],
+  },
+  {
+    title: 'Llit elàstic',
+    text: 'Salts i rialles a l’aire lliure, a prop de la casa i sempre a la vista.',
+    images: [llitElastic],
   },
 ];
 ---
 
-<Layout lang={lang} slug={slug} title="Instal·lacions | Torre de Mejanell" description="Piscina envoltada de camps, sala de jocs, barbacoa i un terrat amb vistes a la Segarra: les instal·lacions de la Torre de Mejanell." image={imgHero}>
+<Layout lang={lang} slug={slug} title="Instal·lacions | Torre de Mejanell" description="Piscina envoltada de camps, sala de jocs, barbacoa i un mirador a dalt de la torre, casa de l’arbre, bicicletes i llit elàstic: les instal·lacions de la Torre de Mejanell." image={imgHero}>
   <main class="bg-[#fcfbf9]">
     <Hero
       tag="La Casa"

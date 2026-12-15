@@ -3,6 +3,8 @@
 // (o si l'usuari prem "Carregar el mapa"). Així Google no instal·la galetes abans d'hora.
 import type { Lang } from '../data/legal';
 import { legalPath } from '../data/legal';
+import { Image } from 'astro:assets';
+import aerialHouse from '../assets/pages/home/castell-mejanell-aerea.webp';
 
 interface Props {
 	lang: Lang;
@@ -11,9 +13,14 @@ interface Props {
 
 const { lang, class: className = '' } = Astro.props;
 
-const MAP_SRC =
-	'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2975.3526685805566!2d1.327915576135805!3d41.77708517124976!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a47e0034685351%3A0x400fa7d02844520!2s25215%20Estar%C3%A0s%2C%20Lleida!5e0!3m2!1ses!2ses!4v1717000000000!5m2!1ses!2ses';
-const MAPS_LINK = 'https://www.google.com/maps/search/?api=1&query=25215+Estar%C3%A0s%2C+Lleida';
+// Torre de Mejanell (fitxa de Google Maps), en vista satèl·lit
+const PLACE_ID = '0x12a43ac3ba2d1cb3%3A0xb23badc3ee4997cc';
+const LAT = 41.7261111;
+const LNG = 1.3825;
+const mapLang = lang === 'ca' ? 'ca' : lang;
+const MAP_SRC = `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d700!2d${LNG}!3d${LAT}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s${PLACE_ID}!2sTorre%20de%20Mejanell!5e1!3m2!1s${mapLang}!2ses!4v1734000000000!5m2!1s${mapLang}!2ses`;
+// El botó obre la torre en 3D (satèl·lit amb la càmera inclinada) a Google Maps
+const MAPS_LINK = `https://www.google.com/maps/place/Torre+de+Mejanell/@${LAT},${LNG},180a,35y,20h,60t/data=!3m1!1e3`;
 
 const t = {
 	ca: { title: 'Mapa de Torre de Mejanell', text: 'En carregar el mapa, Google pot instal·lar galetes al teu navegador.', load: 'Carregar el mapa', open: 'Obrir a Google Maps', policy: 'Política de galetes' },
@@ -23,21 +30,24 @@ const t = {
 }[lang];
 ---
 
-<div class:list={['consent-map relative h-full w-full bg-[#efe7dc]', className]} data-src={MAP_SRC} data-title={t.title}>
-	<div class="consent-map-placeholder flex h-full w-full flex-col items-center justify-center gap-4 p-8 text-center">
-		<svg class="h-10 w-10 text-[#7a5a3d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+<div class:list={['consent-map relative h-full w-full overflow-hidden bg-[#1f1a17]', className]} data-src={MAP_SRC} data-title={t.title}>
+	<!-- Miniatura: foto aèria de la casa fins que es carrega el mapa -->
+	<Image src={aerialHouse} alt={t.title} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 50vw, 100vw" class="absolute inset-0 h-full w-full object-cover" />
+	<div class="absolute inset-0 bg-gradient-to-t from-[#1f1a17]/90 via-[#1f1a17]/45 to-[#1f1a17]/10"></div>
+	<div class="consent-map-placeholder relative flex h-full w-full flex-col items-center justify-end gap-4 p-8 text-center text-white">
+		<svg class="h-9 w-9 text-[#f5d3a0]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
 			<path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
 			<circle cx="12" cy="9.5" r="2.5" />
 		</svg>
-		<p class="font-serif text-lg text-[#1f1a17]">25215 Estaràs, Lleida</p>
-		<p class="max-w-xs text-sm leading-relaxed text-[#6b5f56]">
-			{t.text} <a href={legalPath('cookies', lang)} class="underline underline-offset-2 hover:text-[#7a5a3d]">{t.policy}</a>
+		<p class="font-serif text-2xl">Torre de Mejanell · 25215 Estaràs</p>
+		<p class="max-w-sm text-sm leading-relaxed text-white/80">
+			{t.text} <a href={legalPath('cookies', lang)} class="underline underline-offset-2 hover:text-[#f5d3a0]">{t.policy}</a>
 		</p>
 		<div class="flex flex-wrap items-center justify-center gap-3">
-			<button type="button" class="consent-map-load cursor-pointer rounded-full bg-[#1f1a17] px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-[#f8f4ec] transition-colors hover:bg-[#7a5a3d]">
+			<button type="button" class="consent-map-load cursor-pointer rounded-full bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-[#1f1a17] transition-colors hover:bg-[#f5d3a0]">
 				{t.load}
 			</button>
-			<a href={MAPS_LINK} target="_blank" rel="noopener" class="rounded-full border border-[#1f1a17]/20 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-[#1f1a17] transition-colors hover:bg-white">
+			<a href={MAPS_LINK} target="_blank" rel="noopener" class="rounded-full border border-white/40 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-white/10">
 				{t.open}
 			</a>
 		</div>

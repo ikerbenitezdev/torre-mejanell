@@ -102,7 +102,8 @@ const lodgingSchema = isHomePage ? {
 		addressRegion: 'Lleida',
 		addressCountry: 'ES',
 	},
-	geo: { '@type': 'GeoCoordinates', latitude: 41.7771, longitude: 1.3279 },
+	geo: { '@type': 'GeoCoordinates', latitude: 41.7261, longitude: 1.3825 },
+	hasMap: 'https://maps.app.goo.gl/g9fCZmwFWXnFjcpW6',
 	numberOfRooms: 7,
 	amenityFeature: ['Piscina', 'Barbacoa', 'Llar de foc', 'Sala de jocs', 'Bicicletes', 'Cuina equipada'].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
 } : null;
